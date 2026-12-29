@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Pause, Play } from "lucide-react";
 
@@ -53,6 +54,7 @@ export function ControllerToggle({
    */
   variant?: "icon" | "labelled";
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const toggle = useMutation({
     mutationFn: () =>
@@ -75,7 +77,7 @@ export function ControllerToggle({
       disabled={busy}
       title={
         stopping
-          ? "Stopping…"
+          ? tr("Stopping…")
           : toggle.isError
             ? `Could not ${stopped ? "start" : "pause"} ${name} — click to try again`
             : stopped

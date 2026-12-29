@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Navigate, useSearchParams } from "react-router-dom";
 
 import { NoServerCard } from "@/components/NoServerCard";
@@ -26,6 +27,7 @@ import { parsePopulation } from "@/lib/perf-tree";
  * population. `?tab=archived` is the retired link Runs absorbed.
  */
 export function Bots() {
+  const tr = useTranslation();
   const [searchParams] = useSearchParams();
   const population = parsePopulation(searchParams.get("population"));
 
@@ -53,7 +55,7 @@ export function Bots() {
   if (fleet.error)
     return (
       <p className="p-6 text-[var(--color-red)]">
-        {fleet.error instanceof Error ? fleet.error.message : "Error"}
+        {fleet.error instanceof Error ? fleet.error.message : tr("Error")}
       </p>
     );
 
@@ -62,7 +64,7 @@ export function Bots() {
       <div className="p-6">
         <div className="rounded-lg border border-[var(--color-yellow)]/40 bg-[var(--color-yellow)]/10 px-4 py-3">
           <p className="text-sm font-medium text-[var(--color-yellow)]">
-            Unable to reach server
+            {tr("Unable to reach server")}
           </p>
           {fleet.errorHint && (
             <p className="text-xs text-[var(--color-text-muted)] mt-1">{fleet.errorHint}</p>

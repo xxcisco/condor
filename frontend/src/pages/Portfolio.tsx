@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import {
   AlertCircle,
@@ -190,6 +191,7 @@ function DashboardStrip({
   convertFromUsd: (val: number) => number;
   currencySymbol: string;
 }) {
+  const tr = useTranslation();
   const activeAgents = agents.filter((a) => a.status === "running" || a.status === "active");
   const agentPnl = agents.reduce((s, a) => s + (a.latest_session_pnl ?? 0), 0);
   const agentSessions = agents.reduce((s, a) => s + (a.session_count ?? 0), 0);
@@ -201,17 +203,17 @@ function DashboardStrip({
           colour draws the grid lines that divide-x draws in the row. */}
       <div className="grid grid-cols-2 gap-px bg-[var(--color-border)] sm:flex sm:items-stretch sm:gap-0 sm:divide-x sm:divide-[var(--color-border)]">
         <KpiCell
-          label="Portfolio"
+          label={tr("Portfolio")}
           mainValue={formatCurrency(convertFromUsd(totalUsd), currencySymbol)}
           pnl={portfolioPnl != null ? convertFromUsd(portfolioPnl) : undefined}
           // A change in *value*, not a PnL: a deposit moves it as much as a trade.
           pnlTitle={`Change in portfolio value over ${period}, deposits and withdrawals included`}
-          details={`${totalTokens} assets · ${connectorCount} connector${connectorCount !== 1 ? "s" : ""}`}
+          details={tr("{assets} assets · {connectors} connectors", { assets: totalTokens, connectors: connectorCount })}
           currencySymbol={currencySymbol}
         />
 
         <KpiCell
-          label="Bots"
+          label={tr("Bots")}
           mainValue={botsState === "ok" ? botCount : "—"}
           pnl={botsState === "ok" ? botPnl : undefined}
           details={
@@ -223,8 +225,8 @@ function DashboardStrip({
         />
 
         <KpiCell
-          label="Executors"
-          mainValue={executorsState === "ok" ? `${activeExecutorCount} active` : "—"}
+          label={tr("Executors")}
+          mainValue={executorsState === "ok" ? tr("{count} active", { count: activeExecutorCount }) : "—"}
           pnl={execStats ? convertFromUsd(execStats.pnl) : undefined}
           details={
             execStats
@@ -237,7 +239,7 @@ function DashboardStrip({
         />
 
         <KpiCell
-          label="Agents"
+          label={tr("Agents")}
           mainValue={agentsState === "ok" ? activeAgents.length : "—"}
           pnl={agentsState === "ok" ? convertFromUsd(agentPnl) : undefined}
           details={
@@ -391,6 +393,7 @@ function ConnectorRow({
   convertFromUsd: (val: number) => number;
   currencySymbol: string;
 }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(true);
   const Chevron = expanded ? ChevronDown : ChevronRight;
   const pct = totalPortfolio > 0 ? (connector.total_usd / totalPortfolio) * 100 : 0;
@@ -406,7 +409,7 @@ function ConnectorRow({
             <Chevron className="h-4 w-4 text-[var(--color-text-muted)]" />
             <span className="font-semibold">{connector.connector}</span>
             <span className="text-xs text-[var(--color-text-muted)]">
-              {connector.balances.length} token{connector.balances.length !== 1 ? "s" : ""}
+              {tr("{count} tokens", { count: connector.balances.length })}
             </span>
             {connector.note && (
               <span
@@ -461,6 +464,7 @@ function formatTooltipDate(ts: number, range: string) {
 }
 
 function PortfolioEvolution({ server, range, convertFromUsd, currencySymbol }: { server: string; range: string; convertFromUsd: (val: number) => number; currencySymbol: string }) {
+  const tr = useTranslation();
   // What the reader asked for. What is *drawn* stacked is `stacked`, below:
   // the breakdown is its own request, and until it lands the total is drawn.
   const [wantStacked, setStacked] = useState(false);
@@ -634,19 +638,19 @@ function PortfolioEvolution({ server, range, convertFromUsd, currencySymbol }: {
   return (
     <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 h-full">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-medium text-[var(--color-text-muted)]">Portfolio Evolution</h3>
+        <h3 className="text-sm font-medium text-[var(--color-text-muted)]">{tr("Portfolio Evolution")}</h3>
         <div className="flex gap-0.5 rounded border border-[var(--color-border)] p-0.5">
           <button
             onClick={() => setStacked(false)}
             className={`p-1 rounded transition-colors ${!wantStacked ? "bg-[var(--color-accent)] text-white" : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"}`}
-            title="Line chart"
+            title={tr("Line chart")}
           >
             <BarChart3 className="h-3.5 w-3.5" />
           </button>
           <button
             onClick={() => setStacked(true)}
             className={`p-1 rounded transition-colors ${wantStacked ? "bg-[var(--color-accent)] text-white" : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"}`}
-            title="Stacked area chart"
+            title={tr("Stacked area chart")}
           >
             <Layers className="h-3.5 w-3.5" />
           </button>
@@ -655,7 +659,7 @@ function PortfolioEvolution({ server, range, convertFromUsd, currencySymbol }: {
 
       {isLoading ? (
         <div className="flex items-center justify-center h-[250px] text-[var(--color-text-muted)] text-sm">
-          Loading...
+          {tr("Loading...")}
         </div>
       ) : isError && points.length === 0 ? (
         // A failed request is not an account with no history (FP-10).
@@ -667,7 +671,7 @@ function PortfolioEvolution({ server, range, convertFromUsd, currencySymbol }: {
         />
       ) : points.length === 0 ? (
         <div className="flex items-center justify-center h-[250px] text-[var(--color-text-muted)] text-sm">
-          No history data available
+          {tr("No history data available")}
         </div>
       ) : (
         <>
@@ -675,9 +679,9 @@ function PortfolioEvolution({ server, range, convertFromUsd, currencySymbol }: {
             <p data-breakdown-pending className="mb-1 text-[11px] text-[var(--color-text-muted)]">
               {breakdownFailed ? (
                 <>
-                  Could not load the per-token breakdown — showing the total.{" "}
+                  {tr("Could not load the per-token breakdown — showing the total.")}{" "}
                   <button onClick={() => void refetchBreakdown()} className="underline underline-offset-2 hover:no-underline">
-                    Retry
+                    {tr("Retry")}
                   </button>
                 </>
               ) : (
@@ -846,6 +850,7 @@ function PortfolioEvolution({ server, range, convertFromUsd, currencySymbol }: {
 type PortfolioTab = "assets" | "positions";
 
 export function Portfolio() {
+  const tr = useTranslation();
   const { server } = useServer();
   const queryClient = useQueryClient();
   const [period, setPeriod] = useState<string>("1W");
@@ -1023,9 +1028,9 @@ export function Portfolio() {
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="rounded-lg border border-red-500/30 bg-[var(--color-surface)] p-8 text-center max-w-sm">
           <AlertCircle className="h-10 w-10 mx-auto mb-3 text-[var(--color-red)]" />
-          <h2 className="text-lg font-semibold mb-1">Failed to Load Portfolio</h2>
+          <h2 className="text-lg font-semibold mb-1">{tr("Failed to Load Portfolio")}</h2>
           <p className="text-sm text-[var(--color-text-muted)]">
-            {error instanceof Error ? error.message : "An unexpected error occurred."}
+            {error instanceof Error ? error.message : tr("An unexpected error occurred.")}
           </p>
         </div>
       </div>
@@ -1113,7 +1118,7 @@ export function Portfolio() {
         </div>
         {connectors.length > 0 && topTokens.length > 0 && (
           <div className="lg:flex-1 min-w-0">
-            <TokenBarChart tokens={topTokens} title="Top Holdings" totalPortfolioValue={totalUsd} />
+            <TokenBarChart tokens={topTokens} title={tr("Top Holdings")} totalPortfolioValue={totalUsd} />
           </div>
         )}
       </div>
@@ -1122,10 +1127,10 @@ export function Portfolio() {
           so it stays above the split. */}
       <div className="flex items-center gap-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-1 w-fit">
         {([
-          { key: "assets" as const, label: "Assets", icon: Wallet, count: null },
+          { key: "assets" as const, label: tr("Assets"), icon: Wallet, count: null },
           {
             key: "positions" as const,
-            label: "Positions",
+            label: tr("Positions"),
             icon: Layers,
             // A flash of `(0)` on a portfolio that has seven positions is worse
             // than a beat of no badge, so it waits for both queries.
@@ -1158,7 +1163,7 @@ export function Portfolio() {
         {connectors.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-16 text-[var(--color-text-muted)]">
             <Wallet className="h-10 w-10" />
-            <p>No balances found</p>
+            <p>{tr("No balances found")}</p>
           </div>
         ) : (
           <div className="overflow-hidden rounded-lg border border-[var(--color-border)]">
@@ -1166,19 +1171,19 @@ export function Portfolio() {
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
                   <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Token
+                    {tr("Token")}
                   </th>
                   <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Amount
+                    {tr("Amount")}
                   </th>
                   <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Price
+                    {tr("Price")}
                   </th>
                   <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Value
+                    {tr("Value")}
                   </th>
                   <th className="px-4 py-3 text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Allocation
+                    {tr("Allocation")}
                   </th>
                 </tr>
               </thead>

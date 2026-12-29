@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -37,6 +38,7 @@ const COULD_NOT_REVOKE =
  * and `WithdrawListingButton` below are exported for that page to compose.
  */
 export function AgentsSettings() {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const { data: agents, isLoading } = useQuery({
     queryKey: ["agents"],
@@ -47,12 +49,10 @@ export function AgentsSettings() {
     <div className="space-y-8">
       <section>
         <h2 className="mb-1 text-sm font-bold text-[var(--color-text)]">
-          Import an agent
+          {tr("Import an agent")}
         </h2>
         <p className="mb-3 text-xs text-[var(--color-text-muted)]">
-          An agent travels as one file. Importing reads it, shows you what is in it and
-          registers the agent with its routines and skills switched off — nothing runs
-          until you switch them on.
+          {tr("An agent travels as one file. Importing reads it, shows you what is in it and registers the agent with its routines and skills switched off — nothing runs until you switch them on.")}
         </p>
         <ImportAgentDialog
           onImported={() => queryClient.invalidateQueries({ queryKey: ["agents"] })}
@@ -61,12 +61,10 @@ export function AgentsSettings() {
 
       <section className="border-t border-[var(--color-border)] pt-8">
         <h2 className="mb-1 text-sm font-bold text-[var(--color-text)]">
-          Export an agent
+          {tr("Export an agent")}
         </h2>
         <p className="mb-3 text-xs text-[var(--color-text-muted)]">
-          The file carries the agent itself — its AGENT.md, skills, routines, controllers
-          and loops. Its memory, journals, session history and this install's server pin
-          stay here.
+          {tr("The file carries the agent itself — its AGENT.md, skills, routines, controllers and loops. Its memory, journals, session history and this install's server pin stay here.")}
         </p>
         {isLoading ? (
           <Loader2 className="h-4 w-4 animate-spin text-[var(--color-text-muted)]" />
@@ -118,6 +116,7 @@ export function BotcampAccountSettings() {
 }
 
 function BotcampAccountCard() {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const device = useQuery({ queryKey: ["hub-device"], queryFn: api.getHubDevice });
   const linked = device.data?.status === "linked";
@@ -155,14 +154,14 @@ function BotcampAccountCard() {
     return (
       <section className="border-t border-[var(--color-border)] pt-8">
         <h2 className="mb-1 text-sm font-bold text-[var(--color-text)]">
-          Botcamp account
+          {tr("Botcamp account")}
         </h2>
         <p className="text-xs text-[var(--color-text-muted)]">
-          Not connected. Connect a Botcamp profile from the{" "}
+          {tr("Not connected. Connect a Botcamp profile from the")}{" "}
           <Link to="/hub" className="text-[var(--color-primary)] hover:underline">
-            Agent Hub
+            {tr("Agent Hub")}
           </Link>{" "}
-          to publish agents.
+          {tr("to publish agents.")}
         </p>
         {/* Disconnecting clears the local token immediately, which is what
             flips `linked` to false and lands here — a failed revoke still
@@ -183,11 +182,10 @@ function BotcampAccountCard() {
   return (
     <section className="border-t border-[var(--color-border)] pt-8">
       <h2 className="mb-1 text-sm font-bold text-[var(--color-text)]">
-        Botcamp account
+        {tr("Botcamp account")}
       </h2>
       <p className="mb-3 text-xs text-[var(--color-text-muted)]">
-        One Botcamp profile acts for this whole install — every publish is made
-        as this account.
+        {tr("One Botcamp profile acts for this whole install — every publish is made as this account.")}
       </p>
 
       <div className="space-y-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2.5">
@@ -197,31 +195,31 @@ function BotcampAccountCard() {
             className="flex items-center gap-1.5 text-sm text-[var(--color-text)]"
           >
             <Check className="h-3.5 w-3.5 text-[var(--color-primary)]" />
-            Connected as <span className="font-mono">{name}</span>
+            {tr("Connected as")} <span className="font-mono">{name}</span>
           </p>
           <button
             onClick={() => disconnect.mutate()}
             disabled={disconnect.isPending}
             className="shrink-0 text-xs text-[var(--color-text-muted)] underline hover:text-[var(--color-red)] disabled:opacity-50"
           >
-            {disconnect.isPending ? "Disconnecting…" : "Disconnect"}
+            {disconnect.isPending ? tr("Disconnecting…") : tr("Disconnect")}
           </button>
         </div>
 
         {me.isLoading && (
           <p className="text-[11px] text-[var(--color-text-muted)]">
-            Checking with Botcamp…
+            {tr("Checking with Botcamp…")}
           </p>
         )}
         {me.isError && errorStatus(me.error) !== 401 && (
           <p role="alert" className="text-[11px] text-[var(--color-red)]">
-            Could not verify this account with Botcamp: {(me.error as Error).message}
+            {tr("Could not verify this account with Botcamp:")} {(me.error as Error).message}
           </p>
         )}
 
         {scopes.length > 0 && (
           <p className="text-[11px] text-[var(--color-text-muted)]">
-            Scopes: <span className="font-mono">{scopes.join(", ")}</span>
+            {tr("Scopes:")} <span className="font-mono">{scopes.join(", ")}</span>
           </p>
         )}
         {scopes.length > 0 && !canPublish && (
@@ -230,9 +228,8 @@ function BotcampAccountCard() {
             className="flex items-center gap-1.5 text-[11px] text-amber-500"
           >
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-            This token cannot publish agents (missing{" "}
-            <span className="font-mono">agents:publish</span>). Publishing will be
-            refused until a token with that scope is linked.
+            {tr("This token cannot publish agents (missing")}{" "}
+            <span className="font-mono">agents:publish</span>{tr("). Publishing will be refused until a token with that scope is linked.")}
           </p>
         )}
       </div>
@@ -339,6 +336,7 @@ function useHubDevice() {
 type HubDevice = ReturnType<typeof useHubDevice>;
 
 export function HubDeviceField({ children }: { children?: ReactNode }) {
+  const tr = useTranslation();
   const device = useHubDevice();
   const { data, status, disconnect, busy } = device;
 
@@ -358,7 +356,7 @@ export function HubDeviceField({ children }: { children?: ReactNode }) {
             className="flex items-center gap-1 text-xs text-[var(--color-text)]"
           >
             <Check className="h-3.5 w-3.5 text-[var(--color-primary)]" />
-            Connected to Botcamp as{" "}
+            {tr("Connected to Botcamp as")}{" "}
             {/* A linked reply with no name or id in its `user` object still
                 holds a real token (BUG-6) — "as <nothing>" would read as
                 broken rather than merely anonymous. */}
@@ -371,7 +369,7 @@ export function HubDeviceField({ children }: { children?: ReactNode }) {
             disabled={busy}
             className="text-xs text-[var(--color-text-muted)] underline hover:text-[var(--color-red)] disabled:opacity-50"
           >
-            Disconnect
+            {tr("Disconnect")}
           </button>
         </div>
         {children}
@@ -391,6 +389,7 @@ export function HubDeviceField({ children }: { children?: ReactNode }) {
  * below it.
  */
 function HubDeviceSignInPanel({ device }: { device: HubDevice }) {
+  const tr = useTranslation();
   const { data, status, code, setCode, connect, disconnect, busy, revokeNotice } =
     device;
 
@@ -405,9 +404,9 @@ function HubDeviceSignInPanel({ device }: { device: HubDevice }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 font-semibold text-[var(--color-primary)] hover:underline"
         >
-          Sign in to Botcamp <ExternalLink className="h-3 w-3" />
+          {tr("Sign in to Botcamp")} <ExternalLink className="h-3 w-3" />
         </a>{" "}
-        and paste the code it shows you:
+        {tr("and paste the code it shows you:")}
       </p>
       <form
         className="flex items-center gap-2"
@@ -420,7 +419,7 @@ function HubDeviceSignInPanel({ device }: { device: HubDevice }) {
           value={code}
           onChange={(event) => setCode(event.target.value)}
           placeholder="XXXX-XXXX-XXXX"
-          aria-label="Botcamp connect code"
+          aria-label={tr("Botcamp connect code")}
           disabled={busy}
           className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-sm text-[var(--color-text)] disabled:opacity-50"
         />
@@ -429,7 +428,7 @@ function HubDeviceSignInPanel({ device }: { device: HubDevice }) {
           disabled={busy || !code.trim()}
           className="rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] disabled:opacity-50"
         >
-          {connect.isPending ? "Connecting…" : "Connect"}
+          {connect.isPending ? tr("Connecting…") : tr("Connect")}
         </button>
       </form>
 
@@ -482,6 +481,7 @@ function PossibleKeysCheck({
   onConfirm: (fingerprints: string[]) => void;
   onCancel: () => void;
 }) {
+  const tr = useTranslation();
   const [notKeys, setNotKeys] = useState<Set<string>>(new Set());
   const allChecked = keys.every((k) => notKeys.has(k.fingerprint));
 
@@ -501,11 +501,10 @@ function PossibleKeysCheck({
     >
       <p className="flex items-center gap-1.5 font-semibold text-[var(--color-text)]">
         <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
-        {keys.length === 1 ? "This value" : "These values"} may be a private key
+        {keys.length === 1 ? tr("This value") : tr("These values")} {tr("may be a private key")}
       </p>
       <p>
-        Open each file at that line. If it is a key, remove it from the agent. Tick it only if
-        it is something else — a transaction hash, a digest.
+        {tr("Open each file at that line. If it is a key, remove it from the agent. Tick it only if it is something else — a transaction hash, a digest.")}
       </p>
       <ul className="space-y-1">
         {keys.map((k) => (
@@ -520,7 +519,7 @@ function PossibleKeysCheck({
                 {k.path}:{k.line}
               </span>
               <span>({k.label})</span>
-              <span>— this is not a key</span>
+              <span>{tr("— this is not a key")}</span>
             </label>
           </li>
         ))}
@@ -531,10 +530,10 @@ function PossibleKeysCheck({
           disabled={busy || !allChecked}
           className="rounded border border-[var(--color-primary)]/40 bg-[var(--color-primary-fill)]/10 px-2 py-0.5 font-semibold text-[var(--color-primary)] disabled:opacity-50"
         >
-          Continue
+          {tr("Continue")}
         </button>
         <button onClick={onCancel} disabled={busy} className="underline disabled:opacity-50">
-          Cancel
+          {tr("Cancel")}
         </button>
       </div>
     </div>
@@ -550,6 +549,7 @@ function PossibleKeysCheck({
  * needed for the instant the browser takes to save it.
  */
 export function ExportAgentButton({ slug }: { slug: string }) {
+  const tr = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [possibleKeys, setPossibleKeys] = useState<PossibleKey[]>([]);
@@ -593,7 +593,7 @@ export function ExportAgentButton({ slug }: { slug: string }) {
       <button
         onClick={() => download()}
         disabled={busy}
-        title={`Export ${slug} as one file`}
+        title={tr("Export {name} as one file", { name: slug })}
         className="flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] transition-all hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)] disabled:opacity-50"
       >
         {busy ? (
@@ -601,7 +601,7 @@ export function ExportAgentButton({ slug }: { slug: string }) {
         ) : (
           <Download className="h-3.5 w-3.5" />
         )}
-        Export
+        {tr("Export")}
       </button>
     </span>
   );
@@ -630,6 +630,7 @@ export function ExportAgentButton({ slug }: { slug: string }) {
  * flight, a rejection with its reasons, or the eventual listing and badge.
  */
 export function PublishAgentButton({ slug }: { slug: string }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [preview, setPreview] = useState<{ files: string[]; bytes: number; version: number } | null>(
     null,
@@ -705,13 +706,13 @@ export function PublishAgentButton({ slug }: { slug: string }) {
       {receipt?.status === "pending" && (
         <span data-publish-status="pending" className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          Pending review ({receipt.submission_id})
+          {tr("Pending review (")}{receipt.submission_id})
         </span>
       )}
 
       {receipt?.status === "rejected" && !preview && (
         <span data-publish-status="rejected" className="text-xs text-[var(--color-red)]">
-          Rejected
+          {tr("Rejected")}
           {receipt.reasons.length > 0 && (
             <>: {receipt.reasons.map((r) => r.detail).join(" ")}</>
           )}
@@ -721,7 +722,7 @@ export function PublishAgentButton({ slug }: { slug: string }) {
       {receipt?.status === "published" && !preview && (
         <span data-publish-status="published" className="flex items-center gap-1 text-xs text-[var(--color-text-muted)]">
           <Check className="h-3.5 w-3.5 text-[var(--color-primary)]" />
-          Published as <span className="font-mono">{receipt.listing_id}</span>
+          {tr("Published as")} <span className="font-mono">{receipt.listing_id}</span>
           {receipt.badge && ` (${receipt.badge})`}
         </span>
       )}
@@ -741,25 +742,25 @@ export function PublishAgentButton({ slug }: { slug: string }) {
           className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-2.5 py-1 text-[11px] text-[var(--color-text-muted)]"
         >
           <span>
-            Uploading version {preview.version} — {preview.files.length} file
-            {preview.files.length !== 1 ? "s" : ""}, {preview.bytes} bytes
+            {tr("Uploading version")} {preview.version} — {preview.files.length} {tr("file")}
+            {preview.files.length !== 1 ? "s" : ""}, {preview.bytes} {tr("bytes")}
             {acknowledged.length > 0 &&
               `, with ${acknowledged.length} value${acknowledged.length !== 1 ? "s" : ""} you confirmed are not keys`}
-            . This leaves your machine and cannot be recalled from anybody's download.
+            {tr(". This leaves your machine and cannot be recalled from anybody's download.")}
           </span>
           <button
             onClick={send}
             disabled={busy}
             className="shrink-0 rounded border border-[var(--color-primary)]/40 bg-[var(--color-primary-fill)]/10 px-2 py-0.5 font-semibold text-[var(--color-primary)] disabled:opacity-50"
           >
-            {busy ? "Publishing…" : "Publish"}
+            {busy ? tr("Publishing…") : tr("Publish")}
           </button>
           <button
             onClick={() => setPreview(null)}
             disabled={busy}
             className="shrink-0 underline hover:text-[var(--color-text)] disabled:opacity-50"
           >
-            Cancel
+            {tr("Cancel")}
           </button>
         </span>
       ) : (
@@ -776,7 +777,7 @@ export function PublishAgentButton({ slug }: { slug: string }) {
             ) : (
               <Upload className="h-3.5 w-3.5" />
             )}
-            {receipt ? "Publish again" : "Publish"}
+            {receipt ? tr("Publish again") : tr("Publish")}
           </button>
         )
       )}
@@ -798,6 +799,7 @@ export function PublishAgentButton({ slug }: { slug: string }) {
  * an operator deciding whether to trust this warning actually needs.
  */
 export function HubInstallStatus({ slug }: { slug: string }) {
+  const tr = useTranslation();
   const status = useQuery({
     queryKey: ["hub-agent-status", slug],
     queryFn: () => api.getAgentHubStatus(slug),
@@ -818,9 +820,7 @@ export function HubInstallStatus({ slug }: { slug: string }) {
         className="flex items-center gap-1.5 text-xs text-[var(--color-red)]"
       >
         <AlertTriangle className="h-3.5 w-3.5" />
-        Botcamp no longer serves the version this was installed from. The
-        files installed here are unaffected — review before trusting this
-        agent further.
+        {tr("Botcamp no longer serves the version this was installed from. The files installed here are unaffected — review before trusting this agent further.")}
       </span>
     );
   }
@@ -832,7 +832,7 @@ export function HubInstallStatus({ slug }: { slug: string }) {
         title={`Last confirmed with Botcamp: ${data.checked_at || "never"}`}
         className="text-xs text-[var(--color-text-muted)]"
       >
-        Could not reach Botcamp to recheck this listing.
+        {tr("Could not reach Botcamp to recheck this listing.")}
       </span>
     );
   }
@@ -856,6 +856,7 @@ export function HubInstallStatus({ slug }: { slug: string }) {
  * call goes out, not after.
  */
 export function WithdrawListingButton({ slug }: { slug: string }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -895,7 +896,7 @@ export function WithdrawListingButton({ slug }: { slug: string }) {
         onCancel={() => setConfirming(false)}
         pending={withdraw.isPending}
         triggerLabel={`Withdraw ${slug} from the hub`}
-        confirmLabel="Confirm withdraw — does not recall anybody's download"
+        confirmLabel={tr("Confirm withdraw — does not recall anybody's download")}
         cancelLabel="Cancel withdraw"
       />
     </span>

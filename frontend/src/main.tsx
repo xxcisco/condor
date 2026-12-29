@@ -1,3 +1,4 @@
+import { LanguageProvider } from './components/LanguageProvider'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 // Typefaces (Satoshi, Geist Mono) are self-hosted via @font-face in index.css.
@@ -11,6 +12,8 @@ installErrorRecorder()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 )

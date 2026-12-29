@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -140,6 +141,7 @@ export const AgentKnowledge = memo(function AgentKnowledge({
    */
   onDirtyChange?: (dirty: boolean) => void;
 }) {
+  const tr = useTranslation();
   const [ownTab, setOwnTab] = useState<KnowledgeTabId>("brain");
   const activeTab = tab ?? ownTab;
   const setTab = useCallback(
@@ -424,10 +426,10 @@ export const AgentKnowledge = memo(function AgentKnowledge({
       {tabs.map((t) => {
         const name =
           t.countTitle !== undefined
-            ? `${t.label} (${t.countTitle})`
+            ? `${tr(t.label)} (${t.countTitle})`
             : t.count !== undefined && t.count > 0
-              ? `${t.label} (${t.count})`
-              : t.label;
+              ? `${tr(t.label)} (${t.count})`
+              : tr(t.label);
         const active = activeTab === t.id;
         return (
           /* Each section is its own key rather than a name in a list: a border,
@@ -458,7 +460,7 @@ export const AgentKnowledge = memo(function AgentKnowledge({
                 active ? "font-semibold" : "font-medium"
               }`}
             >
-              <span>{t.label}</span>
+              <span>{tr(t.label)}</span>
               {(t.countLabel || (t.count !== undefined && t.count > 0)) && (
                 <span
                   className={
@@ -643,7 +645,7 @@ export const AgentKnowledge = memo(function AgentKnowledge({
           </>
         ) : (
           <>
-            Delete{" "}
+            {tr("Delete")}{" "}
             <strong className="text-[var(--color-text)]">
               {deleting?.kind === "skill" ? deleting.card.name : ""}
             </strong>
@@ -743,6 +745,7 @@ function BrainTab({
   onDone: () => void;
   onDirtyChange: (dirty: boolean) => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
 
   if (editing) {
@@ -752,10 +755,10 @@ function BrainTab({
           onClick={onDone}
           className="mb-3 flex items-center gap-1 text-[11px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
         >
-          <ArrowLeft className="h-3 w-3" /> Back to the brain
+          <ArrowLeft className="h-3 w-3" /> {tr("Back to the brain")}
         </button>
         <MarkdownEditor
-          label="Brain"
+          label={tr("Brain")}
           sublabel="AGENT.md — identity & domain knowledge"
           content={brain.agent_md}
           // The agent page reads the same file under its own key, so a save
@@ -802,7 +805,7 @@ function BrainTab({
 
       <div className="mb-1 flex items-center justify-between gap-3">
         <p className="text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-          AGENT.md — identity &amp; domain knowledge
+          {tr("AGENT.md — identity &amp; domain knowledge")}
         </p>
         <EditButton onClick={onEdit} />
       </div>
@@ -811,7 +814,7 @@ function BrainTab({
           <ReactMarkdown remarkPlugins={GFM}>{prose}</ReactMarkdown>
         </div>
       ) : (
-        <Empty>This agent has no AGENT.md yet.</Empty>
+        <Empty>{tr("This agent has no AGENT.md yet.")}</Empty>
       )}
     </div>
   );
@@ -837,6 +840,7 @@ function ProposedSkill({
   proposal: SkillProposal;
   onRuled: () => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   const accept = useMutation({
     mutationFn: () => api.acceptAgentSkillProposal(slug),
@@ -852,7 +856,7 @@ function ProposedSkill({
   return (
     <div className="rounded border border-dashed border-[var(--color-primary)]/40 bg-[var(--color-surface)] px-3 py-2">
       <div className="flex items-center gap-1.5 text-[10px] text-[var(--color-primary)]">
-        <Sparkles className="h-3 w-3" /> Proposed from a conversation
+        <Sparkles className="h-3 w-3" /> {tr("Proposed from a conversation")}
       </div>
       <p className="mt-1 text-xs font-medium text-[var(--color-text)]">
         {proposal.name}
@@ -870,7 +874,7 @@ function ProposedSkill({
         ) : (
           <ChevronRight className="h-3 w-3" />
         )}
-        {open ? "Hide the steps" : "Read the steps"}
+        {open ? tr("Hide the steps") : tr("Read the steps")}
       </button>
       {open && (
         <div className="chat-markdown mt-2 text-xs text-[var(--color-text)]">
@@ -891,19 +895,19 @@ function ProposedSkill({
           ) : (
             <Check className="h-3 w-3" />
           )}
-          Accept
+          {tr("Accept")}
         </button>
         <button
           onClick={() => discard.mutate()}
           disabled={busy}
           className="flex items-center gap-1 rounded border border-[var(--color-border)] px-2 py-1 text-[11px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-red)]/50 hover:text-[var(--color-red)] disabled:opacity-50"
         >
-          <X className="h-3 w-3" /> Discard
+          <X className="h-3 w-3" /> {tr("Discard")}
         </button>
       </div>
       {failure && (
         <p className="mt-1.5 text-[11px] text-[var(--color-red)]">
-          {failure instanceof Error ? failure.message : "Could not do that."}
+          {failure instanceof Error ? failure.message : tr("Could not do that.")}
         </p>
       )}
     </div>
@@ -935,16 +939,14 @@ function SkillsTab({
   /** Put the revision to the agent that owns it (FEAT-092). */
   onAskAgent?: (text: string) => void;
 }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-1.5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[11px] text-[var(--color-text-muted)]">
-          Playbooks the agent reads before hand-rolling a known flow. Click one
-          to read it exactly as the agent does. Switch one off and it leaves
-          this agent's context — from its next tick, or from your next message
-          in a chat that is already open.
+          {tr("Playbooks the agent reads before hand-rolling a known flow. Click one to read it exactly as the agent does. Switch one off and it leaves this agent's context — from its next tick, or from your next message in a chat that is already open.")}
         </p>
-        <AddButton onClick={onCreate} label="New playbook" />
+        <AddButton onClick={onCreate} label={tr("New playbook")} />
       </div>
       {brain.skill_proposal && (
         <ProposedSkill
@@ -957,7 +959,7 @@ function SkillsTab({
         // A pending proposal is already the whole tab: an empty-library notice
         // under its card reads as a contradiction.
         brain.skill_proposal ? null : (
-          <Empty>No playbooks in this agent's library.</Empty>
+          <Empty>{tr("No playbooks in this agent's library.")}</Empty>
         )
       ) : (
         brain.skills.map((s) => (
@@ -967,19 +969,19 @@ function SkillsTab({
             badges={
               <>
                 {s.muted && (
-                  <Chip title="Switched off — this agent is never told it exists">
-                    muted
+                  <Chip title={tr("Switched off — this agent is never told it exists")}>
+                    {tr("muted")}
                   </Chip>
                 )}
                 {s.shared && (
                   <Chip
                     title={
                       s.inherited
-                        ? "From the shared library — read-only here"
-                        : "In the shared library"
+                        ? tr("From the shared library — read-only here")
+                        : tr("In the shared library")
                     }
                   >
-                    shared
+                    {tr("shared")}
                   </Chip>
                 )}
                 {s.references_routine && (
@@ -987,8 +989,8 @@ function SkillsTab({
                     tone={s.routine_ok ? "accent" : "warn"}
                     title={
                       s.routine_ok
-                        ? "Click to open this routine"
-                        : "This playbook points at a routine that no longer exists"
+                        ? tr("Click to open this routine")
+                        : tr("This playbook points at a routine that no longer exists")
                     }
                     onClick={
                       s.routine_ok && onGoToRoutine
@@ -1058,23 +1060,23 @@ function MemoriesTab({
   onDelete: (memory: MemoryCard) => void;
   onCreate: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-1.5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[11px] text-[var(--color-text-muted)]">
-          What this agent remembers about you — yours alone, and separate from
-          every other agent's.
+          {tr("What this agent remembers about you — yours alone, and separate from every other agent's.")}
         </p>
-        <AddButton onClick={onCreate} label="New memory" />
+        <AddButton onClick={onCreate} label={tr("New memory")} />
       </div>
       {brain.memories.length === 0 ? (
-        <Empty>Nothing remembered in this domain yet.</Empty>
+        <Empty>{tr("Nothing remembered in this domain yet.")}</Empty>
       ) : (
         brain.memories.map((m) => (
           <Row
             key={m.name}
             title={m.name}
-            badges={<Chip title="Memory type">{m.type}</Chip>}
+            badges={<Chip title={tr("Memory type")}>{m.type}</Chip>}
             subtitle={m.description}
             onClick={() => onOpen(m)}
             onEdit={() => onEdit(m)}
@@ -1114,6 +1116,7 @@ function ToolsTab({
   /** Ask the agent about this tool — it has no body to edit (FEAT-092). */
   onAskAgent?: (text: string) => void;
 }) {
+  const tr = useTranslation();
   const grouped = TOOL_SERVERS.map((server) => ({
     ...server,
     tools: brain.tools.filter((t) => t.server === server.id),
@@ -1126,17 +1129,15 @@ function ToolsTab({
   return (
     <div className="space-y-1.5">
       <p className="text-[11px] text-[var(--color-text-muted)]">
-        Every tool this agent's seat mounts. Switch one off and the model is no
-        longer told it exists — from the next tick, or from your next message in
-        an open chat.
+        {tr("Every tool this agent's seat mounts. Switch one off and the model is no longer told it exists — from the next tick, or from your next message in an open chat.")}
       </p>
       <p className="text-[11px] text-[var(--color-text-muted)]">
         {brain.tools_unrestricted
-          ? "AGENT.md names no allowlist, so nothing narrows this further. Naming tools there limits the agent to exactly those — edit it in the Brain tab, where it is written."
-          : "AGENT.md names an allowlist: only the tools marked allowlisted are mounted, and the rest are never offered to the agent. Edit it in the Brain tab, where it is written."}
+          ? tr("AGENT.md names no allowlist, so nothing narrows this further. Naming tools there limits the agent to exactly those — edit it in the Brain tab, where it is written.")
+          : tr("AGENT.md names an allowlist: only the tools marked allowlisted are mounted, and the rest are never offered to the agent. Edit it in the Brain tab, where it is written.")}
       </p>
       {brain.tools.length === 0 ? (
-        <Empty>No tools mounted on this agent's seat.</Empty>
+        <Empty>{tr("No tools mounted on this agent's seat.")}</Empty>
       ) : (
         grouped.map((group) => (
           <div key={group.id} className="space-y-1.5 pt-1">
@@ -1150,18 +1151,18 @@ function ToolsTab({
                 badges={
                   <>
                     {t.muted && (
-                      <Chip title="Switched off — this agent is never told it exists">
-                        muted
+                      <Chip title={tr("Switched off — this agent is never told it exists")}>
+                        {tr("muted")}
                       </Chip>
                     )}
                     {t.allowlisted && (
-                      <Chip title="Named in the AGENT.md tool allowlist">
-                        allowlisted
+                      <Chip title={tr("Named in the AGENT.md tool allowlist")}>
+                        {tr("allowlisted")}
                       </Chip>
                     )}
                     {offList(t) && (
-                      <Chip title="Left out of the AGENT.md allowlist — this agent is never told it exists">
-                        not in allowlist
+                      <Chip title={tr("Left out of the AGENT.md allowlist — this agent is never told it exists")}>
+                        {tr("not in allowlist")}
                       </Chip>
                     )}
                   </>
@@ -1212,29 +1213,23 @@ function RoutinesTab({
   /** Put the improvement to the agent that runs it (FEAT-092). */
   onAskAgent?: (text: string) => void;
 }) {
+  const tr = useTranslation();
   const anyPending = brain.routines.some((r) => r.pending);
   return (
     <div className="space-y-1.5">
       <div className="flex items-start justify-between gap-3">
         <p className="text-[11px] text-[var(--color-text-muted)]">
-          Scripts this agent can run on demand or on a schedule. Its own library
-          first, then the shared one every agent reads. Switching one off takes
-          it out of this agent from its next tick, or from your next message in
-          a chat that is already open — /routines still lists and runs it.
+          {tr("Scripts this agent can run on demand or on a schedule. Its own library first, then the shared one every agent reads. Switching one off takes it out of this agent from its next tick, or from your next message in a chat that is already open — /routines still lists and runs it.")}
         </p>
         {action}
       </div>
       {anyPending && (
         <p className="rounded border border-amber-500/40 bg-amber-500/5 px-2.5 py-1.5 text-[11px] text-amber-400">
-          Some of these routines came from an imported bundle and have not run
-          here yet. A routine runs as Python inside the Condor process, with no
-          sandbox — open it, read it, then Allow it. Allowing is separate from
-          the on/off switch: the switch says whether this agent may use it, Allow
-          says whether its code may run at all.
+          {tr("Some of these routines came from an imported bundle and have not run here yet. A routine runs as Python inside the Condor process, with no sandbox — open it, read it, then Allow it. Allowing is separate from the on/off switch: the switch says whether this agent may use it, Allow says whether its code may run at all.")}
         </p>
       )}
       {brain.routines.length === 0 ? (
-        <Empty>No routines this agent can run.</Empty>
+        <Empty>{tr("No routines this agent can run.")}</Empty>
       ) : (
         brain.routines.map((r) => (
           <Row
@@ -1247,31 +1242,31 @@ function RoutinesTab({
                     tone="warn"
                     title={
                       r.pending_reason === "changed"
-                        ? "Allowed before, but the file has changed since — read it again, then allow it"
-                        : "Imported code that has never run here — read it, then allow it"
+                        ? tr("Allowed before, but the file has changed since — read it again, then allow it")
+                        : tr("Imported code that has never run here — read it, then allow it")
                     }
                     onClick={
                       onAllow && !allowing ? () => onAllow(r.name) : undefined
                     }
                   >
                     {r.pending_reason === "changed"
-                      ? "changed — allow"
-                      : "not allowed to run — allow"}
+                      ? tr("changed — allow")
+                      : tr("not allowed to run — allow")}
                   </Chip>
                 )}
                 {r.muted && (
-                  <Chip title="Switched off — this agent cannot run it">
-                    muted
+                  <Chip title={tr("Switched off — this agent cannot run it")}>
+                    {tr("muted")}
                   </Chip>
                 )}
                 {r.continuous && (
-                  <Chip title="Runs in a loop until stopped">
-                    ♾️ continuous
+                  <Chip title={tr("Runs in a loop until stopped")}>
+                    {tr("♾️ continuous")}
                   </Chip>
                 )}
                 {r.source === "global" && brain.slug !== "condor" && (
-                  <Chip title="From the shared library every agent reads">
-                    shared
+                  <Chip title={tr("From the shared library every agent reads")}>
+                    {tr("shared")}
                   </Chip>
                 )}
               </>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
@@ -34,6 +35,7 @@ interface Props {
  * and the fold is aggregatePnlSeries' (ARCH-243).
  */
 export function ControllerPnlChart({ server, controllerId, botName, deployedAt, height = 400, currencySymbol = "$", convert, controller }: Props) {
+  const tr = useTranslation();
   // How finely to sample depends on how long this controller has actually been
   // running: a month-old bot at 5m is 8,640 points to draw a line 720 hourly
   // ones draw identically — and the route caps a page at 1000 rows, so asking
@@ -147,14 +149,14 @@ export function ControllerPnlChart({ server, controllerId, botName, deployedAt, 
   return (
     <PnlEvolutionChart
       data={data}
-      title="PnL Evolution"
+      title={tr("PnL Evolution")}
       pnlHeight={pnlH}
       volumeHeight={height - pnlH}
       currencySymbol={currencySymbol}
       notice={
         raw?.truncated
           ? {
-              label: "partial history",
+              label: tr("partial history"),
               detail:
                 "This controller has more stored history than one chart may load at once, so the series starts later than its deploy.",
             }

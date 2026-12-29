@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -42,6 +43,7 @@ function describe(entry: AuditEntry): string {
 }
 
 export function AuditTrail() {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
 
   const { data: entries = [], isLoading } = useQuery({
@@ -65,10 +67,10 @@ export function AuditTrail() {
           <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" />
         )}
         <span className="text-sm font-semibold text-[var(--color-text)]">
-          Audit log
+          {tr("Audit log")}
         </span>
         <span className="text-xs text-[var(--color-text-muted)]">
-          who granted what to whom
+          {tr("who granted what to whom")}
         </span>
       </button>
 
@@ -80,7 +82,7 @@ export function AuditTrail() {
             </div>
           ) : entries.length === 0 ? (
             <p className="py-2 text-xs text-[var(--color-text-muted)]">
-              Nothing recorded yet.
+              {tr("Nothing recorded yet.")}
             </p>
           ) : (
             <ul className="space-y-1.5">

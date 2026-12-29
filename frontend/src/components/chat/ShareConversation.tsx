@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import {
@@ -165,6 +166,7 @@ export function ShareConversation({
   open: boolean;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [confirming, setConfirming] = useState(false);
   useEscapeKey(open, onClose);
@@ -263,18 +265,16 @@ export function ShareConversation({
         <div className="border-b border-[var(--color-border)] p-5">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-[var(--color-text)]">
             <Share2 className="h-4 w-4" />
-            Share this chat with Condor
+            {tr("Share this chat with Condor")}
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[var(--color-text-muted)]">
-            Real conversations are what make the agents better. Below is exactly
-            what would be sent — read it first. Nothing leaves this install
-            unless you press Share.
+            {tr("Real conversations are what make the agents better. Below is exactly what would be sent — read it first. Nothing leaves this install unless you press Share.")}
           </p>
         </div>
 
         {isLoading && (
           <div className="flex items-center justify-center gap-2 p-12 text-sm text-[var(--color-text-muted)]">
-            <Loader2 className="h-4 w-4 animate-spin" /> Redacting…
+            <Loader2 className="h-4 w-4 animate-spin" /> {tr("Redacting…")}
           </div>
         )}
 
@@ -302,17 +302,17 @@ export function ShareConversation({
                   <Share2 className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]" />
                   <span className="flex-1">
                     {sweep.excluded
-                      ? "Excluded — this chat is not shared automatically."
+                      ? tr("Excluded — this chat is not shared automatically.")
                       : sweep.shared
-                        ? "Shared automatically. You can take it back below."
-                        : "Automatic sharing is on: this chat will be sent once it has been idle for half an hour."}
+                        ? tr("Shared automatically. You can take it back below.")
+                        : tr("Automatic sharing is on: this chat will be sent once it has been idle for half an hour.")}
                   </span>
                   <button
                     onClick={() => exclude.mutate(!sweep.excluded)}
                     disabled={exclude.isPending}
                     className="shrink-0 rounded px-1.5 py-0.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface)] hover:text-[var(--color-text)] disabled:opacity-60"
                   >
-                    {sweep.excluded ? "Include it" : "Not this one"}
+                    {sweep.excluded ? tr("Include it") : tr("Not this one")}
                   </button>
                 </div>
               )}
@@ -323,23 +323,18 @@ export function ShareConversation({
               <p className="flex items-start gap-2 text-xs text-[var(--color-text-muted)]">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>
-                  Amounts, prices and PnL are <strong>kept</strong> — without
-                  them nobody can tell whether the agent got the answer right.
-                  Redaction is best-effort on free text, so if you pasted
-                  something sensitive into the chat, check for it below.
+                  Amounts, prices and PnL are <strong>{tr("kept")}</strong> {tr("— without them nobody can tell whether the agent got the answer right. Redaction is best-effort on free text, so if you pasted something sensitive into the chat, check for it below.")}
                 </span>
               </p>
               {data.truncated && (
                 <p className="text-xs text-[var(--color-text-muted)]">
-                  This chat is over the size limit, so {data.turns_omitted}{" "}
-                  turns from the middle were dropped. The start and the end are
-                  intact.
+                  {tr("This chat is over the size limit, so")} {data.turns_omitted}{" "}
+                  {tr("turns from the middle were dropped. The start and the end are intact.")}
                 </p>
               )}
               {data.shared && (
                 <p className="text-xs text-[var(--color-text-muted)]">
-                  Already shared (revision {data.revision}). Sharing again
-                  replaces that copy rather than adding a second one.
+                  Already shared (revision {data.revision}{tr("). Sharing again replaces that copy rather than adding a second one.")}
                 </p>
               )}
             </div>
@@ -356,9 +351,7 @@ export function ShareConversation({
                   the Include it button above. */}
               {data.shared && (
                 <p className="mb-3 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                  Unsharing deletes our copy and stops this chat being shared
-                  automatically — it will not be sent again unless you press
-                  Include it above, or Share here yourself.
+                  {tr("Unsharing deletes our copy and stops this chat being shared automatically — it will not be sent again unless you press Include it above, or Share here yourself.")}
                 </p>
               )}
               <div className="flex items-center justify-between gap-2">
@@ -368,7 +361,7 @@ export function ShareConversation({
                     className="flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
                   >
                     <Download className="h-3.5 w-3.5" />
-                    Download instead
+                    {tr("Download instead")}
                   </button>
                   {data.shared && (
                     <button
@@ -377,7 +370,7 @@ export function ShareConversation({
                       className="flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-red)] hover:bg-[var(--color-surface-hover)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
-                      Unshare
+                      {tr("Unshare")}
                     </button>
                   )}
                 </div>
@@ -387,7 +380,7 @@ export function ShareConversation({
                     onClick={onClose}
                     className="rounded-md px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
                   >
-                    Cancel
+                    {tr("Cancel")}
                   </button>
                   {confirming ? (
                     <button
@@ -400,7 +393,7 @@ export function ShareConversation({
                       ) : (
                         <Send className="h-3.5 w-3.5" />
                       )}
-                      Yes, send this
+                      {tr("Yes, send this")}
                     </button>
                   ) : (
                     <button
@@ -408,7 +401,7 @@ export function ShareConversation({
                       className="flex items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)]"
                     >
                       <Share2 className="h-3.5 w-3.5" />
-                      {data.shared ? "Share again" : "Share"}
+                      {data.shared ? tr("Share again") : tr("Share")}
                     </button>
                   )}
                 </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQueryClient, useQuery, useMutation } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -81,6 +82,7 @@ function ContextMenu({
   onClone: (file: FileEntry) => void;
   onNewConfig: (file: FileEntry) => void;
 }) {
+  const tr = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
 
   // Positioned at the click point rather than hung off a trigger, so this is
@@ -101,7 +103,7 @@ function ContextMenu({
           className="flex items-center gap-2 w-full px-3 py-1.5 text-left hover:bg-[var(--color-surface-hover)] text-[var(--color-text)]"
         >
           <Copy className="h-3 w-3" />
-          Clone
+          {tr("Clone")}
         </button>
       )}
       {state.file.kind === "controller" && (
@@ -110,7 +112,7 @@ function ContextMenu({
           className="flex items-center gap-2 w-full px-3 py-1.5 text-left hover:bg-[var(--color-surface-hover)] text-[var(--color-text)]"
         >
           <Plus className="h-3 w-3" />
-          New Config
+          {tr("New Config")}
         </button>
       )}
       <button
@@ -118,7 +120,7 @@ function ContextMenu({
         className="flex items-center gap-2 w-full px-3 py-1.5 text-left hover:bg-[var(--color-red)]/10 text-[var(--color-red)]"
       >
         <Trash2 className="h-3 w-3" />
-        Delete
+        {tr("Delete")}
       </button>
     </div>
   );
@@ -137,6 +139,7 @@ function FileTree({
   onSelect: (file: FileEntry) => void;
   onContextMenu: (e: React.MouseEvent, file: FileEntry) => void;
 }) {
+  const tr = useTranslation();
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -172,7 +175,7 @@ function FileTree({
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search files..."
+          placeholder={tr("Search files...")}
           className="w-full rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-xs text-[var(--color-text)] placeholder-[var(--color-text-muted)]/50 outline-none focus:border-[var(--color-primary)]"
         />
       </div>
@@ -297,6 +300,7 @@ function EditorPane({
   onSaved: (id: string, newOriginal: string) => void;
   onDelete: (file: FileEntry) => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const isDirty = tab.content !== tab.originalContent;
   const [yamlError, setYamlError] = useState<string | null>(null);
@@ -384,12 +388,12 @@ function EditorPane({
           </span>
           {tab.readOnly && (
             <span className="rounded bg-[var(--color-surface)] px-1.5 py-0.5 text-[10px] uppercase tracking-wider">
-              read-only
+              {tr("read-only")}
             </span>
           )}
           {isDirty && (
             <span className="text-[var(--color-warning)] text-[10px] uppercase tracking-wider font-medium">
-              modified
+              {tr("modified")}
             </span>
           )}
         </div>
@@ -397,18 +401,18 @@ function EditorPane({
           {yamlError && (
             <span className="flex items-center gap-1 text-xs text-[var(--color-red)]">
               <AlertTriangle className="h-3 w-3" />
-              YAML error
+              {tr("YAML error")}
             </span>
           )}
           {saveMutation.isError && (
             <span className="text-xs text-[var(--color-red)]">
-              {saveMutation.error instanceof Error ? saveMutation.error.message : "Save failed"}
+              {saveMutation.error instanceof Error ? saveMutation.error.message : tr("Save failed")}
             </span>
           )}
           <button
             onClick={() => onDelete(tab.file)}
             className="p-1 rounded text-[var(--color-text-muted)] hover:text-[var(--color-red)] hover:bg-[var(--color-red)]/10 transition-colors"
-            title="Delete"
+            title={tr("Delete")}
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>
@@ -418,7 +422,7 @@ function EditorPane({
               className="flex items-center gap-1 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset
+              {tr("Reset")}
             </button>
           )}
           {!tab.readOnly && (
@@ -434,7 +438,7 @@ function EditorPane({
               ) : (
                 <Save className="h-3 w-3" />
               )}
-              {saveMutation.isPending ? "Saving..." : saveMutation.isSuccess && !isDirty ? "Saved" : "Save"}
+              {saveMutation.isPending ? tr("Saving...") : saveMutation.isSuccess && !isDirty ? tr("Saved") : tr("Save")}
             </button>
           )}
         </div>
@@ -470,6 +474,7 @@ function ModalShell({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const tr = useTranslation();
   return (
     <div
       className={`fixed inset-0 z-[60] flex-col bg-[var(--color-bg)] ${open ? "flex" : "hidden"}`}
@@ -482,7 +487,7 @@ function ModalShell({
         <button
           onClick={onClose}
           className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-          title="Close (Esc)"
+          title={tr("Close (Esc)")}
         >
           <X className="h-4 w-4" />
         </button>
@@ -505,6 +510,7 @@ function ModalShell({
  * it so a hidden editor is inert.
  */
 export function EditorModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const tr = useTranslation();
   const { server } = useServer();
   const queryClient = useQueryClient();
   const [openTabs, setOpenTabs] = useState<OpenTab[]>([]);
@@ -725,7 +731,7 @@ export function EditorModal({ open, onClose }: { open: boolean; onClose: () => v
           <div className="px-2 py-2 border-b border-[var(--color-border)]/50 space-y-1.5">
             <div className="flex items-center justify-between px-1">
               <span className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wider flex items-center gap-1">
-                Explorer
+                {tr("Explorer")}
                 {hasDirtyTabs && (
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-warning)]" />
                 )}
@@ -734,14 +740,14 @@ export function EditorModal({ open, onClose }: { open: boolean; onClose: () => v
                 <button
                   onClick={() => setShowUpload(true)}
                   className="p-1 rounded hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                  title="Upload file"
+                  title={tr("Upload file")}
                 >
                   <Upload className="h-3.5 w-3.5" />
                 </button>
                 <button
                   onClick={() => setNewConfigTarget({})}
                   className="p-1 rounded hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                  title="New config from template"
+                  title={tr("New config from template")}
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -758,7 +764,7 @@ export function EditorModal({ open, onClose }: { open: boolean; onClose: () => v
                 }`}
               >
                 <FileText className="h-3 w-3" />
-                Configs
+                {tr("Configs")}
               </button>
               <button
                 onClick={() => setExplorerView("controllers")}
@@ -769,7 +775,7 @@ export function EditorModal({ open, onClose }: { open: boolean; onClose: () => v
                 }`}
               >
                 <Code2 className="h-3 w-3" />
-                Controllers
+                {tr("Controllers")}
               </button>
             </div>
           </div>
@@ -813,7 +819,7 @@ export function EditorModal({ open, onClose }: { open: boolean; onClose: () => v
                         ? "bg-[var(--color-primary-fill)]/10 text-[var(--color-primary)]"
                         : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                     }`}
-                    title="Toggle split view"
+                    title={tr("Toggle split view")}
                   >
                     <SplitSquareHorizontal className="h-3.5 w-3.5" />
                   </button>
@@ -849,9 +855,9 @@ export function EditorModal({ open, onClose }: { open: boolean; onClose: () => v
             <div className="flex items-center justify-center h-full text-[var(--color-text-muted)]">
               <div className="text-center space-y-2">
                 <Code2 className="h-10 w-10 mx-auto opacity-40" />
-                <p className="text-sm">Select a file from the explorer</p>
+                <p className="text-sm">{tr("Select a file from the explorer")}</p>
                 <p className="text-xs opacity-60">
-                  Controllers (.py) and Configs (.yml)
+                  {tr("Controllers (.py) and Configs (.yml)")}
                 </p>
               </div>
             </div>

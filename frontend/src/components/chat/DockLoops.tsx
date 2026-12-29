@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
@@ -34,6 +35,7 @@ export function DockLoops({
   server: string;
   onOpenLoop: (agentSlug: string, strategySlug: string) => void;
 }) {
+  const tr = useTranslation();
   const { loops, isLoading: loopsLoading } = useLiveLoops();
   const { data: agents = [], isLoading: agentsLoading } = useQuery(
     agentsQuery(),
@@ -58,7 +60,7 @@ export function DockLoops({
         />
       </div>
       {/* Every loop, on every server — the global view this section narrows. */}
-      <DockOpenLink to="/?panel=loops" label="Open all loops" />
+      <DockOpenLink to="/?panel=loops" label={tr("Open all loops")} />
     </div>
   );
 }

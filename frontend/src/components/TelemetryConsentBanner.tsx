@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
@@ -26,6 +27,7 @@ import {
  * decided.
  */
 export function TelemetryConsentBanner() {
+  const tr = useTranslation();
   const { data } = useTelemetry();
   const setLevel = useSetTelemetryLevel();
   const markShown = useMarkTelemetryNoticeShown();
@@ -51,13 +53,13 @@ export function TelemetryConsentBanner() {
       {/* `min-w-0` so the copy wraps inside its own column instead of pushing
           the buttons onto a row of their own. */}
       <p className="min-w-0 flex-1 text-xs leading-relaxed text-[var(--color-text)]">
-        <strong className="font-semibold">{disclosure.headline}.</strong>{" "}
-        <span className="text-[var(--color-text-muted)]">{disclosure.summary}</span>{" "}
+        <strong className="font-semibold">{tr(disclosure.headline)}.</strong>{" "}
+        <span className="text-[var(--color-text-muted)]">{tr(disclosure.summary)}</span>{" "}
         <Link
           to="/settings?tab=privacy"
           className="whitespace-nowrap underline underline-offset-2 hover:text-[var(--color-primary)]"
         >
-          Turn off or see details
+          {tr("Turn off or see details")}
         </Link>
       </p>
 
@@ -70,13 +72,13 @@ export function TelemetryConsentBanner() {
           onClick={() => setLevel.mutate("usage")}
           className="whitespace-nowrap rounded-md bg-[var(--color-primary-fill)] px-3 py-1 text-xs font-medium text-[var(--on-primary)] transition-colors hover:opacity-90 disabled:opacity-60"
         >
-          {disclosure.acknowledge}
+          {tr(disclosure.acknowledge)}
         </button>
       </div>
 
       {setLevel.isError && (
         <p className="w-full text-xs text-[var(--color-red)]">
-          Could not save that. {(setLevel.error as Error).message}
+          {tr("Could not save that.")} {(setLevel.error as Error).message}
         </p>
       )}
     </div>

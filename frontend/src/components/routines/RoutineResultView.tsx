@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { useAuthedImage } from "@/hooks/useAuthedImage";
@@ -73,6 +74,7 @@ function KpiBar({ kpis }: { kpis: KpiSection[] }) {
 }
 
 export function RoutineResultView({ instance }: Props) {
+  const tr = useTranslation();
   const [rawOpen, setRawOpen] = useState(false);
 
   if (!instance.has_result && !instance.result_text) {
@@ -144,7 +146,7 @@ export function RoutineResultView({ instance }: Props) {
               className="flex w-full items-center gap-1.5 px-3 py-2 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               {rawOpen ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
-              Raw Output
+              {tr("Raw Output")}
             </button>
             {rawOpen && (
               <pre className="max-h-60 overflow-auto border-t border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-xs text-[var(--color-text)] font-mono whitespace-pre-wrap">

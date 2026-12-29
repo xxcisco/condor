@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useMemo, useRef } from "react";
@@ -43,6 +44,7 @@ export function TickOverlay({
   onClose: () => void;
   className: string;
 }) {
+  const tr = useTranslation();
   const { data: journalData } = useQuery({
     queryKey: ["strategy", slug, sslug, "session", sessionNum, "journal"],
     queryFn: () => api.getSessionJournal(slug, sslug, sessionNum),
@@ -96,8 +98,8 @@ export function TickOverlay({
             data-tick-prev
             onClick={() => prev !== null && onSelectTick(prev)}
             disabled={prev === null}
-            aria-label="Previous tick"
-            title="Previous tick (←)"
+            aria-label={tr("Previous tick")}
+            title={tr("Previous tick (←)")}
             className={stepButton}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -107,14 +109,14 @@ export function TickOverlay({
             data-tick-next
             onClick={() => next !== null && onSelectTick(next)}
             disabled={next === null}
-            aria-label="Next tick"
-            title="Next tick (→)"
+            aria-label={tr("Next tick")}
+            title={tr("Next tick (→)")}
             className={stepButton}
           >
             <ChevronRight className="h-4 w-4" />
           </button>
           <span className="ml-1 truncate text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-            Tick #{tick} · session {sessionNum}
+            {tr("Tick #")}{tick} {tr("· session")} {sessionNum}
           </span>
           {index >= 0 && (
             <span
@@ -128,7 +130,7 @@ export function TickOverlay({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close tick"
+          aria-label={tr("Close tick")}
           className="rounded p-1 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
         >
           <X className="h-4 w-4" />

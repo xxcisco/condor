@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -30,6 +31,7 @@ export function ControllersTab({
   slug: string;
   controllers: ControllerCard[];
 }) {
+  const tr = useTranslation();
   const { server } = useServer();
   const statusKey = ["agent-controllers", slug, server] as const;
   const status = useQuery({
@@ -63,18 +65,16 @@ export function ControllersTab({
   return (
     <div className="space-y-1.5">
       <p className="text-[11px] text-[var(--color-text-muted)]">
-        Hummingbot controllers this agent carries in its own folder, then the
-        shared ones every agent reads. Status is against{" "}
+        {tr("Hummingbot controllers this agent carries in its own folder, then the shared ones every agent reads. Status is against")}{" "}
         {server ? (
           <strong className="text-[var(--color-text)]">{server}</strong>
         ) : (
           "the active server (none selected)"
         )}
-        . A missing one can be synced; a drifted one is only replaced after
-        you have read the diff, and the server copy is backed up first.
+        {tr(". A missing one can be synced; a drifted one is only replaced after you have read the diff, and the server copy is backed up first.")}
       </p>
       {controllers.length === 0 ? (
-        <Empty>No controllers in this agent's folder.</Empty>
+        <Empty>{tr("No controllers in this agent's folder.")}</Empty>
       ) : (
         controllers.map((c) => (
           <ControllerItem
@@ -162,6 +162,7 @@ function OverwritePair({
   pending: boolean;
   onConfirm: () => void;
 }) {
+  const tr = useTranslation();
   const [armed, setArmed] = useState(false);
   if (!armed) {
     return (
@@ -194,7 +195,7 @@ function OverwritePair({
         disabled={pending}
         onClick={() => setArmed(false)}
       >
-        Cancel
+        {tr("Cancel")}
       </button>
     </span>
   );
@@ -295,6 +296,7 @@ function ControllerItem({
   detail?: string;
   onChanged: () => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   const [result, setResult] = useState<ControllerActionResult | null>(null);
 
@@ -333,20 +335,20 @@ function ControllerItem({
                 {card.name}
               </span>
               {card.controller_type ? (
-                <Chip title="Controller type">{card.controller_type}</Chip>
+                <Chip title={tr("Controller type")}>{card.controller_type}</Chip>
               ) : (
                 <Chip tone="warn" title={card.type_error}>
-                  type unknown
+                  {tr("type unknown")}
                 </Chip>
               )}
               {card.shared && (
-                <Chip title="From the shared library every agent reads">
-                  shared
+                <Chip title={tr("From the shared library every agent reads")}>
+                  {tr("shared")}
                 </Chip>
               )}
               {card.styles.length > 0 && (
                 <Chip title={card.styles.join(", ")}>
-                  {card.styles.length} style
+                  {card.styles.length} {tr("style")}
                   {card.styles.length === 1 ? "" : "s"}
                 </Chip>
               )}
@@ -371,7 +373,7 @@ function ControllerItem({
                 disabled={sync.isPending}
                 onClick={() => sync.mutate(false)}
               >
-                Sync
+                {tr("Sync")}
               </button>
             )}
             {badge === "drift" && canPush && !reviewed && (
@@ -381,12 +383,12 @@ function ControllerItem({
                 disabled={sync.isPending}
                 onClick={() => sync.mutate(false)}
               >
-                Review diff
+                {tr("Review diff")}
               </button>
             )}
             {badge === "drift" && reviewed && (
               <OverwritePair
-                label="Overwrite server copy (backup kept)"
+                label={tr("Overwrite server copy (backup kept)")}
                 confirmLabel={confirmLabelFor(result)}
                 pending={sync.isPending}
                 onConfirm={() => sync.mutate(true)}
@@ -429,6 +431,7 @@ function ControllerReader({
   server: string | null;
   onChanged: () => void;
 }) {
+  const tr = useTranslation();
   const [style, setStyle] = useState<string | null>(null);
   const source = useQuery({
     queryKey: ["agent-controller-source", slug, card.name],
@@ -441,14 +444,14 @@ function ControllerReader({
       {card.styles.length > 0 && (
         <div className="flex flex-wrap items-center gap-1">
           <span className="text-[10px] text-[var(--color-text-muted)]">
-            Styles:
+            {tr("Styles:")}
           </span>
           <Chip
             tone={style === null ? "accent" : "muted"}
             onClick={() => setStyle(null)}
-            title="The controller's source"
+            title={tr("The controller's source")}
           >
-            source
+            {tr("source")}
           </Chip>
           {card.styles.map((s) => (
             <Chip
@@ -469,10 +472,10 @@ function ControllerReader({
           <p className="text-[11px] text-[var(--color-red)]">
             {source.error instanceof Error
               ? source.error.message
-              : "Could not read the source."}
+              : tr("Could not read the source.")}
           </p>
         ) : (
-          <Code text={source.data?.source ?? ""} label="controller source" />
+          <Code text={source.data?.source ?? ""} label={tr("controller source")} />
         )
       ) : (
         <StyleReader
@@ -512,6 +515,7 @@ function StyleReader({
   server: string | null;
   onChanged: () => void;
 }) {
+  const tr = useTranslation();
   const [result, setResult] = useState<ControllerActionResult | null>(null);
   const sample = useQuery({
     queryKey: ["agent-controller-sample", slug, card.name, style],
@@ -543,7 +547,7 @@ function StyleReader({
         <p className="text-[11px] text-[var(--color-red)]">
           {sample.error instanceof Error
             ? sample.error.message
-            : "Could not read this style."}
+            : tr("Could not read this style.")}
         </p>
       ) : (
         <Code text={sample.data?.yaml ?? ""} label={`${style} sample config`} />
@@ -556,13 +560,13 @@ function StyleReader({
             disabled={upload.isPending}
             onClick={() => upload.mutate(false)}
           >
-            Upload as {configName}
+            {tr("Upload as")} {configName}
           </button>
         ) : (
           <span className="text-[11px] text-[var(--color-text-muted)]">
             {server
-              ? "Upload needs a known controller type."
-              : "Select a server to upload this style."}
+              ? tr("Upload needs a known controller type.")
+              : tr("Select a server to upload this style.")}
           </span>
         )}
         {canOverwrite && (

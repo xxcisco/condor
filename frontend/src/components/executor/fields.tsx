@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   AlertTriangle,
@@ -34,6 +35,7 @@ export function PriceField({
   valid: boolean;
   hint?: string;
 }) {
+  const tr = useTranslation();
   const isActive = activePickField === field;
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -88,7 +90,7 @@ export function PriceField({
               ? "border-[var(--color-primary)] bg-[var(--color-primary-fill)]/20 text-[var(--color-primary)]"
               : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
           }`}
-          title="Pick from chart"
+          title={tr("Pick from chart")}
         >
           <Crosshair className="h-3.5 w-3.5" />
         </button>
@@ -362,13 +364,14 @@ export function AdvancedSection({
   onToggle: () => void;
   children: React.ReactNode;
 }) {
+  const tr = useTranslation();
   return (
     <div>
       <button
         onClick={onToggle}
         className="flex w-full items-center justify-between rounded px-1 py-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
       >
-        Advanced
+        {tr("Advanced")}
         {open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
       </button>
       {open && <div className="mt-2 space-y-2.5">{children}</div>}
@@ -426,6 +429,7 @@ export function AmountField({
   baseSymbol?: string;
   quoteSymbol?: string;
 }) {
+  const tr = useTranslation();
   const [inQuote, setInQuote] = useState(false);
   const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -471,7 +475,7 @@ export function AmountField({
   return (
     <div>
       <label htmlFor={id} className="mb-1 block text-xs text-[var(--color-text-muted)]">
-        Amount ({inQuote ? quoteAsset : baseAsset})
+        {tr("Amount (")}{inQuote ? quoteAsset : baseAsset})
       </label>
       <div className="flex items-center gap-1">
         <input
@@ -485,7 +489,7 @@ export function AmountField({
           onBlur={() => setLocalValue(displayValue === 0 ? "" : String(Number(displayValue.toPrecision(8))))}
           // A faint "0" read as a disabled field holding a value (UX review);
           // the amount is the one input every order needs, so it asks for it.
-          placeholder="Enter amount"
+          placeholder={tr("Enter amount")}
           className="flex-1 rounded border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
         />
         <button
@@ -514,11 +518,12 @@ export function LeverageField({
   dispatch: FieldDispatch;
   isSpot?: boolean;
 }) {
+  const tr = useTranslation();
   const id = useId();
   if (isSpot) {
     return (
       <div>
-        <label htmlFor={id} className="mb-1 block text-xs text-[var(--color-text-muted)]">Leverage</label>
+        <label htmlFor={id} className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Leverage")}</label>
         <div className="flex items-center gap-1">
           <input
             id={id}
@@ -527,7 +532,7 @@ export function LeverageField({
             disabled
             className="flex-1 rounded border border-[var(--color-border)] bg-[var(--color-bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--color-text-muted)] opacity-60"
           />
-          <span className="text-[10px] text-[var(--color-text-muted)]">x (spot)</span>
+          <span className="text-[10px] text-[var(--color-text-muted)]">{tr("x (spot)")}</span>
         </div>
       </div>
     );
@@ -538,7 +543,7 @@ export function LeverageField({
   const liqMovePct = value > 1 ? 100 / value : null;
   return (
     <div className="min-w-0">
-      <NumberField label="Leverage" value={value} field={field} dispatch={dispatch} step={1} min={1} suffix="x" />
+      <NumberField label={tr("Leverage")} value={value} field={field} dispatch={dispatch} step={1} min={1} suffix="x" />
       {liqMovePct !== null && (
         <p className="mt-0.5 text-[10px] text-amber-400">
           Liquidated after a ~{Number(liqMovePct.toPrecision(2))}% move against you
@@ -562,9 +567,10 @@ export function SideSelector({
   /** Spot has no position to be long or short of — the sides are Buy and Sell. */
   isSpot?: boolean;
 }) {
+  const tr = useTranslation();
   return (
     <div>
-      <SectionHeader>Direction</SectionHeader>
+      <SectionHeader>{tr("Direction")}</SectionHeader>
       <div className="mt-1.5 flex gap-1">
         {SIDE_OPTIONS.map((opt) => (
           <button

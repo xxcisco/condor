@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Mic, Volume2 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -6,6 +7,7 @@ import { api } from "@/lib/api";
 import type { VoicePrefs } from "@/lib/api";
 
 export function VoiceSettings() {
+  const tr = useTranslation();
   const qc = useQueryClient();
   const { data, isLoading } = useQuery({
     queryKey: ["voice-settings"],
@@ -57,10 +59,10 @@ export function VoiceSettings() {
       <section>
         <h3 className="mb-1 text-sm font-semibold text-[var(--color-text)]">
           <Volume2 className="mr-1.5 inline h-4 w-4" />
-          Whisper Model
+          {tr("Whisper Model")}
         </h3>
         <p className="mb-3 text-xs text-[var(--color-text-muted)]">
-          Larger models are more accurate but slower to transcribe.
+          {tr("Larger models are more accurate but slower to transcribe.")}
         </p>
         <div className="space-y-1">
           {Object.entries(models).map(([key, label]) => (
@@ -80,7 +82,7 @@ export function VoiceSettings() {
                 onChange={() => setForm({ ...form, whisper_model: key })}
                 className="accent-[var(--color-primary)]"
               />
-              <span className="text-sm text-[var(--color-text)]">{label}</span>
+              <span className="text-sm text-[var(--color-text)]">{tr(label)}</span>
             </label>
           ))}
         </div>
@@ -90,10 +92,10 @@ export function VoiceSettings() {
       <section>
         <h3 className="mb-1 text-sm font-semibold text-[var(--color-text)]">
           <Mic className="mr-1.5 inline h-4 w-4" />
-          Language
+          {tr("Language")}
         </h3>
         <p className="mb-3 text-xs text-[var(--color-text-muted)]">
-          Auto-detect works well for most cases. Fix the language for better accuracy if you always speak the same language.
+          {tr("Auto-detect works well for most cases. Fix the language for better accuracy if you always speak the same language.")}
         </p>
         <select
           value={form.language ?? ""}
@@ -104,7 +106,7 @@ export function VoiceSettings() {
         >
           {Object.entries(languages).map(([code, name]) => (
             <option key={code} value={code}>
-              {name}
+              {tr(name)}
             </option>
           ))}
         </select>
@@ -121,10 +123,10 @@ export function VoiceSettings() {
           />
           <div>
             <span className="text-sm font-medium text-[var(--color-text)]">
-              Auto-send after transcription
+              {tr("Auto-send after transcription")}
             </span>
             <p className="text-xs text-[var(--color-text-muted)]">
-              Send the message immediately after voice transcription completes. When off, the transcribed text is placed in the input for editing.
+              {tr("Send the message immediately after voice transcription completes. When off, the transcribed text is placed in the input for editing.")}
             </p>
           </div>
         </label>
@@ -133,8 +135,8 @@ export function VoiceSettings() {
       {/* Shortcut hint */}
       <section className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-3">
         <p className="text-xs text-[var(--color-text-muted)]">
-          <span className="font-medium text-[var(--color-text)]">Keyboard shortcut:</span>{" "}
-          Press <kbd className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 text-[10px] font-mono border border-[var(--color-border)]">⌘M</kbd> to start/stop voice recording from anywhere in the chat.
+          <span className="font-medium text-[var(--color-text)]">{tr("Keyboard shortcut:")}</span>{" "}
+          {tr("Press")} <kbd className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 text-[10px] font-mono border border-[var(--color-border)]">⌘M</kbd> {tr("to start/stop voice recording from anywhere in the chat.")}
         </p>
       </section>
 
@@ -149,16 +151,16 @@ export function VoiceSettings() {
         ) : saved ? (
           <>
             <Check className="h-4 w-4" />
-            Saved
+            {tr("Saved")}
           </>
         ) : (
-          "Save Voice Settings"
+          tr("Save Voice Settings")
         )}
       </button>
 
       {mutation.isError && (
         <p className="text-xs text-[var(--color-red)]">
-          Failed to save: {(mutation.error as Error).message}
+          {tr("Failed to save:")} {(mutation.error as Error).message}
         </p>
       )}
     </div>

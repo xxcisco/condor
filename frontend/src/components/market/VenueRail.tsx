@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMemo } from "react";
 import { Eye, KeyRound } from "lucide-react";
 
@@ -48,6 +49,7 @@ export function VenueRail({
   current,
   onChange,
 }: VenueRailProps) {
+  const tr = useTranslation();
   // `connectors` already arrives credentialed-first (see `orderBookVenues`), so
   // this is a partition that preserves the caller's order, never a re-sort.
   const [mine, viewOnly] = useMemo(() => {
@@ -71,11 +73,11 @@ export function VenueRail({
           up with rows, one header's height further down. */}
       <div
         role="listbox"
-        aria-label="Exchange"
+        aria-label={tr("Exchange")}
         className="min-h-0 flex-1 overflow-y-auto pb-2 pt-1"
       >
         <VenueGroup
-          label="Your accounts"
+          label={tr("Your accounts")}
           heading={grouped}
           icon={KeyRound}
           tone="mine"
@@ -85,7 +87,7 @@ export function VenueRail({
           onSelect={onChange}
         />
         <VenueGroup
-          label="View only"
+          label={tr("View only")}
           heading={grouped}
           icon={Eye}
           tone="viewOnly"
@@ -127,6 +129,7 @@ function VenueGroup({
   current: string;
   onSelect: (v: string) => void;
 }) {
+  const tr = useTranslation();
   if (!names.length) return null;
   const mine = tone === "mine";
   return (
@@ -175,7 +178,7 @@ function VenueGroup({
           <span className="truncate">{formatConnectorName(c)}</span>
           {c === current && (
             <span
-              title="The venue on the chart"
+              title={tr("The venue on the chart")}
               aria-hidden
               className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-text-muted)]"
             />

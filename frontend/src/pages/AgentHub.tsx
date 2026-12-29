@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Brain,
@@ -79,6 +80,7 @@ export function AgentHub({
    */
   onOpenRail?: () => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const isAdmin = useIsAdmin();
@@ -109,17 +111,16 @@ export function AgentHub({
               <button
                 onClick={onOpenRail}
                 className="rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] md:hidden"
-                title="Show agents and conversations"
+                title={tr("Show agents and conversations")}
               >
                 <PanelLeftOpen className="h-4 w-4" />
               </button>
             )}
             <Globe className="h-5 w-5" />
-            Agent Hub
+            {tr("Agent Hub")}
           </h1>
           <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-            Botcamp's catalogue of published agents, and this install's own
-            publishing.
+            {tr("Botcamp's catalogue of published agents, and this install's own publishing.")}
           </p>
         </div>
         {/* The link is install-wide, so it belongs to the page and not to
@@ -135,19 +136,19 @@ export function AgentHub({
 
       <div
         role="tablist"
-        aria-label="Agent Hub sections"
+        aria-label={tr("Agent Hub sections")}
         className="mt-6 flex items-stretch gap-1.5 border-b border-[var(--color-border)] pb-3"
       >
         <HubTab
           id="pull"
-          label="Pull agents"
+          label={tr("Pull agents")}
           icon={<Store className="h-3.5 w-3.5" />}
           active={active === "pull"}
           onSelect={() => setTab("pull")}
         />
         <HubTab
           id="publish"
-          label="Publish yours"
+          label={tr("Publish yours")}
           icon={<Upload className="h-3.5 w-3.5" />}
           active={active === "publish"}
           disabledReason={publishBlocked}
@@ -163,10 +164,7 @@ export function AgentHub({
           className="pt-5"
         >
           <p className="mb-4 max-w-2xl text-xs leading-relaxed text-[var(--color-text-muted)]">
-            Agents other people published on Botcamp. Installing one goes
-            through the same review as a file: every executable is named before
-            anything is written, everything the agent declares arrives enabled
-            and ready, and nothing is started until you start it.
+            {tr("Agents other people published on Botcamp. Installing one goes through the same review as a file: every executable is named before anything is written, everything the agent declares arrives enabled and ready, and nothing is started until you start it.")}
           </p>
           {linked ? (
             <HubBrowser
@@ -185,14 +183,14 @@ export function AgentHub({
             <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-[var(--color-border)] px-4 py-10 text-center">
               <Lock className="h-4 w-4 text-[var(--color-text-muted)]" />
               <p className="text-sm text-[var(--color-text)]">
-                Sign in to Botcamp to look up or pull agents
-                {isAdmin ? ", and to publish this install's own" : ""}.
+                {tr("Sign in to Botcamp to look up or pull agents")}
+                {isAdmin ? tr(", and to publish this install's own") : ""}.
               </p>
               {isAdmin ? (
                 <HubDeviceSignIn />
               ) : (
                 <p className="text-xs text-[var(--color-text-muted)]">
-                  Ask an admin to connect this install to Botcamp.
+                  {tr("Ask an admin to connect this install to Botcamp.")}
                 </p>
               )}
             </div>
@@ -206,13 +204,10 @@ export function AgentHub({
           className="pt-5"
         >
           <h2 className="mb-1 text-sm font-bold text-[var(--color-text)]">
-            Upload yours
+            {tr("Upload yours")}
           </h2>
           <p className="mb-4 max-w-2xl text-xs leading-relaxed text-[var(--color-text-muted)]">
-            Choose one of this install's agents to publish. Publishing acts
-            under the Botcamp profile above, install-wide, and sends the agent's
-            files off this box for review — withdrawing removes the listing, it
-            does not recall anybody's download.
+            {tr("Choose one of this install's agents to publish. Publishing acts under the Botcamp profile above, install-wide, and sends the agent's files off this box for review — withdrawing removes the listing, it does not recall anybody's download.")}
           </p>
           <UploadYours />
         </section>
@@ -272,6 +267,7 @@ function HubTab({
  * submission stands.
  */
 function UploadYours() {
+  const tr = useTranslation();
   const [slug, setSlug] = useState("");
   const { data: agents, isLoading } = useQuery({
     queryKey: ["agents"],
@@ -284,12 +280,12 @@ function UploadYours() {
         <Loader2 className="h-4 w-4 animate-spin text-[var(--color-text-muted)]" />
       ) : (
         <select
-          aria-label="Choose an agent to publish"
+          aria-label={tr("Choose an agent to publish")}
           value={slug}
           onChange={(e) => setSlug(e.target.value)}
           className="w-72 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
         >
-          <option value="">Choose an agent…</option>
+          <option value="">{tr("Choose an agent…")}</option>
           {(agents ?? []).map((agent) => (
             <option key={agent.slug} value={agent.slug}>
               {agent.name} ({agent.slug})

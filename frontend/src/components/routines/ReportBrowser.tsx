@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
@@ -111,6 +112,7 @@ export function ReportBrowser({
   onSourceChange,
   runContext,
 }: ReportBrowserProps) {
+  const tr = useTranslation();
   const { server } = useServer();
   // The conversation's server wins over the dashboard's selector: a routine
   // asked for beside a chat runs where that chat is pointed, not where a page
@@ -720,12 +722,12 @@ export function ReportBrowser({
   useViewFacts(() =>
     view === "output" && shownRun
       ? {
-          label: "Routine output",
+          label: tr("Routine output"),
           subject: `the output of the last ${activeSource} run`,
         }
       : selectedReport && view === "report"
         ? {
-            label: "Routine report",
+            label: tr("Routine report"),
             subject: `report "${selectedReport.title}" (${selectedReport.filename}) from ${activeSource}`,
           }
         : null,
@@ -802,10 +804,10 @@ export function ReportBrowser({
                   <button
                     onClick={() => setPhonePane("list")}
                     className="-ml-1 flex shrink-0 items-center gap-0.5 rounded p-1 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] md:hidden"
-                    aria-label="Back to the routine list"
+                    aria-label={tr("Back to the routine list")}
                   >
                     <ChevronLeft className="h-4 w-4" />
-                    Routines
+                    {tr("Routines")}
                   </button>
                 )}
                 {hasAgents && isCompact && (
@@ -819,7 +821,7 @@ export function ReportBrowser({
                   />
                 )}
                 <h2 className="truncate text-sm font-semibold text-[var(--color-text)]">
-                  {formatRoutineName(activeSource)}
+                  {tr(formatRoutineName(activeSource))}
                 </h2>
                 {agentOwner && effectiveScope !== agentOwner && (
                   <span className="flex items-center gap-0.5 rounded bg-purple-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-purple-400">
@@ -840,7 +842,7 @@ export function ReportBrowser({
                         <Clock className="inline h-2.5 w-2.5" /> {formatInterval(inst.schedule.interval_sec as number)}
                       </span>
                     )}
-                    <span className="text-[var(--color-text-muted)]">{inst.run_count} runs</span>
+                    <span className="text-[var(--color-text-muted)]">{inst.run_count} {tr("runs")}</span>
                     <InlineConfirm
                       confirming={confirmStop === inst.instance_id}
                       onRequest={() => setConfirmStop(inst.instance_id)}
@@ -852,7 +854,7 @@ export function ReportBrowser({
                       pending={stopMutation.isPending}
                       disabled={stopMutation.isPending}
                       triggerLabel="Stop"
-                      confirmLabel="Confirm stop"
+                      confirmLabel={tr("Confirm stop")}
                       cancelLabel="Cancel stop"
                     />
                   </div>
@@ -871,10 +873,10 @@ export function ReportBrowser({
                 <button
                   onClick={() => setShowSourceModal(true)}
                   className="flex items-center gap-1 rounded px-2 py-1 text-[10px] font-semibold text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-                  title="View source code"
+                  title={tr("View source code")}
                 >
                   <Code className="h-3.5 w-3.5" />
-                  Source
+                  {tr("Source")}
                 </button>
                 <button
                   onClick={() => {
@@ -886,10 +888,10 @@ export function ReportBrowser({
                       ? "bg-[var(--color-primary-fill)]/10 text-[var(--color-primary)]"
                       : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
                   }`}
-                  title="Configure & Run"
+                  title={tr("Configure & Run")}
                 >
                   <Settings2 className="h-3.5 w-3.5" />
-                  Config
+                  {tr("Config")}
                 </button>
                 <button
                   onClick={() => {
@@ -901,23 +903,23 @@ export function ReportBrowser({
                       ? "bg-[var(--color-primary-fill)]/10 text-[var(--color-primary)]"
                       : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
                   }`}
-                  title="Post-run notifications"
+                  title={tr("Post-run notifications")}
                 >
                   <Bell className="h-3.5 w-3.5" />
-                  Notify
+                  {tr("Notify")}
                 </button>
                 <button
                   onClick={() => runMutation.mutate()}
                   disabled={runMutation.isPending || !runServer}
                   className="flex items-center gap-1 rounded bg-[var(--color-primary-fill)] px-2.5 py-1 text-[10px] font-semibold text-[var(--on-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/80 disabled:opacity-50"
-                  title="Run with current config"
+                  title={tr("Run with current config")}
                 >
                   {runMutation.isPending ? (
                     <Loader2 className="h-3 w-3 animate-spin" />
                   ) : (
                     <Play className="h-3 w-3" />
                   )}
-                  Run
+                  {tr("Run")}
                 </button>
                 {!activeRoutine.is_continuous && (
                   <ScheduleDropdown
@@ -930,7 +932,7 @@ export function ReportBrowser({
                     onClick={runAll}
                     disabled={!!runAllProgress || !runServer}
                     className="flex items-center gap-1 rounded bg-[var(--color-surface-hover)] px-2.5 py-1 text-[10px] font-semibold text-[var(--color-text)] transition-colors hover:bg-[var(--color-border)] disabled:opacity-50"
-                    title="Run all filtered routines with default configs"
+                    title={tr("Run all filtered routines with default configs")}
                   >
                     {runAllProgress ? (
                       <>
@@ -940,7 +942,7 @@ export function ReportBrowser({
                     ) : (
                       <>
                         <PlayCircle className="h-3 w-3" />
-                        Run All
+                        {tr("Run All")}
                       </>
                     )}
                   </button>
@@ -962,8 +964,8 @@ export function ReportBrowser({
                     }`}
                     title={
                       id === "report"
-                        ? "The pages this routine wrote"
-                        : "What its last run handed back"
+                        ? tr("The pages this routine wrote")
+                        : tr("What its last run handed back")
                     }
                   >
                     {id}
@@ -981,7 +983,7 @@ export function ReportBrowser({
                   onClick={goPrevReport}
                   disabled={selectedReportIdx === 0}
                   className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-30"
-                  title="Previous report"
+                  title={tr("Previous report")}
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -989,7 +991,7 @@ export function ReportBrowser({
                   onClick={goNextReport}
                   disabled={selectedReportIdx >= reports.length - 1}
                   className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-30"
-                  title="Next report"
+                  title={tr("Next report")}
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -1000,7 +1002,7 @@ export function ReportBrowser({
               <button
                 onClick={downloadReport}
                 className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-                title="Download report"
+                title={tr("Download report")}
               >
                 <Download className="h-4 w-4" />
               </button>
@@ -1017,7 +1019,7 @@ export function ReportBrowser({
                 onCancel={() => setConfirmDelete(null)}
                 pending={deleteMutation.isPending}
                 triggerLabel="Delete report"
-                confirmLabel="Confirm delete report"
+                confirmLabel={tr("Confirm delete report")}
                 cancelLabel="Cancel delete report"
                 size="md"
               />
@@ -1028,7 +1030,7 @@ export function ReportBrowser({
               <button
                 onClick={onClose}
                 className="ml-1 rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-                title="Close (Esc)"
+                title={tr("Close (Esc)")}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1052,31 +1054,31 @@ export function ReportBrowser({
           >
             {runMutation.isError && (
               <p className="text-xs text-[var(--color-red)]">
-                Could not run {activeSource.replace(/_/g, " ")}: {(runMutation.error as Error).message}
+                {tr("Could not run")} {activeSource.replace(/_/g, " ")}: {(runMutation.error as Error).message}
               </p>
             )}
             {scheduleMutation.isError && (
               <p className="text-xs text-[var(--color-red)]">
-                Could not schedule {activeSource.replace(/_/g, " ")}: {(scheduleMutation.error as Error).message}
+                {tr("Could not schedule")} {activeSource.replace(/_/g, " ")}: {(scheduleMutation.error as Error).message}
               </p>
             )}
             {stopMutation.isError && (
               <p className="text-xs text-[var(--color-red)]">
-                Could not stop the run: {(stopMutation.error as Error).message}
+                {tr("Could not stop the run:")} {(stopMutation.error as Error).message}
               </p>
             )}
             {failedHere && (
               <p className="flex items-center gap-2 text-xs text-[var(--color-red)]">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span className="min-w-0 truncate">
-                  Last run failed{failedHere.error ? `: ${failedHere.error.split("\n")[0]}` : ""}
+                  {tr("Last run failed")}{failedHere.error ? `: ${failedHere.error.split("\n")[0]}` : ""}
                 </span>
                 {view !== "output" && (
                   <button
                     onClick={() => setView("output")}
                     className="shrink-0 underline underline-offset-2 hover:no-underline"
                   >
-                    View output
+                    {tr("View output")}
                   </button>
                 )}
               </p>
@@ -1084,7 +1086,7 @@ export function ReportBrowser({
             {runInFlight && (
               <p className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
                 <Loader2 className="h-3 w-3 animate-spin" />
-                Running {activeSource.replace(/_/g, " ")}…
+                {tr("Running")} {activeSource.replace(/_/g, " ")}…
               </p>
             )}
           </div>
@@ -1095,7 +1097,7 @@ export function ReportBrowser({
           <div className="border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Configuration
+                {tr("Configuration")}
               </h3>
               <button
                 onClick={() => setShowConfigPanel(false)}
@@ -1117,7 +1119,7 @@ export function ReportBrowser({
                 }}
               />
             ) : (
-              <p className="text-xs text-[var(--color-text-muted)]">No configurable fields</p>
+              <p className="text-xs text-[var(--color-text-muted)]">{tr("No configurable fields")}</p>
             )}
           </div>
         )}
@@ -1127,7 +1129,7 @@ export function ReportBrowser({
           <div className="border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
             <div className="flex items-center justify-between mb-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Notifications
+                {tr("Notifications")}
               </h3>
               <button
                 onClick={() => setShowNotifyPanel(false)}
@@ -1172,7 +1174,7 @@ export function ReportBrowser({
                   }`}
                 >
                   <option value="" disabled>
-                    +{reports.length - 10} older reports
+                    +{reports.length - 10} {tr("older reports")}
                   </option>
                   {reports.slice(10).map((r, i) => (
                     <option key={r.id} value={i + 10}>
@@ -1198,7 +1200,7 @@ export function ReportBrowser({
             <div className="h-full overflow-auto px-4 py-3">
               {!shownRun ? (
                 <p className="text-xs text-[var(--color-text-muted)]">
-                  This routine has no run in memory.
+                  {tr("This routine has no run in memory.")}
                 </p>
               ) : shownRun.error ? (
                 <pre className="whitespace-pre-wrap break-words font-mono text-xs text-[var(--color-red)]">
@@ -1224,7 +1226,7 @@ export function ReportBrowser({
                   <div className="w-full max-w-lg rounded-lg border border-[var(--color-red)]/30 bg-[var(--color-red)]/5 p-5">
                     <div className="flex items-center gap-2 mb-3">
                       <AlertTriangle className="h-5 w-5 text-[var(--color-red)]" />
-                      <span className="text-sm font-semibold text-[var(--color-red)]">Routine Failed</span>
+                      <span className="text-sm font-semibold text-[var(--color-red)]">{tr("Routine Failed")}</span>
                     </div>
                     <pre className="whitespace-pre-wrap break-words text-left font-mono text-xs text-[var(--color-text-muted)] bg-[var(--color-surface)] rounded p-3 max-h-60 overflow-y-auto">
                       {(polledHere?.status === "failed" ? polledHere.error : latestFailedInstance?.error) || "Unknown error"}
@@ -1240,7 +1242,7 @@ export function ReportBrowser({
                         ) : (
                           <Play className="h-3.5 w-3.5" />
                         )}
-                        Retry
+                        {tr("Retry")}
                       </button>
                     )}
                   </div>
@@ -1249,15 +1251,15 @@ export function ReportBrowser({
                 <>
                   <Zap className="mb-3 h-10 w-10 text-[var(--color-text-muted)]/20" />
                   <p className="text-sm font-medium text-[var(--color-text)]">
-                    No reports yet
+                    {tr("No reports yet")}
                   </p>
                   <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                    {activeRoutine?.description ?? "Run this routine to generate your first report."}
+                    {tr(activeRoutine?.description ?? "Run this routine to generate your first report.")}
                   </p>
                   {effectiveRoutine && Object.keys(effectiveRoutine.fields).length > 0 && (
                     <div className="mt-4 w-full max-w-md rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
                       <h3 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-                        Configuration
+                        {tr("Configuration")}
                       </h3>
                       <RoutineConfigForm
                         fields={effectiveRoutine.fields}
@@ -1283,7 +1285,7 @@ export function ReportBrowser({
                       ) : (
                         <Play className="h-4 w-4" />
                       )}
-                      Run for the first time
+                      {tr("Run for the first time")}
                     </button>
                   )}
                 </>
@@ -1298,8 +1300,8 @@ export function ReportBrowser({
             <button
               onClick={goPrevReport}
               className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-2 text-white/60 hover:bg-black/60 hover:text-white transition-all"
-              title="Previous report"
-              aria-label="Previous report"
+              title={tr("Previous report")}
+              aria-label={tr("Previous report")}
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -1310,8 +1312,8 @@ export function ReportBrowser({
             <button
               onClick={goNextReport}
               className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/40 p-2 text-white/60 hover:bg-black/60 hover:text-white transition-all"
-              title="Next report"
-              aria-label="Next report"
+              title={tr("Next report")}
+              aria-label={tr("Next report")}
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -1332,7 +1334,7 @@ export function ReportBrowser({
             <button
               onClick={() => setShowSourceModal(false)}
               className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-              title="Close (Esc)"
+              title={tr("Close (Esc)")}
             >
               <X className="h-4 w-4" />
             </button>

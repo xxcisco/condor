@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -51,6 +52,7 @@ export function BubbleGroup({
   previewCount?: number;
   searchAbove?: number;
 }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -97,16 +99,16 @@ export function BubbleGroup({
             className="rounded px-1 py-0.5 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
             title={`Select every ${title.toLowerCase()} — then un-tick the ones you do not want`}
           >
-            all
+            {tr("all")}
           </button>
           <button
             type="button"
             onClick={() => onChange([])}
             disabled={selected.length === 0}
             className="rounded px-1 py-0.5 hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] disabled:opacity-30 disabled:hover:bg-transparent"
-            title="Clear this filter — everything comes back"
+            title={tr("Clear this filter — everything comes back")}
           >
-            none
+            {tr("none")}
           </button>
         </span>
       </div>
@@ -126,7 +128,7 @@ export function BubbleGroup({
               type="button"
               onClick={() => setQuery("")}
               className="absolute right-1 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-              title="Clear search"
+              title={tr("Clear search")}
             >
               <X className="h-2.5 w-2.5" />
             </button>
@@ -170,7 +172,7 @@ export function BubbleGroup({
             }}
             className="rounded-full border border-dashed border-[var(--color-border)] px-2 py-0.5 text-[10px] text-[var(--color-text-muted)] hover:border-[var(--color-primary)]/50 hover:text-[var(--color-text)]"
           >
-            {expanded ? "less" : `+${hiddenCount}`}
+            {expanded ? tr("less") : `+${hiddenCount}`}
           </button>
         )}
       </div>

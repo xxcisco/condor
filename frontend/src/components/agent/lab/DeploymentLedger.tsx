@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ExternalLink, Package } from "lucide-react";
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
@@ -53,13 +54,14 @@ export function DeploymentLedger({
   /** Which run this is, so every link out of here lands on it (FEAT-101). */
   sessionNum?: number;
 }) {
+  const tr = useTranslation();
   const ordered = useMemo(() => orderDeployments(rows), [rows]);
   const runHref = runKey && sessionNum ? runFleetHref(runKey, sessionNum) : null;
 
   return (
     <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
       <h3 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-        <Package className="h-3.5 w-3.5" /> Deployed
+        <Package className="h-3.5 w-3.5" /> {tr("Deployed")}
         {ordered.length > 0 && ` (${ordered.length})`}
         {runHref && ordered.length > 0 && (
           // The gesture the strategy page used to make, now aimed at the run
@@ -69,35 +71,35 @@ export function DeploymentLedger({
             to={runHref}
             className="ml-auto inline-flex items-center gap-1 text-[10px] font-medium normal-case tracking-normal text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
           >
-            See this run in the fleet
+            {tr("See this run in the fleet")}
             <ExternalLink className="h-3 w-3" />
           </Link>
         )}
       </h3>
       {ordered.length === 0 ? (
         <p className="text-[11px] text-[var(--color-text-muted)]">
-          This run deployed nothing.
+          {tr("This run deployed nothing.")}
         </p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
               <tr className="text-[9px] uppercase tracking-widest text-[var(--color-text-muted)]">
-                <th className="px-2 py-1.5 font-bold">What</th>
-                <th className="px-2 py-1.5 font-bold">Created at</th>
-                <th className="px-2 py-1.5 font-bold">Since</th>
-                <th className="px-2 py-1.5 font-bold">Live</th>
+                <th className="px-2 py-1.5 font-bold">{tr("What")}</th>
+                <th className="px-2 py-1.5 font-bold">{tr("Created at")}</th>
+                <th className="px-2 py-1.5 font-bold">{tr("Since")}</th>
+                <th className="px-2 py-1.5 font-bold">{tr("Live")}</th>
                 <th
                   className="px-2 py-1.5 text-right font-bold"
                   title={FIGURE_BASIS_HINT}
                 >
-                  PnL
+                  {tr("PnL")}
                 </th>
                 <th
                   className="px-2 py-1.5 text-right font-bold"
                   title={FIGURE_BASIS_HINT}
                 >
-                  Volume
+                  {tr("Volume")}
                 </th>
                 <th className="px-2 py-1.5" />
               </tr>

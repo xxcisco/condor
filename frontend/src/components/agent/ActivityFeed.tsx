@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import {
   Loader2,
@@ -131,6 +132,7 @@ export function ActivityFeed({
   agent?: string;
   kind?: DelegationKind;
 }) {
+  const tr = useTranslation();
   const [openId, setOpenId] = useState<string | null>(null);
   const [filter, setFilter] = useState<DelegationKind | undefined>(undefined);
   // A pin wins over the filter, and hides it: the dock asks for one channel.
@@ -181,12 +183,12 @@ export function ActivityFeed({
     body = (
       <div className="flex items-center gap-2 px-1 py-3 text-xs text-[var(--color-text-muted)]">
         <Loader2 className="h-3 w-3 animate-spin" />
-        Loading history…
+        {tr("Loading history…")}
       </div>
     );
   } else if (error) {
     body = (
-      <p className="px-1 py-3 text-xs text-red-400">Could not load the history.</p>
+      <p className="px-1 py-3 text-xs text-red-400">{tr("Could not load the history.")}</p>
     );
   } else if (rows.length === 0) {
     body = (
@@ -202,10 +204,10 @@ export function ActivityFeed({
           className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1 pb-2 text-[10px] text-[var(--color-text-muted)]"
         >
           <span>
-            {summary.total} {summary.total === 1 ? "run" : "runs"}
+            {summary.total} {summary.total === 1 ? tr("run") : tr("runs")}
           </span>
           {summary.doneShare !== null && <span>· {summary.doneShare}% done</span>}
-          {summary.median && <span>· median {summary.median}</span>}
+          {summary.median && <span>{tr("· median")} {summary.median}</span>}
           {/* The number labels the window it actually measured, never the whole
               history: this is the page that was fetched, and there may be more. */}
           <span className="ml-auto">last {summary.total} shown</span>
@@ -254,7 +256,7 @@ export function ActivityFeed({
                       {k === "consult"
                         ? d.caller
                           ? `asked by ${d.caller}`
-                          : "asked by you"
+                          : tr("asked by you")
                         : KIND[k].label}
                     </span>
                     <span className={s.text}>{s.label.toLowerCase()}</span>

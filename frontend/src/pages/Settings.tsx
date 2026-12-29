@@ -1,8 +1,12 @@
+import { useContext } from "react";
+import { LanguageContext, type Language } from "@/lib/i18n";
+import { useTranslation } from "@/lib/i18n";
 import {
   Bell,
   Brain,
   Download,
   KeyRound,
+  Languages,
   LogOut,
   Mic,
   Network,
@@ -42,6 +46,7 @@ type TabKey =
   | "llm"
   | "voice"
   | "notifications"
+  | "language"
   | "appearance"
   | "privacy"
   | "admin"
@@ -63,10 +68,10 @@ interface TabGroup {
  * is titled with that server — there is no second picker in here. Everything
  * after it belongs to this Condor install or to the signed-in person.
  */
-function buildGroups(server: string | null, isAdmin: boolean): TabGroup[] {
+function buildGroups(server: string | null, isAdmin: boolean, tr: ReturnType<typeof useTranslation>): TabGroup[] {
   const groups: TabGroup[] = [
     {
-      label: server ? `Server · ${server}` : "Server",
+      label: server ? `${tr("Server")} · ${server}` : tr("Server"),
       tabs: [
         { key: "keys", label: "Keys and Wallets", icon: KeyRound },
         { key: "api", label: "Hummingbot API", icon: ServerCog },
@@ -86,6 +91,7 @@ function buildGroups(server: string | null, isAdmin: boolean): TabGroup[] {
       label: "Account",
       tabs: [
         { key: "notifications", label: "Notifications", icon: Bell },
+        { key: "language", label: "Language", icon: Languages },
         { key: "appearance", label: "Appearance", icon: Palette },
         { key: "privacy", label: "Privacy", icon: Shield },
       ],
@@ -106,6 +112,7 @@ function buildGroups(server: string | null, isAdmin: boolean): TabGroup[] {
 }
 
 export function Settings() {
+  const tr = useTranslation();
   const [params, setParams] = useSearchParams();
   const { logout } = useAuth();
   const { server } = useServer();
@@ -116,7 +123,7 @@ export function Settings() {
   // Hiding the tab is cosmetic — routes/admin.py re-checks the role every call.
   const isAdmin = useIsAdmin();
 
-  const groups = buildGroups(server, isAdmin);
+  const groups = buildGroups(server, isAdmin, tr);
   const tabs = groups.flatMap((g) => g.tabs);
   // Land on what most people open Settings for — their exchange keys — once
   // there is a server to hold them; before that, adding a server is step one.
@@ -139,28 +146,28 @@ export function Settings() {
   return (
     <div className="mx-auto max-w-6xl">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-xl font-bold text-[var(--color-text)]">Settings</h1>
+        <h1 className="text-xl font-bold text-[var(--color-text)]">{tr("Settings")}</h1>
         <button
           onClick={logout}
           className="flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-red)]"
         >
           <LogOut className="h-3.5 w-3.5" />
-          Logout
+          {tr("Logout")}
         </button>
       </div>
 
       {/* Narrow screens: one select, grouped the same way as the sidebar. */}
       <select
-        aria-label="Settings section"
+        aria-label={tr("Settings section")}
         value={tab}
         onChange={(e) => setParams({ tab: e.target.value })}
         className="mb-4 w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)] md:hidden"
       >
         {groups.map((g) => (
-          <optgroup key={g.label} label={g.label}>
+          <optgroup key={g.label} label={tr(g.label)}>
             {g.tabs.map((t) => (
               <option key={t.key} value={t.key}>
-                {t.label}
+                {tr(t.label)}
               </option>
             ))}
           </optgroup>
@@ -169,16 +176,16 @@ export function Settings() {
 
       <div className="flex gap-8">
         <nav
-          aria-label="Settings sections"
+          aria-label={tr("Settings sections")}
           className="hidden w-52 shrink-0 space-y-5 md:block"
         >
           {groups.map((g) => (
             <div key={g.label}>
               <div
                 className="mb-1.5 truncate px-3 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-muted)]"
-                title={g.label}
+                title={tr(g.label)}
               >
-                {g.label}
+                {tr(g.label)}
               </div>
               <div className="space-y-0.5">
                 {g.tabs.map((t) => {
@@ -196,7 +203,7 @@ export function Settings() {
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
-                      {t.label}
+                      {tr(t.label)}
                     </button>
                   );
                 })}
@@ -215,6 +222,7 @@ export function Settings() {
           {tab === "llm" && <CustomProvidersSettings />}
           {tab === "voice" && <VoiceSettings />}
           {tab === "notifications" && <NotificationsSettings />}
+          {tab === "language" && <LanguageSettings />}
           {tab === "appearance" && <AppearanceSettings />}
           {/* Two cards, not one switch. Telemetry is anonymous counts the admin
               consents to install-wide; sharing is content only its author can hand
@@ -246,20 +254,37 @@ export function Settings() {
  * the click used to do nothing observable.
  */
 function AdminOnlyNotice({ tab }: { tab: "updates" | "admin" }) {
+  const tr = useTranslation();
   const what = tab === "updates" ? "Updates" : "Admin";
   return (
     <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
       <h2 className="mb-1 text-sm font-semibold text-[var(--color-text)]">
-        {what} is admin-only
+        {tr(what)} {tr("is admin-only")}
       </h2>
       <p className="text-sm text-[var(--color-text-muted)]">
-        This seat is signed in without the admin role, so the {what} tab is not
-        shown and its API answers 403. Give this user{" "}
+        {tr("This seat is signed in without the admin role, so the")} {tr(what)} {tr("tab is not shown and its API answers 403. Give this user")}{" "}
         <code className="text-[var(--color-text)]">role: admin</code> in{" "}
         <code className="text-[var(--color-text)]">config.yml</code>, then
         reload. <code className="text-[var(--color-text)]">make doctor</code>{" "}
         names the id it signs in as.
       </p>
     </div>
+  );
+}
+
+function LanguageSettings() {
+  const { language, setLanguage } = useContext(LanguageContext);
+  const tr = useTranslation();
+  return (
+    <section className="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h3 className="text-sm font-semibold text-[var(--color-text)]">{tr("Language")}</h3>
+        <p className="mt-1 text-xs text-[var(--color-text-muted)]">{tr("Choose the display language for this browser.")}</p>
+      </div>
+      <select aria-label={tr("Language")} value={language} onChange={(event) => setLanguage(event.target.value as Language)} className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)]">
+        <option value="zh">简体中文</option>
+        <option value="en">English</option>
+      </select>
+    </section>
   );
 }

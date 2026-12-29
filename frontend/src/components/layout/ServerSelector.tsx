@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, Circle, Server, Star } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -7,6 +8,7 @@ import { fallbackServer, useServer } from "@/hooks/useServer";
 import { api, type ServerInfo } from "@/lib/api";
 
 export function ServerSelector() {
+  const tr = useTranslation();
   const { server, setServer } = useServer();
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -67,7 +69,7 @@ export function ServerSelector() {
             className={`h-1.5 w-1.5 shrink-0 fill-current ${
               current.online ? "text-[var(--color-green)]" : "text-[var(--color-red)]"
             }`}
-            aria-label={current.online ? "Online" : "Offline"}
+            aria-label={current.online ? tr("Online") : tr("Offline")}
           />
         )}
         <ChevronDown className={`h-3 w-3 shrink-0 text-[var(--color-text-muted)] transition-transform ${open ? "rotate-180" : ""}`} />
@@ -81,11 +83,11 @@ export function ServerSelector() {
         className="min-w-[220px] py-1"
       >
         <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-          {servers ? `API Servers (${onlineServers.length}/${totalCount} online)` : "API Servers"}
+          {servers ? `API Servers (${onlineServers.length}/${totalCount} online)` : tr("API Servers")}
         </div>
         {!servers && (
           <div className="px-3 py-2 text-xs text-[var(--color-text-muted)]">
-            {isError ? "Could not load servers" : "Loading…"}
+            {isError ? tr("Could not load servers") : tr("Loading…")}
           </div>
         )}
         {onlineServers.map((s: ServerInfo) => (
@@ -106,11 +108,11 @@ export function ServerSelector() {
             {s.is_default && (
               <Star
                 className="h-2.5 w-2.5 shrink-0 fill-current text-amber-400"
-                aria-label="Default server"
+                aria-label={tr("Default server")}
               />
             )}
             {s.name === server && (
-              <span className="ml-auto text-[10px] font-medium uppercase text-[var(--color-primary)]">Active</span>
+              <span className="ml-auto text-[10px] font-medium uppercase text-[var(--color-primary)]">{tr("Active")}</span>
             )}
           </button>
         ))}
@@ -119,7 +121,7 @@ export function ServerSelector() {
         )}
         {offlineServers.length > 0 && (
           <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-            Offline
+            {tr("Offline")}
           </div>
         )}
         {offlineServers.map((s: ServerInfo) => (

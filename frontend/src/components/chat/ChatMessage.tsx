@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { isValidElement, memo, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Element, ElementContent } from "hast";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -210,6 +211,7 @@ function clockTime(ts?: number): string {
 /** Copy a turn's text. Keyboard-reachable: it is revealed by focus as well as
  *  by hover, so it is not a mouse-only affordance. */
 function CopyTurn({ text }: { text: string }) {
+  const tr = useTranslation();
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -228,8 +230,8 @@ function CopyTurn({ text }: { text: string }) {
         timer.current = setTimeout(() => setCopied(false), 1500);
       }}
       className="rounded p-0.5 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
-      title="Copy this message"
-      aria-label="Copy this message"
+      title={tr("Copy this message")}
+      aria-label={tr("Copy this message")}
     >
       {copied ? (
         <Check className="h-3.5 w-3.5 text-[var(--color-green)]" />
@@ -351,6 +353,7 @@ function StartErrorNote({
   defaultAgentKey?: string;
   onRetryModel?: (agentKey: string, messageId: string) => void;
 }) {
+  const tr = useTranslation();
   const agents = brainOptions ?? [];
   // The note stamps its own attempt the moment it is created, and a retry
   // keeps that current — read it in preference to the thread's live prop,
@@ -414,7 +417,7 @@ function StartErrorNote({
       <div className="group mb-4 border-l-2 border-[var(--chat-rule)] pl-3">
         <div className="flex items-center gap-1.5 text-sm text-[var(--color-text-muted)]">
           <Check className="h-3.5 w-3.5 shrink-0" />
-          <span>Switched to {resolvedLabel} · ready</span>
+          <span>{tr("Switched to")} {resolvedLabel} {tr("· ready")}</span>
           <div className="ml-auto">
             <TurnActions ts={message.ts} text={`Switched to ${resolvedLabel}`} />
           </div>
@@ -433,7 +436,7 @@ function StartErrorNote({
           <span>
             {message.retryTargetKey !== undefined
               ? `Switching to ${retryTargetLabel}…`
-              : "Switching…"}
+              : tr("Switching…")}
           </span>
         </div>
       </div>
@@ -444,7 +447,7 @@ function StartErrorNote({
     <div className="group mb-4 border-l-2 border-[var(--chat-rule)] pl-3">
       <div className="mb-1 flex items-center gap-1.5">
         <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]" />
-        <TurnLabel label="Error" color="var(--color-text-muted)" />
+        <TurnLabel label={tr("Error")} color="var(--color-text-muted)" />
         <div className="ml-auto">
           <TurnActions ts={message.ts} text={message.text} />
         </div>
@@ -461,11 +464,11 @@ function StartErrorNote({
               onClick={() => onRetryModel(defaultAgentKey, message.id)}
               className="rounded-md bg-[var(--color-primary-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--on-primary)] hover:bg-[var(--color-primary-hover)]"
             >
-              Use {defaultLabel}
+              {tr("Use")} {defaultLabel}
             </button>
           )}
           <span className="text-xs text-[var(--color-text-muted)]">
-            {canFallBackToDefault ? "or pick another model:" : "Pick another model:"}
+            {canFallBackToDefault ? tr("or pick another model:") : tr("Pick another model:")}
           </span>
           <BrainPicker
             agents={agents}

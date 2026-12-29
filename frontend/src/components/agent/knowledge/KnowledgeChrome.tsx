@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Pencil, Plus, Save, Trash2, Wand2, X } from "lucide-react";
 
 // ── Shared bits ──
@@ -306,6 +307,7 @@ export function EditorShell({
   onCancel: () => void;
   children: React.ReactNode;
 }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-3">
@@ -317,7 +319,7 @@ export function EditorShell({
             onClick={onCancel}
             className="flex items-center gap-1 rounded px-2 py-1.5 text-[11px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
           >
-            <X className="h-3 w-3" /> Cancel
+            <X className="h-3 w-3" /> {tr("Cancel")}
           </button>
           <button
             onClick={onSave}
@@ -325,13 +327,13 @@ export function EditorShell({
             className="flex items-center gap-1.5 rounded-lg bg-[var(--color-primary-fill)] px-3 py-1.5 text-xs font-semibold text-[var(--on-primary)] transition-all disabled:opacity-30"
           >
             <Save className="h-3.5 w-3.5" />
-            {isPending ? "Saving…" : "Save"}
+            {isPending ? tr("Saving…") : tr("Save")}
           </button>
         </div>
       </div>
       {error != null && (
         <div className="rounded-md border border-[var(--color-red)]/40 bg-[var(--color-red)]/10 px-3 py-2 text-xs text-[var(--color-red)]">
-          {error instanceof Error ? error.message : "Save failed"}
+          {error instanceof Error ? error.message : tr("Save failed")}
         </div>
       )}
       {children}

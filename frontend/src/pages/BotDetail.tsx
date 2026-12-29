@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -19,6 +20,7 @@ import { api } from "@/lib/api";
 import { configToYaml, validateYamlMapping } from "@/lib/configYaml";
 
 export function BotDetail() {
+  const tr = useTranslation();
   const { id } = useParams<{ id: string }>();
   const { server } = useServer();
   const queryClient = useQueryClient();
@@ -92,7 +94,7 @@ export function BotDetail() {
   if (error)
     return (
       <p className="text-[var(--color-red)]">
-        {error instanceof Error ? error.message : "Error"}
+        {error instanceof Error ? error.message : tr("Error")}
       </p>
     );
   if (!data) return null;
@@ -111,7 +113,7 @@ export function BotDetail() {
         className="mb-4 inline-flex items-center gap-1 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to bots
+        {tr("Back to bots")}
       </Link>
 
       <div className="mb-6 flex items-center gap-3">
@@ -133,7 +135,7 @@ export function BotDetail() {
         >
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-medium text-[var(--color-text-muted)]">
-              Configuration
+              {tr("Configuration")}
             </h3>
             {hasConfig && configId && (
               <button
@@ -145,14 +147,14 @@ export function BotDetail() {
                 }`}
               >
                 <Pencil className="h-3 w-3" />
-                {editing ? "Editing" : "Edit"}
+                {editing ? tr("Editing") : tr("Edit")}
               </button>
             )}
           </div>
 
           {!hasConfig ? (
             <p className="text-sm text-[var(--color-text-muted)]">
-              No config available
+              {tr("No config available")}
             </p>
           ) : editing ? (
             <>
@@ -164,7 +166,7 @@ export function BotDetail() {
                     className="flex items-center gap-1 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
                   >
                     <RotateCcw className="h-3 w-3" />
-                    Reset
+                    {tr("Reset")}
                   </button>
                 )}
                 <button
@@ -180,10 +182,10 @@ export function BotDetail() {
                     <Save className="h-3 w-3" />
                   )}
                   {saveMutation.isPending
-                    ? "Saving..."
+                    ? tr("Saving...")
                     : saveMutation.isSuccess && !isDirty
-                      ? "Saved"
-                      : "Save"}
+                      ? tr("Saved")
+                      : tr("Save")}
                 </button>
               </div>
 
@@ -197,7 +199,7 @@ export function BotDetail() {
                 <div className="mb-2 rounded-md border border-[var(--color-red)]/40 bg-[var(--color-red)]/10 px-3 py-2 text-xs text-[var(--color-red)]">
                   {saveMutation.error instanceof Error
                     ? saveMutation.error.message
-                    : "Save failed"}
+                    : tr("Save failed")}
                 </div>
               )}
 
@@ -223,11 +225,11 @@ export function BotDetail() {
         {/* Performance */}
         <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
           <h3 className="mb-3 font-medium text-[var(--color-text-muted)]">
-            Performance
+            {tr("Performance")}
           </h3>
           {Object.keys(performance).length === 0 ? (
             <p className="text-sm text-[var(--color-text-muted)]">
-              No performance data
+              {tr("No performance data")}
             </p>
           ) : (
             <dl className="space-y-2 text-sm">

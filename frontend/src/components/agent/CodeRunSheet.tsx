@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 
@@ -56,6 +57,7 @@ export function CodeRunSheet({
   row: DelegationSummary;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const { data, isLoading, error } = useQuery({
     queryKey: ["code-run", row.task_id],
     queryFn: () => api.getCodeRun(row.task_id),
@@ -70,12 +72,11 @@ export function CodeRunSheet({
       {isLoading ? (
         <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
           <Loader2 className="h-3 w-3 animate-spin" />
-          Loading the run…
+          {tr("Loading the run…")}
         </div>
       ) : error || !data ? (
         <p className="text-xs text-red-400">
-          Could not load this run — it may have aged out of the store, or it may
-          not be yours to read.
+          {tr("Could not load this run — it may have aged out of the store, or it may not be yours to read.")}
         </p>
       ) : (
         <>
@@ -85,16 +86,16 @@ export function CodeRunSheet({
             {/* The run's own status word, not the feed's translation of it. */}
             <span>· {data.status}</span>
           </div>
-          <Block title="Code" body={data.code} />
-          <Block title="Output" body={data.stdout} />
-          <Block title="Result" body={data.result} />
-          <Block title="Traceback" body={data.traceback || data.error} tone="error" />
+          <Block title={tr("Code")} body={data.code} />
+          <Block title={tr("Output")} body={data.stdout} />
+          <Block title={tr("Result")} body={data.result} />
+          <Block title={tr("Traceback")} body={data.traceback || data.error} tone="error" />
           {!data.stdout.trim() &&
             !data.result.trim() &&
             !data.traceback.trim() &&
             !data.error.trim() && (
               <p className="text-xs text-[var(--color-text-muted)]">
-                The snippet ran and produced no output.
+                {tr("The snippet ran and produced no output.")}
               </p>
             )}
         </>

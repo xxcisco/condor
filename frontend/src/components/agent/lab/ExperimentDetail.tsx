@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle } from "lucide-react";
 import { useMemo } from "react";
@@ -23,6 +24,7 @@ export function ExperimentDetail({
   sslug: string;
   number: number;
 }) {
+  const tr = useTranslation();
   const { data, isLoading } = useQuery({
     queryKey: ["strategy", slug, sslug, "experiment", number],
     queryFn: () => api.getExperiment(slug, sslug, number),
@@ -51,7 +53,7 @@ export function ExperimentDetail({
         <div className="rounded-lg border border-red-500/40 bg-red-500/5 p-4">
           <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-red-400">
             <AlertTriangle className="h-3.5 w-3.5" />
-            Agent Error
+            {tr("Agent Error")}
           </h3>
           <div className="whitespace-pre-wrap font-mono text-xs text-red-300">
             {parsed.agentResponse}

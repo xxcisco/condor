@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -36,6 +37,7 @@ import { agentQuery } from "@/lib/queryClient";
  * AGENT.md front matter, which is why a locked chat chip links here.
  */
 function ServerPinPicker({ slug, serverName }: { slug: string; serverName: string }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
   // State, not a ref: the portalled panel only gets coordinates once a render
@@ -69,7 +71,7 @@ function ServerPinPicker({ slug, serverName }: { slug: string; serverName: strin
         title={
           serverName
             ? `Pinned to ${serverName} — every run uses this server`
-            : "No pin: follows whichever server the chat is on"
+            : tr("No pin: follows whichever server the chat is on")
         }
         className={`flex items-center gap-1 rounded border px-2.5 py-1 transition-colors disabled:opacity-50 ${
           serverName
@@ -106,7 +108,7 @@ function ServerPinPicker({ slug, serverName }: { slug: string; serverName: strin
         className="min-w-[220px] py-0.5"
       >
         <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-          Pin to server
+          {tr("Pin to server")}
         </div>
         {(servers ?? []).map((s) => (
           <button
@@ -132,7 +134,7 @@ function ServerPinPicker({ slug, serverName }: { slug: string; serverName: strin
             serverName ? "text-[var(--color-text)]" : "font-medium text-[var(--color-primary)]"
           }`}
         >
-          No pin — follow the chat's selection
+          {tr("No pin — follow the chat's selection")}
         </button>
       </AnchoredMenu>
     </>
@@ -219,6 +221,7 @@ export function WorkspaceHeader({
   onAskAgent: () => void;
   onDelete: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-[var(--color-border)] px-4 py-2.5">
       <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
@@ -228,7 +231,7 @@ export function WorkspaceHeader({
         <Link
           to={backHref}
           className="flex items-center gap-1 transition-colors hover:text-[var(--color-text)]"
-          title={backHref === "/" ? "Back to your agents" : "Back to the chat"}
+          title={backHref === "/" ? tr("Back to your agents") : tr("Back to the chat")}
         >
           <ArrowLeft className="h-3.5 w-3.5" />
         </Link>
@@ -244,13 +247,13 @@ export function WorkspaceHeader({
             data-live-badge
             className="flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-400"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Live
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {tr("Live")}
           </span>
         )}
         <ModelPicker slug={agent.slug} agentKey={agent.agent_key} />
         {agent.tools && agent.tools.length > 0 && (
           <span className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1">
-            <Wrench className="h-3 w-3" /> {agent.tools.length} tool
+            <Wrench className="h-3 w-3" /> {agent.tools.length} {tr("tool")}
             {agent.tools.length !== 1 ? "s" : ""}
           </span>
         )}
@@ -278,10 +281,10 @@ export function WorkspaceHeader({
             to={sidePanelHref}
             data-side-panel-link
             className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] transition-all hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]"
-            title="Show this beside the chat, in the side panel"
+            title={tr("Show this beside the chat, in the side panel")}
           >
             <PanelRight className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Side panel</span>
+            <span className="hidden sm:inline">{tr("Side panel")}</span>
           </Link>
         )}
         {/* Labelled "Open chat", not "Chat": it lands in the workspace at `/`,
@@ -294,7 +297,7 @@ export function WorkspaceHeader({
           title={`Open your chat with ${agent.name} in the workspace — continues the live conversation if there is one`}
         >
           <MessageSquareText className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Open chat</span>
+          <span className="hidden sm:inline">{tr("Open chat")}</span>
         </button>
         {/* One file, beside the irreversible one. An agent has to be able to
             leave this install as readily as it can be deleted from it — that
@@ -319,10 +322,10 @@ export function WorkspaceHeader({
             onClick={onDelete}
             disabled={isRunning}
             className="flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-400 transition-all hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-30"
-            title={isRunning ? "Stop all loops before deleting" : "Delete agent"}
+            title={isRunning ? tr("Stop all loops before deleting") : tr("Delete agent")}
           >
             <Trash2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Delete</span>
+            <span className="hidden sm:inline">{tr("Delete")}</span>
           </button>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { memo, useMemo, useState, type ReactNode } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -125,6 +126,7 @@ export const ConversationList = memo(function ConversationList({
   onDeleted?: (id: string) => void;
   renderAgent: (header: AgentGroupHeader) => ReactNode;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [renaming, setRenaming] = useState<string | null>(null);
   // Through the shared Escape stack rather than the input's own keydown, so
@@ -301,7 +303,7 @@ export const ConversationList = memo(function ConversationList({
           <button
             onClick={() => commitRename(meta.id)}
             className="rounded p-1 text-[var(--color-green)] hover:bg-[var(--color-surface-hover)]"
-            title="Save"
+            title={tr("Save")}
           >
             <Check className="h-3.5 w-3.5" />
           </button>
@@ -387,7 +389,7 @@ export const ConversationList = memo(function ConversationList({
               setRenaming(meta.id);
             }}
             className="rounded bg-[var(--color-surface)] p-1 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-            title="Rename"
+            title={tr("Rename")}
           >
             <Pencil className="h-3 w-3" />
           </button>
@@ -410,7 +412,7 @@ export const ConversationList = memo(function ConversationList({
           <button
             onClick={() => setConfirmDelete(meta.id)}
             className="rounded bg-[var(--color-surface)] p-1 text-[var(--color-text-muted)] hover:text-[var(--color-red)]"
-            title="Delete"
+            title={tr("Delete")}
           >
             <Trash2 className="h-3 w-3" />
           </button>
@@ -484,7 +486,7 @@ export const ConversationList = memo(function ConversationList({
         )}
         {talked.length > 0 && (
           <div className="px-4 pb-1.5 pt-2 text-xs font-medium text-[var(--color-text-muted)]">
-            Your chats
+            {tr("Your chats")}
           </div>
         )}
         {talked.map((g) => renderGroup(g))}
@@ -496,7 +498,7 @@ export const ConversationList = memo(function ConversationList({
         <div className="flex max-h-[38%] shrink-0 flex-col gap-0.5 overflow-y-auto border-t border-[var(--color-border)] py-1">
           {quiet.length > 0 && (
             <div className="px-4 pb-1.5 pt-2 text-xs font-medium text-[var(--color-text-muted)]">
-              Start a chat with
+              {tr("Start a chat with")}
             </div>
           )}
           {quiet.map((g) => renderGroup(g))}

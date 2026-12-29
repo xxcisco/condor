@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useRef } from "react";
 
 import { MAX_SPLIT_FRAC, MIN_SPLIT_FRAC } from "@/hooks/useDockSplit";
@@ -53,6 +54,7 @@ export function DockSplitHandle({
    */
   axis?: "x" | "y";
 }) {
+  const tr = useTranslation();
   const geom = useRef({ top: 0, avail: 1 });
   const across = axis === "x";
 
@@ -101,7 +103,7 @@ export function DockSplitHandle({
       onMouseDown={onMouseDown}
       onKeyDown={onKeyDown}
       onDoubleClick={() => setFrac(defaultFrac)}
-      title="Drag to resize — double-click to reset"
+      title={tr("Drag to resize — double-click to reset")}
       // Pulled up over the section border above it, so the grabbable strip is
       // the seam the reader can see rather than a gap below it.
       className={`${across ? "-ml-1 w-1.5 cursor-col-resize" : "-mt-1 h-1.5 cursor-row-resize"} shrink-0 transition-colors hover:bg-[var(--color-primary-fill)]/30 focus:outline-none focus-visible:bg-[var(--color-primary-fill)]/30 ${

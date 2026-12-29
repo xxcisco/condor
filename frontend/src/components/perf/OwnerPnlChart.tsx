@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import {
   Area,
@@ -132,6 +133,7 @@ export function OwnerPnlChart({
   params: URLSearchParams;
   setParams: SetURLSearchParams;
 }) {
+  const tr = useTranslation();
   const instanceId = useId().replace(/[^a-zA-Z0-9]/g, "");
   const posGradientId = `ownerPos${instanceId}`;
 
@@ -360,7 +362,7 @@ export function OwnerPnlChart({
               <span
                 className="ml-2 font-mono text-[10px] normal-case tracking-normal opacity-70"
                 data-owner-stem
-                title="Every line's name starts with this; the legend prints what differs."
+                title={tr("Every line's name starts with this; the legend prints what differs.")}
               >
                 {stem}…
               </span>
@@ -370,16 +372,16 @@ export function OwnerPnlChart({
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Toggle
               options={[
-                { value: "abs", label: "Absolute" },
-                { value: "rel", label: "Relative" },
+                { value: "abs", label: tr("Absolute") },
+                { value: "rel", label: tr("Relative") },
               ]}
               active={basis}
               onPick={(value) => set("basis", value, "abs")}
             />
             <Toggle
               options={[
-                { value: "inception", label: "Inception" },
-                { value: "window", label: "Window" },
+                { value: "inception", label: tr("Inception") },
+                { value: "window", label: tr("Window") },
               ]}
               active={from}
               onPick={(value) => set("from", value, "inception")}
@@ -397,7 +399,7 @@ export function OwnerPnlChart({
 
         <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
           <LegendChip
-            label="Total"
+            label={tr("Total")}
             color={tc.up}
             // A dash, never a number, when the Total is one of the series
             // Relative cannot measure: `rebaseRows` removes the field rather
@@ -446,7 +448,7 @@ export function OwnerPnlChart({
           data-owner-unplottable
           className="border-b border-[var(--color-border)] px-3 py-1 text-[10px] text-[var(--color-text-muted)]"
         >
-          Not plotted in Relative — no declared capital to measure against:{" "}
+          {tr("Not plotted in Relative — no declared capital to measure against:")}{" "}
           {unplottable
             .map((u) => (u.key === "total" ? "Total" : (fullLabels.get(u.key) ?? u.key)))
             .join(", ")}
@@ -458,11 +460,10 @@ export function OwnerPnlChart({
         <p
           data-owner-gap
           className="border-b border-[var(--color-border)] px-3 py-1 text-[10px] text-[var(--color-yellow)]"
-          title="Records with no controller history — a standalone executor, for instance — are in the fold and cannot be in the line."
+          title={tr("Records with no controller history — a standalone executor, for instance — are in the fold and cannot be in the line.")}
         >
           The line ends {formatCurrencyPnl(-gap, symbol)} from the strip's net:{" "}
-          {formatCurrencyPnl(gap, symbol)} of the fold has no controller history to
-          be drawn from.
+          {formatCurrencyPnl(gap, symbol)} {tr("of the fold has no controller history to be drawn from.")}
         </p>
       )}
 
@@ -471,7 +472,7 @@ export function OwnerPnlChart({
           data-owner-chart-empty
           className="px-3 py-12 text-center text-sm text-[var(--color-text-muted)]"
         >
-          No performance history yet.
+          {tr("No performance history yet.")}
         </p>
       ) : (
         <>
@@ -730,9 +731,7 @@ export function OwnerPnlChart({
                 second line would have said — point at a line for its share of
                 the bars — the tooltip says instead, where it is being asked. */}
             {bucketLabel ? `Bars are volume traded per ${bucketLabel} bucket. ` : ""}
-            The lines are folded from controller performance history, one call per
-            line — the same fold this page draws when you walk into one of them
-            with <code className="font-mono">?scope=</code>.
+            {tr("The lines are folded from controller performance history, one call per line — the same fold this page draws when you walk into one of them with")} <code className="font-mono">?scope=</code>.
           </p>
         </>
       )}
@@ -904,6 +903,7 @@ function OwnerTooltip({
   visible: boolean;
   onFocus: (key: string | null) => void;
 }) {
+  const tr = useTranslation();
   // Where a value is *drawn* — the only thing that can answer which line the
   // cursor is on. Two scales because the Total has an axis of its own, and a
   // hook each, so both run before every early return below.
@@ -985,7 +985,7 @@ function OwnerTooltip({
         )}
         {showTotal && focused !== "total" && typeof total === "number" && (
           <p className="font-mono text-[10px] text-[var(--color-text-muted)]">
-            Total {format(total)}
+            {tr("Total")} {format(total)}
           </p>
         )}
       </div>
@@ -1008,7 +1008,7 @@ function OwnerTooltip({
       {when}
       {showTotal && typeof total === "number" && (
         <p className={`font-mono font-semibold ${pnlTextClass(total)}`}>
-          Total {format(total)}
+          {tr("Total")} {format(total)}
         </p>
       )}
       {shown.map(([key, value]) => (
@@ -1019,7 +1019,7 @@ function OwnerTooltip({
       ))}
       {rest > 0 && (
         <p className="font-mono text-[10px] text-[var(--color-text-muted)]">
-          +{rest} more — point at a line to read it and its share of the bars
+          +{rest} {tr("more — point at a line to read it and its share of the bars")}
         </p>
       )}
     </div>
@@ -1057,6 +1057,7 @@ function Attribution({
   bucketLabel?: string;
   hasPosition: boolean;
 }) {
+  const tr = useTranslation();
   if (!row) return null;
   const traded = row[ownerVolumeKey(owner)];
   const bucket = row.volumeDelta;
@@ -1071,7 +1072,7 @@ function Attribution({
     <>
       {typeof traded === "number" && traded > 0 && (
         <p data-owner-tooltip-volume className="font-mono text-[10px] text-[var(--color-text-muted)]">
-          Traded{bucketLabel ? ` ${bucketLabel}` : ""}{" "}
+          {tr("Traded")}{bucketLabel ? ` ${bucketLabel}` : ""}{" "}
           <span style={{ color: PNL_SERIES_COLORS.volume }}>
             {formatCurrencyVolume(traded, symbol)}
           </span>

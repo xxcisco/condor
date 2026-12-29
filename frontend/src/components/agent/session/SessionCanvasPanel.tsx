@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -13,6 +14,7 @@ import { api } from "@/lib/api";
 // agent believed while it happened.
 
 export function SessionCanvasPanel({ slug, sslug, sessionNum }: { slug: string; sslug: string; sessionNum: number }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(true);
   const { data } = useQuery({
     queryKey: ["strategy", slug, sslug, "session", sessionNum, "canvas"],
@@ -37,11 +39,11 @@ export function SessionCanvasPanel({ slug, sslug, sessionNum }: { slug: string; 
       >
         <div className="flex items-center gap-2">
           <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-            Narrative — the agent's own words
+            {tr("Narrative — the agent's own words")}
           </h3>
           {data && data.last_revised_tick > 0 && (
             <span className="text-[10px] text-[var(--color-text-muted)]/70">
-              last revised at tick #{data.last_revised_tick} · unverified
+              last revised at tick #{data.last_revised_tick} {tr("· unverified")}
             </span>
           )}
         </div>

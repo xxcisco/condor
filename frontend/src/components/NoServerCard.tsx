@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Server } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -19,6 +20,7 @@ export function NoServerCard({
 }: {
   message?: string;
 }) {
+  const tr = useTranslation();
   const navigate = useNavigate();
   // The same entry the header's selector polls, so this adds no request.
   const { data: servers } = useQuery({ queryKey: ["servers"], queryFn: api.getServers });
@@ -28,10 +30,10 @@ export function NoServerCard({
     <div className="flex items-center justify-center min-h-[60vh]">
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-8 text-center max-w-sm">
         <Server className="h-10 w-10 mx-auto mb-3 text-[var(--color-text-muted)]" />
-        <h2 className="text-lg font-semibold mb-1">{none ? "No Server Yet" : "No Server Selected"}</h2>
+        <h2 className="text-lg font-semibold mb-1">{none ? tr("No Server Yet") : tr("No Server Selected")}</h2>
         <p className="text-sm text-[var(--color-text-muted)]">
           {none
-            ? "Add a Hummingbot API server in Settings to get started."
+            ? tr("Add a Hummingbot API server in Settings to get started.")
             : message.replace("from the sidebar", "from the menu in the top bar")}
         </p>
         <button
@@ -39,7 +41,7 @@ export function NoServerCard({
           className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 text-[11px] font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
         >
           <Server className="h-3 w-3" />
-          Go to Settings → Servers
+          {tr("Go to Settings → Servers")}
         </button>
       </div>
     </div>

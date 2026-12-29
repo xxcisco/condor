@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { ChevronRight, Loader2, RotateCcw, Save } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -30,6 +31,7 @@ export function YamlConfigEditor({
   onSaved: () => void;
   onCollapse: () => void;
 }) {
+  const tr = useTranslation();
   // Memoize the dump so typing / local-state renders don't re-run yaml.dump, and
   // so WS-tick churn of the `config` object identity that yields the SAME content
   // produces an identical string (compared by value) below.
@@ -81,15 +83,15 @@ export function YamlConfigEditor({
           <button
             onClick={onCollapse}
             className="rounded p-0.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-            title="Hide config"
+            title={tr("Hide config")}
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>
           <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-            Config
+            {tr("Config")}
           </h3>
           {isDirty && (
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-yellow)]" title="Unsaved changes" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-yellow)]" title={tr("Unsaved changes")} />
           )}
         </div>
         <div className="flex items-center gap-1.5">
@@ -99,7 +101,7 @@ export function YamlConfigEditor({
               className="flex items-center gap-1 text-[10px] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               <RotateCcw className="h-3 w-3" />
-              Reset
+              {tr("Reset")}
             </button>
           )}
           <button
@@ -112,7 +114,7 @@ export function YamlConfigEditor({
             ) : (
               <Save className="h-3 w-3" />
             )}
-            Save
+            {tr("Save")}
           </button>
         </div>
       </div>
@@ -129,7 +131,7 @@ export function YamlConfigEditor({
       )}
       {saveMutation.isSuccess && !isDirty && (
         <div className="px-4 py-1.5 text-[10px] text-[var(--color-green)] bg-[var(--color-green)]/5">
-          Config saved successfully
+          {tr("Config saved successfully")}
         </div>
       )}
 

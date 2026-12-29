@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Share2 } from "lucide-react";
 import { useState } from "react";
@@ -43,6 +44,7 @@ export function ShareChatButton({
   conversationId: string | null;
   className?: string;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
 
   const { data: conversations = [] } = useQuery({
@@ -77,10 +79,10 @@ export function ShareChatButton({
         } ${className}`}
         title={
           shared
-            ? "Shared with Condor — review or unshare"
-            : "Share this chat with Condor"
+            ? tr("Shared with Condor — review or unshare")
+            : tr("Share this chat with Condor")
         }
-        aria-label={shared ? "Review this share" : "Share this chat"}
+        aria-label={shared ? tr("Review this share") : tr("Share this chat")}
       >
         <Share2 className="h-4 w-4" />
       </button>

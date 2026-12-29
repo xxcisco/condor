@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useMemo } from "react";
 import { AlertTriangle, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 
@@ -25,6 +26,7 @@ interface GridConfigPanelProps {
 }
 
 export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false, quoteCurrency = "USDT", showErrors = true }: GridConfigPanelProps) {
+  const tr = useTranslation();
   const validation = useMemo(() => {
     const errors = gridConfigErrors(state);
     const warnings: string[] = [];
@@ -81,7 +83,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
     <div className="flex flex-col gap-4 overflow-y-auto p-3">
       {/* ── Direction ── */}
       <div>
-        <SectionHeader>Direction</SectionHeader>
+        <SectionHeader>{tr("Direction")}</SectionHeader>
         <div className="mt-1.5 flex gap-1">
           <button
             onClick={() => dispatch({ type: "SET_FIELD", field: "side", value: 1 })}
@@ -91,7 +93,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
                 : "bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
             }`}
           >
-            LONG
+            {tr("LONG")}
           </button>
           <button
             onClick={() => dispatch({ type: "SET_FIELD", field: "side", value: 2 })}
@@ -101,7 +103,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
                 : "bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
             }`}
           >
-            SHORT
+            {tr("SHORT")}
           </button>
         </div>
       </div>
@@ -109,20 +111,20 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
       {/* ── Prices ── */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <SectionHeader>Prices</SectionHeader>
+          <SectionHeader>{tr("Prices")}</SectionHeader>
           <button
             onClick={handleAutoFill}
             disabled={!currentPrice}
             className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-[10px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] disabled:opacity-40"
-            title="Auto-fill from current price"
+            title={tr("Auto-fill from current price")}
           >
             <Sparkles className="h-3 w-3" />
-            Auto-fill
+            {tr("Auto-fill")}
           </button>
         </div>
 
         <PriceField
-          label="Lower Price (grid start)"
+          label={tr("Lower Price (grid start)")}
           value={state.start_price}
           field="start_price"
           activePickField={state.activePickField}
@@ -130,7 +132,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           valid={gridPriceFieldValid("start", state)}
         />
         <PriceField
-          label="Upper Price (grid end)"
+          label={tr("Upper Price (grid end)")}
           value={state.end_price}
           field="end_price"
           activePickField={state.activePickField}
@@ -138,21 +140,21 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           valid={gridPriceFieldValid("end", state)}
         />
         <PriceField
-          label={`${state.side === 1 ? "Lower" : "Upper"} Limit (stop-loss)`}
+          label={tr(state.side === 1 ? "Lower Limit (stop-loss)" : "Upper Limit (stop-loss)")}
           value={state.limit_price}
           field="limit_price"
           activePickField={state.activePickField}
           dispatch={dispatch}
           valid={gridPriceFieldValid("limit", state)}
-          hint={state.side === 1 ? "Must be below the lower price" : "Must be above the upper price"}
+          hint={tr(state.side === 1 ? "Must be below the lower price" : "Must be above the upper price")}
         />
       </div>
 
       {/* ── Grid Structure ── */}
       <div className="space-y-2.5">
-        <SectionHeader>Grid Structure</SectionHeader>
+        <SectionHeader>{tr("Grid Structure")}</SectionHeader>
         <NumberField
-          label={`Total Amount (${quoteCurrency})`}
+          label={tr("Total Amount ({currency})", { currency: quoteCurrency })}
           value={state.total_amount_quote}
           field="total_amount_quote"
           dispatch={dispatch}
@@ -161,7 +163,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           suffix={quoteCurrency}
         />
         <NumberField
-          label={`Min Order Amount (${quoteCurrency})`}
+          label={tr("Min Order Amount ({currency})", { currency: quoteCurrency })}
           value={state.min_order_amount_quote}
           field="min_order_amount_quote"
           dispatch={dispatch}
@@ -170,7 +172,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           suffix={quoteCurrency}
         />
         <NumberField
-          label="Min Spread Between Orders"
+          label={tr("Min Spread Between Orders")}
           value={state.min_spread_between_orders}
           field="min_spread_between_orders"
           dispatch={dispatch}
@@ -181,21 +183,21 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
         {(validation.levels > 0 || totalRange > 0) && (
           <div className="space-y-1 rounded bg-[var(--color-bg)] px-2.5 py-1.5 text-[10px] text-[var(--color-text-muted)]">
             {totalRange > 0 && (
-              <p>Range: {totalRange.toFixed(2)}%</p>
+              <p>{tr("Range:")} {totalRange.toFixed(2)}%</p>
             )}
             {validation.levels > 0 && (
               <>
                 <p>
-                  ~{validation.levels} levels &middot; ~{formatQuoteAmount(perLevel, quoteCurrency)}/level
+                  ~{validation.levels} levels &middot; ~{formatQuoteAmount(perLevel, quoteCurrency)}{tr("/level")}
                   {validation.levelConstraint === "amount" && (
-                    <span className="ml-1 text-amber-400">(limited by amount)</span>
+                    <span className="ml-1 text-amber-400">{tr("(limited by amount)")}</span>
                   )}
                   {validation.levelConstraint === "spread" && (
-                    <span className="ml-1 text-[var(--color-text-muted)]">(limited by spread)</span>
+                    <span className="ml-1 text-[var(--color-text-muted)]">{tr("(limited by spread)")}</span>
                   )}
                 </p>
                 {validation.levels > 1 && (
-                  <p>Step: {(totalRange / (validation.levels - 1)).toFixed(3)}%</p>
+                  <p>{tr("Step:")} {(totalRange / (validation.levels - 1)).toFixed(3)}%</p>
                 )}
               </>
             )}
@@ -206,9 +208,9 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
 
       {/* ── Take Profit ── */}
       <div className="space-y-2.5">
-        <SectionHeader>Take Profit</SectionHeader>
+        <SectionHeader>{tr("Take Profit")}</SectionHeader>
         <NumberField
-          label="Take Profit"
+          label={tr("Take Profit")}
           value={state.take_profit}
           field="take_profit"
           dispatch={dispatch}
@@ -217,13 +219,13 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           suffix="%"
         />
         <ToggleField
-          label="Keep Position"
+          label={tr("Keep Position")}
           value={state.keep_position}
           field="keep_position"
           dispatch={dispatch}
         />
         <ToggleField
-          label="Coerce TP to Step"
+          label={tr("Coerce TP to Step")}
           value={state.coerce_tp_to_step}
           field="coerce_tp_to_step"
           dispatch={dispatch}
@@ -236,7 +238,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           onClick={() => dispatch({ type: "SET_FIELD", field: "showAdvanced", value: !state.showAdvanced })}
           className="flex w-full items-center justify-between rounded px-1 py-1.5 text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
         >
-          Advanced
+          {tr("Advanced")}
           {state.showAdvanced ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
 
@@ -244,7 +246,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
           <div className="mt-2 space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               <NumberField
-                label="Max Open Orders"
+                label={tr("Max Open Orders")}
                 value={state.max_open_orders}
                 field="max_open_orders"
                 dispatch={dispatch}
@@ -252,7 +254,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
                 min={1}
               />
               <NumberField
-                label="Max Orders/Batch"
+                label={tr("Max Orders/Batch")}
                 value={state.max_orders_per_batch}
                 field="max_orders_per_batch"
                 dispatch={dispatch}
@@ -261,7 +263,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
               />
             </div>
             <NumberField
-              label="Order Frequency"
+              label={tr("Order Frequency")}
               value={state.order_frequency}
               field="order_frequency"
               dispatch={dispatch}
@@ -270,7 +272,7 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
               suffix="s"
             />
             <NumberField
-              label="Activation Bounds"
+              label={tr("Activation Bounds")}
               value={state.activation_bounds}
               field="activation_bounds"
               dispatch={dispatch}
@@ -279,14 +281,14 @@ export function GridConfigPanel({ state, dispatch, currentPrice, isSpot = false,
               suffix="%"
             />
             <SelectField
-              label="Open Order Type"
+              label={tr("Open Order Type")}
               value={state.open_order_type}
               field="open_order_type"
               dispatch={dispatch}
               options={ORDER_TYPE_OPTIONS}
             />
             <SelectField
-              label="Take Profit Order Type"
+              label={tr("Take Profit Order Type")}
               value={state.take_profit_order_type}
               field="take_profit_order_type"
               dispatch={dispatch}

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Link } from "react-router-dom";
 
 import { useGatewayStatus } from "@/hooks/useGatewayStatus";
@@ -15,6 +16,7 @@ import { useServer } from "@/hooks/useServer";
  * so this adds no request of its own.
  */
 export function GatewayIndicator() {
+  const tr = useTranslation();
   const { server } = useServer();
   const { known, running, unreachable: isError } = useGatewayStatus(server);
 
@@ -26,10 +28,10 @@ export function GatewayIndicator() {
     return (
       <span
         className="hidden items-center gap-1.5 text-xs font-medium text-[var(--color-text-muted)] md:inline-flex"
-        title="Gateway is running — DEX trading and liquidity are available"
+        title={tr("Gateway is running — DEX trading and liquidity are available")}
       >
         <span className="h-2 w-2 rounded-full bg-[var(--color-green)]" />
-        <span className="hidden xl:inline">Gateway</span>
+        <span className="hidden xl:inline">{tr("Gateway")}</span>
       </span>
     );
   }
@@ -39,13 +41,13 @@ export function GatewayIndicator() {
       to="/settings?tab=gateway"
       title={
         isError
-          ? "Could not reach Gateway's status — open Gateway settings"
-          : "Gateway is stopped — DEX trading and liquidity are unavailable. Open Gateway settings to start it."
+          ? tr("Could not reach Gateway's status — open Gateway settings")
+          : tr("Gateway is stopped — DEX trading and liquidity are unavailable. Open Gateway settings to start it.")
       }
       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-red)]/30 bg-[var(--color-red)]/10 px-2.5 py-1 text-xs font-medium text-[var(--color-red)] transition-colors hover:bg-[var(--color-red)]/15"
     >
       <span className="h-2 w-2 rounded-full bg-current" />
-      {isError ? "Gateway status?" : "Gateway off"}
+      {isError ? tr("Gateway status?") : tr("Gateway off")}
     </Link>
   );
 }

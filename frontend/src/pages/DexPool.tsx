@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -61,6 +62,7 @@ const DEX_INTERVALS = ["1m", "5m", "15m"];
  * dozens of pools and which one you are in *is* the decision.
  */
 export function DexPool() {
+  const tr = useTranslation();
   const { server } = useServer();
   // Replacing a token deletes the entry another token holds, so the backend
   // gates that one flag on ownership (condor/web/routes/dex.py). Read the same
@@ -365,7 +367,7 @@ export function DexPool() {
   if (poolLoading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center text-sm text-[var(--color-text-muted)]">
-        Loading pool…
+        {tr("Loading pool…")}
       </div>
     );
   }
@@ -393,14 +395,14 @@ export function DexPool() {
               }
               className="rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
             >
-              {upstream.retryIn > 0 ? `Retry (${upstream.retryIn}s)` : "Retry"}
+              {upstream.retryIn > 0 ? `Retry (${upstream.retryIn}s)` : tr("Retry")}
             </button>
           )}
           <button
             onClick={() => navigate("/dex")}
             className="rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
           >
-            Back to pools
+            {tr("Back to pools")}
           </button>
         </div>
       </div>
@@ -433,8 +435,7 @@ export function DexPool() {
         >
           <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-[var(--color-yellow)]" />
           <span className="font-medium text-[var(--color-yellow)]">
-            {unlistedTokens.length === 1 ? "A token is" : "Tokens are"} not in
-            Gateway&apos;s token list
+            {unlistedTokens.length === 1 ? "A token is" : "Tokens are"} {tr("not in Gateway&apos;s token list")}
           </span>
           <span className="text-[var(--color-text-muted)]">
             Balances for{" "}
@@ -454,15 +455,14 @@ export function DexPool() {
               className="rounded border border-amber-500/40 px-2 py-0.5 font-medium text-[var(--color-yellow)] hover:bg-amber-500/20 disabled:opacity-50"
             >
               {addTokenMutation.isPending
-                ? "Adding…"
+                ? tr("Adding…")
                 : `Add ${t.symbol ?? `${t.address.slice(0, 6)}…`}`}
             </button>
           ))}
           {tokenConflict && (
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[var(--color-text-muted)]">
               {tokenConflict.holder.symbol} already names{" "}
-              {tokenConflict.holder.address.slice(0, 6)}… on the list — replace
-              it with this pool&apos;s token?
+              {tokenConflict.holder.address.slice(0, 6)}{tr("… on the list — replace it with this pool&apos;s token?")}
               <button
                 onClick={() =>
                   addTokenMutation.mutate({
@@ -475,7 +475,7 @@ export function DexPool() {
                 title={isOwner ? undefined : OWNER_ONLY_HINT}
                 className="rounded border border-amber-500/40 px-2 py-0.5 font-medium text-[var(--color-yellow)] hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Replace
+                {tr("Replace")}
               </button>
             </span>
           )}
@@ -483,15 +483,14 @@ export function DexPool() {
             addTokenMutation.data?.verdict === "symbol_taken" &&
             !addTokenMutation.data.conflict && (
               <span className="text-[var(--color-text-muted)]">
-                Its ticker is already used by another token on the list — resolve
-                it under Gateway tokens.
+                {tr("Its ticker is already used by another token on the list — resolve it under Gateway tokens.")}
               </span>
             )}
           {addTokenMutation.isError && (
             <span className="text-[var(--color-red)]">
               {addTokenMutation.error instanceof Error
                 ? addTokenMutation.error.message
-                : "Add failed"}
+                : tr("Add failed")}
             </span>
           )}
         </div>
@@ -502,7 +501,7 @@ export function DexPool() {
         <button
           onClick={() => navigate("/dex")}
           className="rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-          title="Back to pools"
+          title={tr("Back to pools")}
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -520,7 +519,7 @@ export function DexPool() {
       {/* Interval / lookback */}
       <div className="flex shrink-0 items-center gap-4 border-b border-[var(--color-border)] px-3 py-1.5">
         <div className="flex items-center gap-1">
-          <span className="text-[11px] text-[var(--color-text-muted)]">Interval</span>
+          <span className="text-[11px] text-[var(--color-text-muted)]">{tr("Interval")}</span>
           {DEX_INTERVALS.map((iv) => {
             const tooFine = DEX_INTERVALS.indexOf(iv) < DEX_INTERVALS.indexOf(intervalMin);
             return (
@@ -542,7 +541,7 @@ export function DexPool() {
         </div>
         <div className="h-4 w-px bg-[var(--color-border)]" />
         <div className="flex items-center gap-1">
-          <span className="text-[11px] text-[var(--color-text-muted)]">Window</span>
+          <span className="text-[11px] text-[var(--color-text-muted)]">{tr("Window")}</span>
           {LOOKBACK_OPTIONS.map((o) => (
             <button
               key={o.label}
@@ -604,7 +603,7 @@ export function DexPool() {
               (depthCollapsed ? (
                 <button
                   onClick={() => setDepthCollapsed(false)}
-                  title="Show liquidity depth"
+                  title={tr("Show liquidity depth")}
                   className="flex w-5 shrink-0 items-center justify-center border-l border-[var(--color-border)] text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
@@ -616,7 +615,7 @@ export function DexPool() {
                       {/* The bins are read through Gateway; stopped, the route
                           hands back its raw 503 as the reason. */}
                       {gateway.down
-                        ? "Liquidity depth needs Gateway."
+                        ? tr("Liquidity depth needs Gateway.")
                         : (depth.reason ?? "No liquidity bins for this pool.")}
                     </p>
                   ) : (
@@ -630,7 +629,7 @@ export function DexPool() {
                   )}
                   <button
                     onClick={() => setDepthCollapsed(true)}
-                    title="Hide liquidity depth"
+                    title={tr("Hide liquidity depth")}
                     className="absolute right-0 top-0 z-10 rounded-bl bg-[var(--color-bg)]/80 p-0.5 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                   >
                     <ChevronRight className="h-3 w-3" />
@@ -682,7 +681,7 @@ export function DexPool() {
                   : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               }`}
             >
-              Order
+              {tr("Order")}
             </button>
             {lpAvailable && (
               <button
@@ -703,14 +702,14 @@ export function DexPool() {
           {!lpAvailable && (
             <p className="border-b border-[var(--color-border)] px-3 py-2 text-[11px] leading-relaxed text-[var(--color-text-muted)]">
               {gateway.down
-                ? "Liquidity positions and swaps need Gateway, which is stopped — start it from the banner above."
+                ? tr("Liquidity positions and swaps need Gateway, which is stopped — start it from the banner above.")
                 : (
                   <>
-                    No liquidity position available here —{" "}
+                    {tr("No liquidity position available here —")}{" "}
                     {caps.supportsLp
                       ? `${pool.dex_id} is not a concentrated-liquidity venue Condor can add to.`
                       : `${network} takes no CLMM position.`}{" "}
-                    Market swaps still work.
+                    {tr("Market swaps still work.")}
                   </>
                 )}
             </p>
@@ -775,10 +774,10 @@ export function DexPool() {
               className="w-full rounded-lg bg-[var(--color-primary-fill)] px-4 py-2 text-xs font-semibold text-[var(--on-primary)] transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {createMutation.isPending
-                ? "Creating…"
+                ? tr("Creating…")
                 : tab === "lp"
-                  ? "Create LP Position"
-                  : "Create Order"}
+                  ? tr("Create LP Position")
+                  : tr("Create Order")}
             </button>
           </div>
         </div>

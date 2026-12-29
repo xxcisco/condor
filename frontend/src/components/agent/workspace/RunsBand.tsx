@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { useMemo } from "react";
@@ -135,6 +136,7 @@ function delegationTask(run: AgentRunRow, agent: string): DelegationListing {
  * first about the second would be a confident lie.
  */
 function ConversationRun({ run }: { run: AgentRunRow }) {
+  const tr = useTranslation();
   const { data, isLoading } = useQuery({
     queryKey: ["conversation-deployments", run.id],
     queryFn: () => api.getConversationDeployments(run.id),
@@ -151,7 +153,7 @@ function ConversationRun({ run }: { run: AgentRunRow }) {
           to={`/?conversation=${encodeURIComponent(run.id)}`}
           className="inline-flex items-center gap-1 text-xs text-[var(--color-text-muted)] underline-offset-2 transition-colors hover:text-[var(--color-primary)] hover:underline"
         >
-          Read it in the chat <ExternalLink className="h-3 w-3" />
+          {tr("Read it in the chat")} <ExternalLink className="h-3 w-3" />
         </Link>
       </div>
 
@@ -161,9 +163,7 @@ function ConversationRun({ run }: { run: AgentRunRow }) {
         </div>
       ) : data?.predates_ledger ? (
         <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-xs text-[var(--color-text-muted)]">
-          This chat ran before Condor recorded what a conversation deployed, so
-          there is nothing to show — which is not the same as it having deployed
-          nothing.
+          {tr("This chat ran before Condor recorded what a conversation deployed, so there is nothing to show — which is not the same as it having deployed nothing.")}
         </p>
       ) : (
         <DeploymentLedger rows={data?.deployments ?? []} />
@@ -202,6 +202,7 @@ function SessionTicks({
   serverName: string;
   controllerIds: string[];
 }) {
+  const tr = useTranslation();
   const sslug = run.strategy_slug;
   const sessionNum = run.number;
   const { data: journalData, isLoading } = useQuery({
@@ -232,9 +233,9 @@ function SessionTicks({
     <div className="space-y-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="text-sm font-medium">
-          Session {run.number}
+          {tr("Session")} {run.number}
           <span className="ml-2 font-mono text-xs text-[var(--color-text-muted)]">
-            {ticks.length} tick{ticks.length === 1 ? "" : "s"}
+            {ticks.length} {tr(ticks.length === 1 ? "tick" : "ticks")}
           </span>
         </span>
         <button
@@ -242,7 +243,7 @@ function SessionTicks({
           onClick={onShowNow}
           className="text-xs text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] hover:underline"
         >
-          Vitals and last decision on Now →
+          {tr("Vitals and last decision on Now →")}
         </button>
       </div>
 
@@ -264,7 +265,7 @@ function SessionTicks({
         </div>
       ) : ticks.length === 0 ? (
         <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-xs text-[var(--color-text-muted)]">
-          No ticks recorded for this run yet.
+          {tr("No ticks recorded for this run yet.")}
         </p>
       ) : (
         <ol data-run-ticks className="divide-y divide-[var(--color-border)] rounded-lg border border-[var(--color-border)]">
@@ -291,7 +292,7 @@ function SessionTicks({
                       <span className="min-w-0 flex-1 text-sm">
                         {entry.summary || (
                           <span className="text-[var(--color-text-muted)]">
-                            No summary written
+                            {tr("No summary written")}
                           </span>
                         )}
                       </span>
@@ -352,6 +353,7 @@ function RunBody({
   serverName: string;
   controllerIds: string[];
 }) {
+  const tr = useTranslation();
   if (!run && onShowOlderRuns) {
     return (
       <div className="py-8 text-center">
@@ -362,7 +364,7 @@ function RunBody({
   if (!run) {
     return (
       <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-        This agent has no runs yet.
+        {tr("This agent has no runs yet.")}
       </p>
     );
   }

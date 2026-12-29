@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ChevronDown,
@@ -195,6 +196,7 @@ function UnpricedNote({
   quotes: string[];
   loading: boolean;
 }) {
+  const tr = useTranslation();
   if (leaves.length === 0 && quotes.length === 0) return null;
   return (
     <>
@@ -207,9 +209,9 @@ function UnpricedNote({
           <span
             data-unconverted="no-rate"
             className="block truncate text-[10px] text-amber-500/90"
-            title="No conversion rate is available for these quote currencies, so amounts in them are added to the totals and the chart as they are — in their own currency, not the display currency."
+            title={tr("No conversion rate is available for these quote currencies, so amounts in them are added to the totals and the chart as they are — in their own currency, not the display currency.")}
           >
-            ⚠ No rate for {quotes.join(", ")} — counted at face value, not converted
+            ⚠ No rate for {quotes.join(", ")} {tr("— counted at face value, not converted")}
           </span>
         ))}
       {leaves.length > 0 && (
@@ -219,8 +221,7 @@ function UnpricedNote({
             .map((leaf) => leaf.label)
             .join(", ")}`}
         >
-          {plural(leaves.length, "record")} named no quote currency — counted at face value, not
-          converted
+          {plural(leaves.length, "record")} {tr("named no quote currency — counted at face value, not converted")}
         </span>
       )}
     </>
@@ -620,6 +621,7 @@ export function PerfBrowser({
   run: runProp,
   onClearRun,
 }: PerfBrowserProps) {
+  const tr = useTranslation();
   const controllers = controllersProp;
   // Shared with the workspace's Money view (FEAT-109): one adapter, so the two
   // screens cannot report the same fold in two currencies.
@@ -1776,7 +1778,7 @@ export function PerfBrowser({
         return (
           <span
             className="h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-[var(--color-yellow)] border-t-transparent"
-            title="Stopping…"
+            title={tr("Stopping…")}
           />
         );
       }
@@ -1790,13 +1792,13 @@ export function PerfBrowser({
               className="rounded bg-[var(--color-red)] px-1.5 py-0.5 text-[9px] font-semibold text-white transition-opacity hover:opacity-90"
               title={`Stop ${bot.bot_name} — this cancels its orders and shuts the container down`}
             >
-              Stop
+              {tr("Stop")}
             </button>
             <button
               type="button"
               onClick={() => setConfirmStopBot(null)}
               className="rounded p-0.5 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
-              title="Cancel"
+              title={tr("Cancel")}
             >
               <X className="h-3 w-3" />
             </button>
@@ -1816,7 +1818,7 @@ export function PerfBrowser({
         </button>
       );
     },
-    [bots, confirmStopBot, stopBotMutation],
+    [bots, confirmStopBot, stopBotMutation, tr],
   );
 
   // Deleting a finished run: irreversible, and the only door to it now that the
@@ -2437,7 +2439,7 @@ export function PerfBrowser({
   // "could not be read" and "was never recorded" are different facts (FP-10).
   const notice = runHistoryFailed
     ? {
-        label: "history unavailable",
+        label: tr("history unavailable"),
         detail:
           "This run's performance history could not be read, so the curve is drawn from how its positions closed instead. Reload to try again.",
       }
@@ -2473,13 +2475,13 @@ export function PerfBrowser({
           <div className="flex items-center justify-between px-3 py-2.5">
             {!isCompact && (
               <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Scope
+                {tr("Scope")}
               </span>
             )}
             <button
               onClick={() => setIsCompact(!isCompact)}
               className="rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
-              title={isCompact ? "Expand sidebar" : "Collapse sidebar"}
+              title={isCompact ? tr("Expand sidebar") : tr("Collapse sidebar")}
             >
               {isCompact ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
             </button>
@@ -2509,14 +2511,14 @@ export function PerfBrowser({
                     type="button"
                     onClick={() => setGrain(key)}
                     aria-pressed={grain === key}
-                    title={hint}
+                    title={tr(hint)}
                     className={`flex-1 rounded px-1 py-1 text-[10px] font-medium transition-colors ${
                       grain === key
                         ? "bg-[var(--color-primary-fill)]/15 text-[var(--color-primary)]"
                         : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                     }`}
                   >
-                    {label}
+                    {tr(label)}
                   </button>
                 ))}
               </div>
@@ -2551,7 +2553,7 @@ export function PerfBrowser({
                 type="text"
                 value={filters.pair}
                 onChange={(e) => setFilters((f) => ({ ...f, pair: e.target.value }))}
-                placeholder="Filter pair…"
+                placeholder={tr("Filter pair…")}
                 className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1 text-[11px] transition-colors hover:border-[var(--color-primary)]/50 focus:border-[var(--color-primary)] focus:outline-none"
               />
 
@@ -2566,8 +2568,8 @@ export function PerfBrowser({
                   // "Controller type" rather than "Type": the row under it is
                   // "Executor type", and two rows of bubbles that look alike
                   // need their names to say which is which.
-                  title="Controller type"
-                  hint="The class each controller is — pmm_simple, grid_strike, and so on. Executors are narrowed by the class of the controller that ran them; to pick them by what they are, use Executor type."
+                  title={tr("Controller type")}
+                  hint={tr("The class each controller is — pmm_simple, grid_strike, and so on. Executors are narrowed by the class of the controller that ran them; to pick them by what they are, use Executor type.")}
                   options={filterOptions.ctrlTypes}
                   selected={filters.ctrlTypes}
                   onChange={(v) => setFilters((f) => ({ ...f, ctrlTypes: v }))}
@@ -2579,8 +2581,8 @@ export function PerfBrowser({
                   narrows whatever is on screen. */}
               {grain !== "controllers" && filterOptions.execTypes.length > 1 && (
                 <BubbleGroup
-                  title="Executor type"
-                  hint="Picking one reports the executors themselves: a controller record covers every type it ever ran, so it steps aside and each row folds the matching executors instead."
+                  title={tr("Executor type")}
+                  hint={tr("Picking one reports the executors themselves: a controller record covers every type it ever ran, so it steps aside and each row folds the matching executors instead.")}
                   options={filterOptions.execTypes}
                   selected={filters.execTypes}
                   onChange={(v) => setFilters((f) => ({ ...f, execTypes: v }))}
@@ -2592,8 +2594,8 @@ export function PerfBrowser({
                   tree already answers wherever it has grown an agent level. */}
               {filterOptions.agents.length > 1 && (
                 <BubbleGroup
-                  title="Agent"
-                  hint="Which agent's loop owns each record — by the bot's namespace, or by the session an executor was tagged with. Unattributed is everything the fleet map credits to nobody, which on most servers is nearly all of it."
+                  title={tr("Agent")}
+                  hint={tr("Which agent's loop owns each record — by the bot's namespace, or by the session an executor was tagged with. Unattributed is everything the fleet map credits to nobody, which on most servers is nearly all of it.")}
                   options={filterOptions.agents}
                   selected={filters.agents}
                   onChange={(v) => setFilters((f) => ({ ...f, agents: v }))}
@@ -2605,7 +2607,7 @@ export function PerfBrowser({
                   onClick={() => setFilters({ pair: "", ctrlTypes: [], execTypes: [], agents: [] })}
                   className="self-start text-[10px] text-[var(--color-text-muted)] underline-offset-2 hover:text-[var(--color-text)] hover:underline"
                 >
-                  Clear all filters
+                  {tr("Clear all filters")}
                 </button>
               )}
             </div>
@@ -2628,7 +2630,7 @@ export function PerfBrowser({
                 onClick={() => setScope(rootScope)}
                 {...(atRoot ? { "data-active-scope": true } : {})}
                 aria-pressed={atRoot}
-                title={`Select all — ${plural(scopeCounts.controllers, "controller")}`}
+                title={`Select all — ${tr(scopeCounts.controllers === 1 ? "{count} controller" : "{count} controllers", { count: scopeCounts.controllers })}`}
                 className={`flex w-full items-center justify-center py-3 transition-colors ${
                   atRoot
                     ? "bg-[var(--color-primary-fill)]/15 text-[var(--color-primary)]"
@@ -2640,16 +2642,16 @@ export function PerfBrowser({
             ) : (
               <div className="flex items-center gap-1.5 px-2 py-1.5">
                 <span className="truncate text-[10px] tabular-nums text-[var(--color-text-muted)]">
-                  {scopeCounts.bots > 0 && `${plural(scopeCounts.bots, "bot")} · `}
-                  {plural(scopeCounts.controllers, "controller")}
-                  {scopeCounts.executors > 0 && ` · ${plural(scopeCounts.executors, "executor")}`}
+                  {scopeCounts.bots > 0 && `${tr(scopeCounts.bots === 1 ? "{count} bot" : "{count} bots", { count: scopeCounts.bots })} · `}
+                  {tr(scopeCounts.controllers === 1 ? "{count} controller" : "{count} controllers", { count: scopeCounts.controllers })}
+                  {scopeCounts.executors > 0 && ` · ${tr(scopeCounts.executors === 1 ? "{count} executor" : "{count} executors", { count: scopeCounts.executors })}`}
                 </span>
                 <button
                   type="button"
                   onClick={() => setScope(rootScope)}
                   aria-pressed={atRoot}
                   {...(atRoot ? { "data-active-scope": true } : {})}
-                  title="Report on everything in scope, combined"
+                  title={tr("Report on everything in scope, combined")}
                   className={`ml-auto flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] transition-colors ${
                     atRoot
                       ? "border-[var(--color-primary)] bg-[var(--color-primary-fill)]/15 font-semibold text-[var(--color-primary)]"
@@ -2657,7 +2659,7 @@ export function PerfBrowser({
                   }`}
                 >
                   <Layers className="h-3 w-3 shrink-0" />
-                  Select all
+                  {tr("Select all")}
                 </button>
               </div>
             )}
@@ -2686,21 +2688,21 @@ export function PerfBrowser({
         {!isCompact && paging && paging.loaded > 0 && (
           <div className="shrink-0 border-t border-[var(--color-border)] px-3 py-1.5 text-[10px] text-[var(--color-text-muted)]">
             <div className="flex items-center gap-1.5">
-              <span className="tabular-nums">{paging.loaded.toLocaleString()} executors loaded</span>
-              {paging.loading && <span>· loading…</span>}
-              {paging.done && <span>· all</span>}
+              <span className="tabular-nums">{paging.loaded.toLocaleString()} {tr("executors loaded")}</span>
+              {paging.loading && <span>{tr("· loading…")}</span>}
+              {paging.done && <span>{tr("· all")}</span>}
               {paging.capped && (
                 <button
                   onClick={paging.loadMore}
                   className="ml-auto rounded border border-[var(--color-border)] px-1.5 py-0.5 font-medium hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
                 >
-                  Load more
+                  {tr("Load more")}
                 </button>
               )}
             </div>
             {paging.capped && (
               <p className="mt-0.5 text-[var(--color-yellow)]">
-                Cap reached — this tree shows part of the history, not all of it.
+                {tr("Cap reached — this tree shows part of the history, not all of it.")}
               </p>
             )}
           </div>
@@ -2717,7 +2719,7 @@ export function PerfBrowser({
                 <kbd className="inline-flex h-4 min-w-[16px] items-center justify-center rounded border border-[var(--color-border)] bg-[var(--color-surface-hover)] px-0.5 text-[8px] font-medium">
                   <ChevronDown className="h-2.5 w-2.5" />
                 </kbd>
-                <span className="ml-0.5">navigate</span>
+                <span className="ml-0.5">{tr("navigate")}</span>
               </span>
             </span>
           </div>
@@ -2767,7 +2769,7 @@ export function PerfBrowser({
                 )}
                 <div className="flex items-center gap-1.5 shrink-0">
                   <StatusDot status={isStopping ? "stopping" : isKilled ? "stopped" : activeCtrl.status} />
-                  <span className="text-xs capitalize">{isStopping ? "stopping" : isKilled ? "stopped" : activeCtrl.status}</span>
+                  <span className="text-xs capitalize">{isStopping ? tr("stopping") : isKilled ? tr("stopped") : activeCtrl.status}</span>
                 </div>
               </>
             ) : activeRun ? (
@@ -2842,7 +2844,7 @@ export function PerfBrowser({
                 botName={scopeBotName ?? undefined}
               >
                 <span className="block truncate text-[10px] text-[var(--color-text-muted)]">
-                  {plural(scopedLeaves.length, scopeNoun)}
+                  {tr("{count} " + scopeNoun + (scopedLeaves.length === 1 ? "" : "s"), { count: scopedLeaves.length })}
                   {filtersActive && " · filtered"}
                 </span>
                 <UnpricedNote leaves={unpricedLeaves} quotes={unconvertedQuotes} loading={ratesPending} />
@@ -2864,12 +2866,12 @@ export function PerfBrowser({
                       : scope.kind !== "fleet"
                         ? scope.label
                         : population === "running"
-                          ? "Your bots"
-                          : "Everything that has finished"}
+                          ? tr("Your bots")
+                          : tr("Everything that has finished")}
                   </span>
                 </h2>
                 <span className="text-[10px] text-[var(--color-text-muted)] block truncate">
-                  {plural(scopedLeaves.length, scopeNoun)}
+                  {tr("{count} " + scopeNoun + (scopedLeaves.length === 1 ? "" : "s"), { count: scopedLeaves.length })}
                   {filtersActive && " · filtered"}
                 </span>
                 <UnpricedNote leaves={unpricedLeaves} quotes={unconvertedQuotes} loading={ratesPending} />
@@ -2894,7 +2896,7 @@ export function PerfBrowser({
                 <button
                   type="button"
                   onClick={clearRun}
-                  aria-label="Clear the run filter"
+                  aria-label={tr("Clear the run filter")}
                   className="transition-opacity hover:opacity-70"
                 >
                   <X className="h-2.5 w-2.5" />
@@ -2911,7 +2913,7 @@ export function PerfBrowser({
                 onClick={goUp}
                 disabled={navIdx <= 0}
                 className="p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-30"
-                title="Previous (↑)"
+                title={tr("Previous (↑)")}
               >
                 <ChevronUp className="h-3.5 w-3.5" />
               </button>
@@ -2922,7 +2924,7 @@ export function PerfBrowser({
                 onClick={goDown}
                 disabled={navIdx < 0 || navIdx >= navItems.length - 1}
                 className="p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-30"
-                title="Next (↓)"
+                title={tr("Next (↓)")}
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -2935,10 +2937,10 @@ export function PerfBrowser({
               <button
                 onClick={() => setShowDeploy(true)}
                 className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/10"
-                title="Deploy a new bot"
+                title={tr("Deploy a new bot")}
               >
                 <Rocket className="h-3.5 w-3.5" />
-                Deploy bot
+                {tr("Deploy bot")}
               </button>
             )}
 
@@ -2947,7 +2949,7 @@ export function PerfBrowser({
                 {botStopping ? (
                   <span className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--color-yellow)]">
                     <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent" />
-                    Stopping
+                    {tr("Stopping")}
                   </span>
                 ) : stopArmed ? (
                   <span className="flex items-center gap-1.5">
@@ -2956,23 +2958,23 @@ export function PerfBrowser({
                       disabled={stoppingThisBot}
                       className="rounded bg-[var(--color-red)] px-2 py-1 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                     >
-                      {stoppingThisBot ? "Stopping..." : "Confirm"}
+                      {stoppingThisBot ? tr("Stopping...") : tr("Confirm")}
                     </button>
                     <button
                       onClick={() => setConfirmStopBot(null)}
                       className="rounded px-2 py-1 text-xs text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
                     >
-                      Cancel
+                      {tr("Cancel")}
                     </button>
                   </span>
                 ) : (
                   <button
                     onClick={() => setConfirmStopBot(activeBot.bot_name)}
                     className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[var(--color-red)] transition-colors hover:bg-[var(--color-red)]/10"
-                    title="Stop bot"
+                    title={tr("Stop bot")}
                   >
                     <Square className="h-3.5 w-3.5" />
-                    Stop bot
+                    {tr("Stop bot")}
                   </button>
                 )}
                 {stopFailedHere && (
@@ -2981,10 +2983,10 @@ export function PerfBrowser({
                     title={
                       stopBotMutation.error instanceof Error
                         ? stopBotMutation.error.message
-                        : "Unknown error"
+                        : tr("Unknown error")
                     }
                   >
-                    Failed to stop
+                    {tr("Failed to stop")}
                   </span>
                 )}
                 <button
@@ -2994,10 +2996,10 @@ export function PerfBrowser({
                       ? "bg-[var(--color-primary-fill)]/15 text-[var(--color-primary)]"
                       : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
                   }`}
-                  title={openDrawer === "logs" ? "Hide logs" : "Show logs"}
+                  title={openDrawer === "logs" ? tr("Hide logs") : tr("Show logs")}
                 >
                   <ScrollText className="h-3.5 w-3.5" />
-                  Logs
+                  {tr("Logs")}
                   {activeBot.error_count > 0 && (
                     <span className="text-[10px] text-[var(--color-yellow)]">
                       {activeBot.error_count}
@@ -3023,12 +3025,12 @@ export function PerfBrowser({
               }`}
               title={
                 openDrawer === "diagnostics"
-                  ? "Hide diagnostics"
-                  : "Liveness, idle and drift flags, host capacity, executor hygiene and throttling"
+                  ? tr("Hide diagnostics")
+                  : tr("Liveness, idle and drift flags, host capacity, executor hygiene and throttling")
               }
             >
               <Stethoscope className="h-3.5 w-3.5" />
-              Diagnostics
+              {tr("Diagnostics")}
               {diagnosticsFlagged > 0 && (
                 <span
                   data-diagnostics-flagged={diagnosticsFlagged}
@@ -3043,10 +3045,10 @@ export function PerfBrowser({
               <button
                 onClick={() => setOpenArchive(activeRun)}
                 className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/10"
-                title="Open this run's archived database"
+                title={tr("Open this run's archived database")}
               >
                 <Database className="h-3.5 w-3.5" />
-                Open archive
+                {tr("Open archive")}
               </button>
             )}
 
@@ -3058,23 +3060,23 @@ export function PerfBrowser({
                     disabled={deletingThisRun}
                     className="rounded bg-[var(--color-red)] px-2 py-1 text-xs font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
                   >
-                    {deletingThisRun ? "Deleting…" : "Confirm delete"}
+                    {deletingThisRun ? tr("Deleting…") : tr("Confirm delete")}
                   </button>
                   <button
                     onClick={() => setConfirmDeleteRun(null)}
                     className="rounded px-2 py-1 text-xs text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
                   >
-                    Cancel
+                    {tr("Cancel")}
                   </button>
                 </span>
               ) : (
                 <button
                   onClick={() => setConfirmDeleteRun(activeRun.bot_name)}
                   className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[var(--color-red)] transition-colors hover:bg-[var(--color-red)]/10"
-                  title="Delete this bot run permanently"
+                  title={tr("Delete this bot run permanently")}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  Delete run
+                  {tr("Delete run")}
                 </button>
               )
             )}
@@ -3084,10 +3086,10 @@ export function PerfBrowser({
                 title={
                   deleteRunMutation.error instanceof Error
                     ? deleteRunMutation.error.message
-                    : "Unknown error"
+                    : tr("Unknown error")
                 }
               >
-                Failed to delete
+                {tr("Failed to delete")}
               </span>
             )}
 
@@ -3103,8 +3105,8 @@ export function PerfBrowser({
                     aria-pressed={execChart === mode}
                     title={
                       mode === "price"
-                        ? "Candles, with this executor's entry, exit and levels drawn over them"
-                        : "This executor's own PnL over time"
+                        ? tr("Candles, with this executor's entry, exit and levels drawn over them")
+                        : tr("This executor's own PnL over time")
                     }
                     className={`rounded px-2 py-1 text-[10px] font-medium transition-colors ${
                       execChart === mode
@@ -3112,7 +3114,7 @@ export function PerfBrowser({
                         : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                     }`}
                   >
-                    {mode === "price" ? "Price" : "PnL"}
+                    {mode === "price" ? tr("Price") : tr("PnL")}
                   </button>
                 ))}
               </div>
@@ -3123,10 +3125,10 @@ export function PerfBrowser({
                 onClick={() => stop.request([activeExec.id])}
                 disabled={stop.stoppingIds.has(activeExec.id)}
                 className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[var(--color-red)] transition-colors hover:bg-[var(--color-red)]/10 disabled:opacity-50"
-                title="Stop this executor"
+                title={tr("Stop this executor")}
               >
                 <Square className="h-3.5 w-3.5" />
-                {stop.stoppingIds.has(activeExec.id) ? "Stopping…" : "Stop"}
+                {stop.stoppingIds.has(activeExec.id) ? tr("Stopping…") : tr("Stop")}
               </button>
             )}
 
@@ -3152,10 +3154,10 @@ export function PerfBrowser({
                     ? "bg-[var(--color-primary-fill)]/15 text-[var(--color-primary)]"
                     : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
                 }`}
-                title={openDrawer === "config" ? "Hide config" : "Show config"}
+                title={openDrawer === "config" ? tr("Hide config") : tr("Show config")}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
-                Config
+                {tr("Config")}
               </button>
             )}
 
@@ -3164,10 +3166,10 @@ export function PerfBrowser({
             <button
               onClick={openEditor}
               className="flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-              title="Open the controller & config editor"
+              title={tr("Open the controller & config editor")}
             >
               <TerminalSquare className="h-3.5 w-3.5" />
-              Editor
+              {tr("Editor")}
             </button>
           </div>
         </div>
@@ -3201,8 +3203,7 @@ export function PerfBrowser({
                     : `${silentBots.length} bots are running but reporting no controllers`}
                 </p>
                 <p className="text-xs text-[var(--color-text-muted)] mt-1">
-                  Controller reports reach the API over its MQTT broker. Check that the broker is
-                  up and that the API is connected to it — on the server,{" "}
+                  {tr("Controller reports reach the API over its MQTT broker. Check that the broker is up and that the API is connected to it — on the server,")}{" "}
                   <code className="font-mono">make doctor</code> names it.
                 </p>
               </div>
@@ -3218,25 +3219,23 @@ export function PerfBrowser({
               >
                 <p className="text-sm font-medium">{runUnavailable}</p>
                 <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  This run's ledger could not be read, so the figures below are withheld rather than a
-                  result — the run may well have traded.
+                  {tr("This run's ledger could not be read, so the figures below are withheld rather than a result — the run may well have traded.")}
                 </p>
               </div>
             ) : emptyPopulation ? (
               <div className="shrink-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3">
-                <p className="text-sm font-medium">No bots running</p>
+                <p className="text-sm font-medium">{tr("No bots running")}</p>
                 <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                  Nothing is deployed on this server and no executor is open. Deploy a bot to start
-                  trading; what has already run is under Terminated.
+                  {tr("Nothing is deployed on this server and no executor is open. Deploy a bot to start trading; what has already run is under Terminated.")}
                 </p>
                 {scope.kind === "fleet" && (
                   <button
                     onClick={() => setShowDeploy(true)}
                     className="mt-3 flex items-center gap-1.5 rounded border border-[var(--color-primary)]/40 px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/10"
-                    title="Deploy a new bot"
+                    title={tr("Deploy a new bot")}
                   >
                     <Rocket className="h-3.5 w-3.5" />
-                    Deploy bot
+                    {tr("Deploy bot")}
                   </button>
                 )}
               </div>
@@ -3265,7 +3264,7 @@ export function PerfBrowser({
                   column the tiles are actually in. */}
               <div className="grid grid-cols-[repeat(auto-fit,minmax(104px,1fr))] gap-4">
                 <Kpi
-                  label="Net PnL"
+                  label={tr("Net PnL")}
                   value={moneyWithheld ? "—" : formatCurrencyPnl(totals.net, currencySymbol)}
                   color={moneyWithheld ? undefined : pnlColor(totals.net)}
                   // The return % is per-leaf — each is measured against its own
@@ -3282,13 +3281,13 @@ export function PerfBrowser({
                     .join(" · ") || undefined}
                 />
                 <Kpi
-                  label="Realized"
+                  label={tr("Realized")}
                   value={moneyWithheld ? "—" : formatCurrencyPnl(totals.realized, currencySymbol)}
                   color={moneyWithheld ? undefined : pnlColor(totals.realized)}
                   sub={moneyWithheld ? undefined : perHour(totals.realized, formatCurrencyPnl)}
                 />
                 <Kpi
-                  label="Unrealized"
+                  label={tr("Unrealized")}
                   value={moneyWithheld ? "—" : formatCurrencyPnl(totals.unrealized, currencySymbol)}
                   color={moneyWithheld ? undefined : pnlColor(totals.unrealized)}
                   // What the unrealized figure is *of*: with no open position
@@ -3308,7 +3307,7 @@ export function PerfBrowser({
                     and a mixed fold quotes the closed subset it was measured
                     over rather than pretending the open ones lost. */}
                 <Kpi
-                  label="Win rate"
+                  label={tr("Win rate")}
                   value={
                     runWithheld || totals.winRate === undefined
                       ? "—"
@@ -3323,12 +3322,12 @@ export function PerfBrowser({
                   }
                 />
                 <Kpi
-                  label="Volume"
+                  label={tr("Volume")}
                   value={moneyWithheld ? "—" : formatCurrencyVolume(totals.volume, currencySymbol)}
                   sub={moneyWithheld ? undefined : perHour(totals.volume, formatCurrencyVolume)}
                 />
                 <Kpi
-                  label="Fees"
+                  label={tr("Fees")}
                   value={
                     !moneyWithheld && totals.fees > 0 ? formatCurrencyVolume(totals.fees, currencySymbol) : "—"
                   }
@@ -3338,7 +3337,7 @@ export function PerfBrowser({
                   // executors' fees. The caption rides on the tile rather than
                   // the number gaining a footnote — a figure that has to be
                   // read with an asterisk is a figure with an asterisk in it.
-                  title="Executor fees only — the controllers payload reports no fee total, so this is a floor, not a total."
+                  title={tr("Executor fees only — the controllers payload reports no fee total, so this is a floor, not a total.")}
                   // What the fees ate: the share of gross the venue took, which
                   // is the thing an absolute fee total cannot say on its own.
                   sub={
@@ -3348,7 +3347,7 @@ export function PerfBrowser({
                   }
                 />
                 <Kpi
-                  label="Capital"
+                  label={tr("Capital")}
                   value={
                     !moneyWithheld && totals.capital > 0
                       ? formatCurrencyVolume(totals.capital, currencySymbol)
@@ -3364,7 +3363,7 @@ export function PerfBrowser({
                   }
                 />
                 <Kpi
-                  label="Runtime"
+                  label={tr("Runtime")}
                   value={totals.hours > 0 ? formatRuntimeHours(totals.hours) : "—"}
                   // Named in hours, not "2d 9h", because it is the divisor of
                   // every per-hour figure in this row — the reader can check the
@@ -3402,7 +3401,7 @@ export function PerfBrowser({
                   className="mt-3 flex items-center gap-1.5 overflow-x-auto scrollbar-thin border-t border-[var(--color-border)]/60 pt-2"
                 >
                   <span className="shrink-0 text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Closes{" "}
+                    {tr("Closes")}{" "}
                     <span className="font-semibold tabular-nums text-[var(--color-text)]">
                       {totals.closeTotal.toLocaleString()}
                     </span>
@@ -3527,8 +3526,8 @@ export function PerfBrowser({
                   <div className="flex h-full items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-6">
                     <p className="max-w-sm text-center text-xs text-[var(--color-text-muted)]">
                       {archiveOnlyController
-                        ? "This run predates the server's stored performance history. Its archived database records the run as a whole rather than per controller — select the bot above to see that curve."
-                        : "No performance history available"}
+                        ? tr("This run predates the server's stored performance history. Its archived database records the run as a whole rather than per controller — select the bot above to see that curve.")
+                        : tr("No performance history available")}
                     </p>
                   </div>
                 )}
@@ -3583,7 +3582,7 @@ export function PerfBrowser({
                       whose one instrument and one venue is a true answer. */}
                   {scopedLeaves.length > 0 && (
                     <BandTab
-                      label="Breakdown"
+                      label={tr("Breakdown")}
                       open={band === "breakdown"}
                       onClick={() => toggleBand("breakdown")}
                       data-breakdown-toggle
@@ -3651,12 +3650,12 @@ export function PerfBrowser({
                     <button
                       onClick={() => setDrawer(null)}
                       className="rounded p-0.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-                      title={openDrawer === "diagnostics" ? "Hide diagnostics" : "Hide logs"}
+                      title={openDrawer === "diagnostics" ? tr("Hide diagnostics") : tr("Hide logs")}
                     >
                       <ChevronRight className="h-3.5 w-3.5" />
                     </button>
                     <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                      {openDrawer === "diagnostics" ? "Diagnostics" : "Logs"}
+                      {openDrawer === "diagnostics" ? tr("Diagnostics") : tr("Logs")}
                     </h3>
                   </div>
                   <div className="flex-1 min-h-0 p-3">

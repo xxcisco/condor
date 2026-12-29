@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -63,6 +64,7 @@ export function PriceTicker({
   hasRestPrice = true,
   showStats = false,
 }: PriceTickerProps) {
+  const tr = useTranslation();
   const prevPriceRef = useRef<number>(0);
   const [candlePrice, setCandlePrice] = useState<number>(0);
 
@@ -145,7 +147,7 @@ export function PriceTicker({
           tick colour. It still wears a label, so the row of headings above the
           numbers is unbroken. */}
       <div>
-        <p className="text-[10px] leading-tight text-[var(--color-text-muted)]">Mark</p>
+        <p className="text-[10px] leading-tight text-[var(--color-text-muted)]">{tr("Mark")}</p>
         <p className={`text-base font-bold tabular-nums leading-tight ${dirColor}`}>
           {displayPrice.toLocaleString("en-US", { maximumFractionDigits: 8 })}
         </p>
@@ -153,15 +155,15 @@ export function PriceTicker({
 
       {price && price.best_bid > 0 && (
         <>
-          <Stat label="Bid" valueClass="text-[var(--color-green)]" className="hidden sm:block">
+          <Stat label={tr("Bid")} valueClass="text-[var(--color-green)]" className="hidden sm:block">
             {price.best_bid.toLocaleString("en-US", { maximumFractionDigits: 8 })}
           </Stat>
 
-          <Stat label="Ask" valueClass="text-[var(--color-red)]" className="hidden sm:block">
+          <Stat label={tr("Ask")} valueClass="text-[var(--color-red)]" className="hidden sm:block">
             {price.best_ask.toLocaleString("en-US", { maximumFractionDigits: 8 })}
           </Stat>
 
-          <Stat label="Spread" className="hidden md:block">
+          <Stat label={tr("Spread")} className="hidden md:block">
             {spreadPct.toFixed(3)}%
           </Stat>
         </>
@@ -191,11 +193,11 @@ export function PriceTicker({
           )}
 
           <Stat
-            label="24h Volume"
+            label={tr("24h Volume")}
             title={
               ticker.usd_volume != null
                 ? `$${ticker.usd_volume.toLocaleString("en-US", { maximumFractionDigits: 2 })} traded in 24h`
-                : "The quote asset could not be priced in USD"
+                : tr("The quote asset could not be priced in USD")
             }
             className="hidden lg:block"
           >

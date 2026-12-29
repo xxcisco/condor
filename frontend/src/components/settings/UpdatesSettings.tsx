@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -42,6 +43,7 @@ import {
  */
 
 export function UpdatesSettings() {
+  const tr = useTranslation();
   const qc = useQueryClient();
 
   const [preflight, setPreflight] = useState<Preflight | null>(null);
@@ -167,8 +169,8 @@ export function UpdatesSettings() {
         />
         <ConfirmDialog
           open={confirmDiscard !== null}
-          title="Discard local changes?"
-          confirmLabel="Discard"
+          title={tr("Discard local changes?")}
+          confirmLabel={tr("Discard")}
           pendingLabel="Discarding..."
           isPending={resolveMut.isPending}
           isError={resolveMut.isError}
@@ -183,16 +185,14 @@ export function UpdatesSettings() {
           onClose={() => setConfirmDiscard(null)}
         >
           <p>
-            Your changes to these files will be thrown away and the files reset
-            to the last commit. This cannot be undone.{" "}
+            {tr("Your changes to these files will be thrown away and the files reset to the last commit. This cannot be undone.")}{" "}
             {confirmDiscard?.resolutions.includes("keep-mine") ? (
               <>
-                <strong>Keep my version</strong> moves them somewhere updates
-                leave alone; <strong>Stash</strong> parks them in git.
+                <strong>{tr("Keep my version")}</strong> {tr("moves them somewhere updates leave alone;")} <strong>{tr("Stash")}</strong> parks them in git.
               </>
             ) : (
               <>
-                <strong>Stash</strong> parks them in git instead.
+                <strong>{tr("Stash")}</strong> parks them in git instead.
               </>
             )}
           </p>
@@ -211,9 +211,7 @@ export function UpdatesSettings() {
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
-          Updating the API recreates its containers. Updating Condor does not
-          restart it: the new code lands on disk and you relaunch when it suits
-          you.
+          {tr("Updating the API recreates its containers. Updating Condor does not restart it: the new code lands on disk and you relaunch when it suits you.")}
         </p>
         <button
           onClick={() => checkMut.mutate()}
@@ -223,7 +221,7 @@ export function UpdatesSettings() {
           <RefreshCw
             className={`h-3.5 w-3.5 ${checkMut.isPending ? "animate-spin" : ""}`}
           />
-          Refresh
+          {tr("Refresh")}
         </button>
       </div>
 
@@ -248,7 +246,7 @@ export function UpdatesSettings() {
           disabled={preflightMut.isPending}
           className="w-full rounded-lg bg-[var(--color-primary-fill)]/15 px-3 py-2 text-sm font-medium text-[var(--color-primary)] transition-opacity hover:opacity-80 disabled:opacity-50"
         >
-          Update all ({stale.length})
+          {tr("Update all (")}{stale.length})
         </button>
       )}
 
@@ -271,6 +269,7 @@ function ComponentCard({
   isPending: boolean;
   onUpdate: () => void;
 }) {
+  const tr = useTranslation();
   const facets = Object.entries(component.facets);
 
   return (
@@ -289,7 +288,7 @@ function ComponentCard({
         {component.up_to_date ? (
           <span className="flex shrink-0 items-center gap-1.5 text-xs text-[var(--color-text-muted)]">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Up to date
+            {tr("Up to date")}
           </span>
         ) : (
           <button
@@ -298,7 +297,7 @@ function ComponentCard({
             className="flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)]/15 px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] transition-opacity hover:opacity-80 disabled:opacity-50"
           >
             <ArrowUpCircle className="h-3.5 w-3.5" />
-            Update
+            {tr("Update")}
           </button>
         )}
       </div>
@@ -384,11 +383,12 @@ function PreflightView({
   onStart: () => void;
   onCancel: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
         <h3 className="text-sm font-semibold text-[var(--color-text)]">
-          This will run
+          {tr("This will run")}
         </h3>
         <ol className="mt-2 space-y-1 text-xs text-[var(--color-text-muted)]">
           {preflight.steps.map((step, i) => (
@@ -457,15 +457,15 @@ function PreflightView({
           onClick={onCancel}
           className="rounded-md px-3 py-2 text-sm text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
         >
-          Cancel
+          {tr("Cancel")}
         </button>
         <button
           onClick={onStart}
           disabled={!preflight.ok || isStarting}
-          title={preflight.ok ? undefined : "Resolve the blockers first"}
+          title={preflight.ok ? undefined : tr("Resolve the blockers first")}
           className="flex-1 rounded-md bg-[var(--color-primary-fill)]/15 px-3 py-2 text-sm font-medium text-[var(--color-primary)] transition-opacity hover:opacity-80 disabled:opacity-40"
         >
-          {isStarting ? "Starting..." : "Start update"}
+          {isStarting ? tr("Starting...") : tr("Start update")}
         </button>
       </div>
     </div>
@@ -474,6 +474,7 @@ function PreflightView({
 
 /** Step by step, including a stretch where the server is busy enough to miss a poll. */
 function RunningView({ run, offline }: { run: Run; offline: boolean }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-4">
       {/* Rebuilding an image or recreating containers can starve the API of a
@@ -483,15 +484,14 @@ function RunningView({ run, offline }: { run: Run; offline: boolean }) {
         <div className="flex items-start gap-2 rounded-lg border border-[var(--color-primary)]/40 bg-[var(--color-primary-fill)]/10 p-3 text-xs text-[var(--color-text)]">
           <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-[var(--color-primary)]" />
           <span>
-            Not getting an answer right now — this page keeps trying and picks
-            the run back up on its own.
+            {tr("Not getting an answer right now — this page keeps trying and picks the run back up on its own.")}
           </span>
         </div>
       )}
 
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
         <h3 className="text-sm font-semibold text-[var(--color-text)]">
-          Updating {run.components.join(", ")}
+          {tr("Updating")} {run.components.join(", ")}
         </h3>
         <ul className="mt-3 space-y-2">
           {run.steps.map((step) => (
@@ -504,6 +504,7 @@ function RunningView({ run, offline }: { run: Run; offline: boolean }) {
 }
 
 function StepRow({ step }: { step: Step }) {
+  const tr = useTranslation();
   return (
     <li className="text-xs">
       <div className="flex items-center gap-2">
@@ -521,7 +522,7 @@ function StepRow({ step }: { step: Step }) {
       {(step.state === "failed" || step.state === "warned") && step.output_tail && (
         <details className="mt-1 pl-6">
           <summary className="cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
-            Output
+            {tr("Output")}
           </summary>
           <pre className="mt-1 overflow-x-auto whitespace-pre-wrap rounded bg-[var(--color-bg)] p-2 font-mono text-[11px] text-[var(--color-text-muted)]">
             {step.output_tail}
@@ -556,6 +557,7 @@ function FinishedView({
   onDismiss: () => void;
   isDismissing: boolean;
 }) {
+  const tr = useTranslation();
   const ok = run.state === "succeeded";
   const when = run.ended ?? run.started ?? null;
   // From the same query the shell's banner reads, so the two cannot disagree
@@ -608,12 +610,9 @@ function FinishedView({
         <div className="flex items-start gap-2 rounded-lg border border-[var(--color-yellow)]/40 bg-[var(--color-yellow)]/10 p-3 text-xs leading-relaxed text-[var(--color-text)]">
           <RotateCw className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--color-yellow)]" />
           <span>
-            Condor is still running{" "}
-            <span className="font-mono">{relaunch.from_commit}</span>. It is
-            restarting to come up on{" "}
-            <span className="font-mono">{relaunch.target_commit}</span> — see the
-            banner at the top of the page, which counts down and can be
-            cancelled. Bots and open positions are untouched.
+            {tr("Condor is still running")}{" "}
+            <span className="font-mono">{relaunch.from_commit}</span>{tr(". It is restarting to come up on")}{" "}
+            <span className="font-mono">{relaunch.target_commit}</span> {tr("— see the banner at the top of the page, which counts down and can be cancelled. Bots and open positions are untouched.")}
           </span>
         </div>
       )}
@@ -629,7 +628,7 @@ function FinishedView({
         disabled={isDismissing}
         className="w-full rounded-md border border-[var(--color-border)] px-3 py-2 text-sm font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] disabled:opacity-50"
       >
-        {isDismissing ? "Dismissing..." : "Done"}
+        {isDismissing ? tr("Dismissing...") : tr("Done")}
       </button>
     </div>
   );

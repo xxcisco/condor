@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Code2, FileText, Loader2, Upload, X } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
@@ -21,6 +22,7 @@ export function DeleteConfirmDialog({
   onClose: () => void;
   onDeleted?: () => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   useEscapeKey(true, onClose);
 
@@ -46,19 +48,19 @@ export function DeleteConfirmDialog({
     <>
       <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
       <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl shadow-xl z-50 p-5">
-        <h2 className="text-sm font-semibold mb-2">Delete {typeLabel}</h2>
+        <h2 className="text-sm font-semibold mb-2">{tr("Delete")} {typeLabel}</h2>
         <p className="text-xs text-[var(--color-text-muted)] mb-4">
-          Are you sure you want to delete{" "}
+          {tr("Are you sure you want to delete")}{" "}
           <span className="font-mono font-medium text-[var(--color-text)]">
             {displayName}
           </span>
-          ? This cannot be undone.
+          {tr("? This cannot be undone.")}
         </p>
         {deleteMutation.isError && (
           <div className="mb-3 rounded-md border border-[var(--color-red)]/40 bg-[var(--color-red)]/10 px-3 py-2 text-xs text-[var(--color-red)]">
             {deleteMutation.error instanceof Error
               ? deleteMutation.error.message
-              : "Delete failed"}
+              : tr("Delete failed")}
           </div>
         )}
         <div className="flex items-center justify-end gap-3">
@@ -66,7 +68,7 @@ export function DeleteConfirmDialog({
             onClick={onClose}
             className="rounded-md px-3 py-1.5 text-sm text-[var(--color-text-muted)]"
           >
-            Cancel
+            {tr("Cancel")}
           </button>
           <button
             onClick={() => deleteMutation.mutate()}
@@ -76,7 +78,7 @@ export function DeleteConfirmDialog({
             {deleteMutation.isPending && (
               <Loader2 className="h-3 w-3 animate-spin" />
             )}
-            Delete
+            {tr("Delete")}
           </button>
         </div>
       </div>
@@ -95,31 +97,32 @@ export function DiscardChangesDialog({
   onDiscard: () => void;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   useEscapeKey(true, onClose);
 
   return (
     <>
       <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
       <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl shadow-xl z-50 p-5">
-        <h2 className="text-sm font-semibold mb-2">Unsaved Changes</h2>
+        <h2 className="text-sm font-semibold mb-2">{tr("Unsaved Changes")}</h2>
         <p className="text-xs text-[var(--color-text-muted)] mb-4">
           <span className="font-mono font-medium text-[var(--color-text)]">
             {fileName}
           </span>{" "}
-          has unsaved changes. Closing will discard them.
+          {tr("has unsaved changes. Closing will discard them.")}
         </p>
         <div className="flex items-center justify-end gap-3">
           <button
             onClick={onClose}
             className="rounded-md px-3 py-1.5 text-sm text-[var(--color-text-muted)]"
           >
-            Keep editing
+            {tr("Keep editing")}
           </button>
           <button
             onClick={onDiscard}
             className="rounded-md bg-[var(--color-red)] px-4 py-1.5 text-sm font-medium text-white"
           >
-            Discard changes
+            {tr("Discard changes")}
           </button>
         </div>
       </div>
@@ -140,6 +143,7 @@ export function UploadDialog({
   controllerTypes: Record<string, string[]>;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   useEscapeKey(true, onClose);
   const [mode, setMode] = useState<UploadMode>("config");
@@ -243,12 +247,12 @@ export function UploadDialog({
       <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
       <div className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[560px] md:max-h-[80vh] bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl shadow-xl z-50 flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--color-border)]">
-          <h2 className="text-sm font-semibold">Upload</h2>
+          <h2 className="text-sm font-semibold">{tr("Upload")}</h2>
           <button
             onClick={onClose}
             className="p-1 rounded hover:bg-[var(--color-surface-hover)]"
-            title="Close"
-            aria-label="Close"
+            title={tr("Close")}
+            aria-label={tr("Close")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -266,7 +270,7 @@ export function UploadDialog({
               }`}
             >
               <FileText className="h-3 w-3" />
-              Config (.yml)
+              {tr("Config (.yml)")}
             </button>
             <button
               onClick={() => handleModeChange("controller")}
@@ -277,7 +281,7 @@ export function UploadDialog({
               }`}
             >
               <Code2 className="h-3 w-3" />
-              Controller (.py)
+              {tr("Controller (.py)")}
             </button>
           </div>
 
@@ -286,7 +290,7 @@ export function UploadDialog({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1 uppercase tracking-wide">
-                  Type *
+                  {tr("Type *")}
                 </label>
                 <select
                   value={controllerType}
@@ -302,7 +306,7 @@ export function UploadDialog({
               </div>
               <div>
                 <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1 uppercase tracking-wide">
-                  Name *
+                  {tr("Name *")}
                 </label>
                 <input
                   type="text"
@@ -356,14 +360,14 @@ export function UploadDialog({
             <span className="text-xs text-[var(--color-red)] mr-auto">
               {uploadMutation.error instanceof Error
                 ? uploadMutation.error.message
-                : "Failed"}
+                : tr("Failed")}
             </span>
           )}
           <button
             onClick={onClose}
             className="rounded-md px-3 py-1.5 text-sm text-[var(--color-text-muted)]"
           >
-            Cancel
+            {tr("Cancel")}
           </button>
           <button
             onClick={() => uploadMutation.mutate()}
@@ -373,7 +377,7 @@ export function UploadDialog({
             {uploadMutation.isPending && (
               <Loader2 className="h-3 w-3 animate-spin" />
             )}
-            Upload
+            {tr("Upload")}
           </button>
         </div>
       </div>
@@ -392,6 +396,7 @@ export function CloneConfigDialog({
   sourceConfig: ControllerConfigSummary;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   useEscapeKey(true, onClose);
   const [newId, setNewId] = useState(`${sourceConfig.id}_copy`);
@@ -430,16 +435,16 @@ export function CloneConfigDialog({
       <div className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[560px] md:max-h-[80vh] bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl shadow-xl z-50 flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--color-border)]">
           <div>
-            <h2 className="text-sm font-semibold">Clone Config</h2>
+            <h2 className="text-sm font-semibold">{tr("Clone Config")}</h2>
             <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
-              From: {sourceConfig.id}
+              {tr("From:")} {sourceConfig.id}
             </p>
           </div>
           <button
             onClick={onClose}
             className="p-1 rounded hover:bg-[var(--color-surface-hover)]"
-            title="Close"
-            aria-label="Close"
+            title={tr("Close")}
+            aria-label={tr("Close")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -448,7 +453,7 @@ export function CloneConfigDialog({
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
           <div>
             <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1.5 uppercase tracking-wide">
-              New Config ID
+              {tr("New Config ID")}
             </label>
             <input
               type="text"
@@ -461,7 +466,7 @@ export function CloneConfigDialog({
           {isLoading ? (
             <div className="flex items-center gap-2 py-8 justify-center text-sm text-[var(--color-text-muted)]">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Loading config...
+              {tr("Loading config...")}
             </div>
           ) : (
             <CodeEditor
@@ -485,14 +490,14 @@ export function CloneConfigDialog({
             <span className="text-xs text-[var(--color-red)] mr-auto">
               {createMutation.error instanceof Error
                 ? createMutation.error.message
-                : "Failed"}
+                : tr("Failed")}
             </span>
           )}
           <button
             onClick={onClose}
             className="rounded-md px-3 py-1.5 text-sm text-[var(--color-text-muted)]"
           >
-            Cancel
+            {tr("Cancel")}
           </button>
           <button
             onClick={() => createMutation.mutate()}
@@ -502,7 +507,7 @@ export function CloneConfigDialog({
             {createMutation.isPending && (
               <Loader2 className="h-3 w-3 animate-spin" />
             )}
-            Clone
+            {tr("Clone")}
           </button>
         </div>
       </div>
@@ -525,6 +530,7 @@ export function NewConfigDialog({
   initialControllerName?: string;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   useEscapeKey(true, onClose);
   const [configId, setConfigId] = useState("");
@@ -629,12 +635,12 @@ export function NewConfigDialog({
       <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />
       <div className="fixed inset-4 md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[680px] md:max-h-[80vh] bg-[var(--color-bg)] border border-[var(--color-border)] rounded-xl shadow-xl z-50 flex flex-col">
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--color-border)]">
-          <h2 className="text-sm font-semibold">New Config</h2>
+          <h2 className="text-sm font-semibold">{tr("New Config")}</h2>
           <button
             onClick={onClose}
             className="p-1 rounded hover:bg-[var(--color-surface-hover)]"
-            title="Close"
-            aria-label="Close"
+            title={tr("Close")}
+            aria-label={tr("Close")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -645,7 +651,7 @@ export function NewConfigDialog({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1 uppercase tracking-wide">
-                Controller Type
+                {tr("Controller Type")}
               </label>
               <select
                 value={selectedType}
@@ -659,7 +665,7 @@ export function NewConfigDialog({
             </div>
             <div>
               <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1 uppercase tracking-wide">
-                Controller
+                {tr("Controller")}
               </label>
               <select
                 value={selectedName}
@@ -676,7 +682,7 @@ export function NewConfigDialog({
           {/* Config ID */}
           <div>
             <label className="block text-xs font-medium text-[var(--color-text-muted)] mb-1.5 uppercase tracking-wide">
-              Config ID *
+              {tr("Config ID *")}
             </label>
             <input
               type="text"
@@ -690,11 +696,11 @@ export function NewConfigDialog({
           {isLoading ? (
             <div className="flex items-center gap-2 py-8 justify-center text-sm text-[var(--color-text-muted)]">
               <Loader2 className="h-4 w-4 animate-spin" />
-              Loading template...
+              {tr("Loading template...")}
             </div>
           ) : visibleFields.length === 0 ? (
             <p className="text-xs text-[var(--color-text-muted)] py-4">
-              No template fields available. The config will be created with basic fields only.
+              {tr("No template fields available. The config will be created with basic fields only.")}
             </p>
           ) : (
             <div className="grid grid-cols-2 gap-x-4 gap-y-3">
@@ -749,14 +755,14 @@ export function NewConfigDialog({
             <span className="text-xs text-[var(--color-red)] mr-auto">
               {createMutation.error instanceof Error
                 ? createMutation.error.message
-                : "Failed"}
+                : tr("Failed")}
             </span>
           )}
           <button
             onClick={onClose}
             className="rounded-md px-3 py-1.5 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
           >
-            Cancel
+            {tr("Cancel")}
           </button>
           <button
             onClick={() => createMutation.mutate()}
@@ -766,7 +772,7 @@ export function NewConfigDialog({
             {createMutation.isPending && (
               <Loader2 className="h-3 w-3 animate-spin" />
             )}
-            Create Config
+            {tr("Create Config")}
           </button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -29,6 +30,7 @@ export function SkillEditor({
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const tr = useTranslation();
   const [name, setName] = useState(existing?.name ?? "");
   const [description, setDescription] = useState(existing?.description ?? "");
   const [whenToUse, setWhenToUse] = useState(existing?.when_to_use ?? "");
@@ -74,7 +76,7 @@ export function SkillEditor({
 
   return (
     <EditorShell
-      title={existing ? `Editing ${existing.name}` : "New playbook"}
+      title={existing ? `Editing ${existing.name}` : tr("New playbook")}
       canSave={canSave}
       isPending={save.isPending}
       error={save.error}
@@ -83,43 +85,43 @@ export function SkillEditor({
     >
       {!existing && (
         <Field
-          label="Name"
+          label={tr("Name")}
           value={name}
           onChange={touch(setName)}
-          placeholder="e.g. Rebalance an LP position"
-          hint="Slugified into the library — this becomes the playbook's id."
+          placeholder={tr("e.g. Rebalance an LP position")}
+          hint={tr("Slugified into the library — this becomes the playbook's id.")}
           mono
         />
       )}
       <Field
-        label="Description"
+        label={tr("Description")}
         value={description}
         onChange={touch(setDescription)}
-        placeholder="What this playbook does, in one line"
+        placeholder={tr("What this playbook does, in one line")}
       />
       <Field
-        label="When to use"
+        label={tr("When to use")}
         value={whenToUse}
         onChange={touch(setWhenToUse)}
-        placeholder="The situation that should make the agent reach for it"
-        hint="This line is what the agent sees in its index — it decides whether the playbook gets read at all."
+        placeholder={tr("The situation that should make the agent reach for it")}
+        hint={tr("This line is what the agent sees in its index — it decides whether the playbook gets read at all.")}
       />
       <Field
-        label="Runs routine"
+        label={tr("Runs routine")}
         value={routine}
         onChange={touch(setRoutine)}
-        placeholder="optional — a routine name"
-        hint="Named here, the agent runs that routine instead of improvising the flow. Empty unlinks it."
+        placeholder={tr("optional — a routine name")}
+        hint={tr("Named here, the agent runs that routine instead of improvising the flow. Empty unlinks it.")}
         mono
       />
       <div>
         <label className="mb-1 block text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-          Body
+          {tr("Body")}
         </label>
         <BodyArea
           value={body}
           onChange={touch(setBody)}
-          placeholder="The steps, in markdown — written for the agent to follow."
+          placeholder={tr("The steps, in markdown — written for the agent to follow.")}
         />
       </div>
     </EditorShell>

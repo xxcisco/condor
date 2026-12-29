@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Check,
@@ -60,6 +61,7 @@ export function ConfigEditor({
   onDirtyChange: (configId: string, edits: Record<string, unknown> | null) => void;
   onRemove?: (configId: string) => void;
 }) {
+  const tr = useTranslation();
   const [edits, setEdits] = useState<Record<string, string>>({});
   const [expanded, setExpanded] = useState(false);
 
@@ -112,7 +114,7 @@ export function ConfigEditor({
       <div className="rounded-lg border border-[var(--color-border)] p-4">
         <div className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--color-border)] border-t-[var(--color-primary)]" />
-          Loading {configId}...
+          {tr("Loading")} {configId}...
         </div>
       </div>
     );
@@ -141,7 +143,7 @@ export function ConfigEditor({
           {isDirty && (
             <span className="flex items-center gap-1 text-xs text-[var(--color-warning)]">
               <Pencil className="h-3 w-3" />
-              {Object.keys(edits).length} edited
+              {Object.keys(edits).length} {tr("edited")}
             </span>
           )}
         </button>
@@ -149,7 +151,7 @@ export function ConfigEditor({
           <button
             onClick={() => onRemove(configId)}
             className="px-3 py-3 text-[var(--color-text-muted)] hover:text-[var(--color-red)] transition-colors"
-            title="Remove config"
+            title={tr("Remove config")}
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -167,7 +169,7 @@ export function ConfigEditor({
                 className="flex items-center gap-1 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
               >
                 <RotateCcw className="h-3 w-3" />
-                Reset all
+                {tr("Reset all")}
               </button>
             </div>
           )}
@@ -237,7 +239,7 @@ export function ConfigEditor({
                       <button
                         onClick={() => handleReset(key)}
                         className="mt-1 p-1 rounded text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
-                        title="Reset to original"
+                        title={tr("Reset to original")}
                       >
                         <RotateCcw className="h-3 w-3" />
                       </button>
@@ -264,6 +266,7 @@ export function DeployBotDialog({
   onClose: () => void;
   server: string;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [search, setSearch] = useState("");
@@ -408,14 +411,14 @@ export function DeployBotDialog({
           <div className="flex items-center gap-3">
             <Rocket className="h-5 w-5 text-[var(--color-primary)]" />
             <h2 className="text-lg font-semibold text-[var(--color-text)]">
-              Deploy Bot
+              {tr("Deploy Bot")}
             </h2>
           </div>
           <button
             onClick={handleClose}
             className="p-1 rounded hover:bg-[var(--color-surface-hover)] transition-colors"
-            title="Close"
-            aria-label="Close"
+            title={tr("Close")}
+            aria-label={tr("Close")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -428,7 +431,7 @@ export function DeployBotDialog({
           {hasSelected && (
             <div>
               <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-                Selected ({selected.size})
+                {tr("Selected (")}{selected.size})
               </h3>
               <div className="space-y-2">
                 {Array.from(selected).map((id) => (
@@ -447,7 +450,7 @@ export function DeployBotDialog({
           {/* Available configs */}
           <div>
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-              {hasSelected ? "Add more" : "Select configs"}
+              {hasSelected ? tr("Add more") : tr("Select configs")}
             </h3>
             <div className="relative mb-3">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-text-muted)]" />
@@ -455,7 +458,7 @@ export function DeployBotDialog({
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search configs..."
+                placeholder={tr("Search configs...")}
                 className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] pl-10 pr-3 py-2 text-sm text-[var(--color-text)] placeholder-[var(--color-text-muted)]/50 outline-none transition-colors focus:border-[var(--color-primary)]"
                 autoFocus
               />
@@ -467,7 +470,7 @@ export function DeployBotDialog({
               </div>
             ) : unselectedConfigs.length === 0 ? (
               <div className="flex h-16 items-center justify-center text-[var(--color-text-muted)]">
-                <p className="text-xs">{configs.length === 0 ? "No configs available" : "All configs selected"}</p>
+                <p className="text-xs">{configs.length === 0 ? tr("No configs available") : tr("All configs selected")}</p>
               </div>
             ) : (
               <div className="rounded-lg border border-[var(--color-border)] overflow-hidden max-h-[300px] overflow-y-auto">
@@ -505,7 +508,7 @@ export function DeployBotDialog({
               className="flex items-center gap-2 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               <Settings className="h-3.5 w-3.5" />
-              <span className="font-medium">Advanced Settings</span>
+              <span className="font-medium">{tr("Advanced Settings")}</span>
               {showAdvanced ? (
                 <ChevronDown className="h-3 w-3" />
               ) : (
@@ -516,7 +519,7 @@ export function DeployBotDialog({
             {showAdvanced && (
               <div className="mt-3 space-y-3">
                 <div>
-                  <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Bot Name</label>
+                  <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Bot Name")}</label>
                   <input
                     type="text"
                     value={botName}
@@ -526,7 +529,7 @@ export function DeployBotDialog({
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Account</label>
+                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Account")}</label>
                     <input
                       type="text"
                       value={accountName}
@@ -535,7 +538,7 @@ export function DeployBotDialog({
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Image</label>
+                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Image")}</label>
                     <input
                       type="text"
                       value={image}
@@ -546,22 +549,22 @@ export function DeployBotDialog({
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Max Global Drawdown</label>
+                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Max Global Drawdown")}</label>
                     <input
                       type="number"
                       value={maxGlobalDrawdown}
                       onChange={(e) => setMaxGlobalDrawdown(e.target.value)}
-                      placeholder="Optional"
+                      placeholder={tr("Optional")}
                       className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)] placeholder-[var(--color-text-muted)]/50 outline-none transition-colors focus:border-[var(--color-primary)]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Max Controller Drawdown</label>
+                    <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Max Controller Drawdown")}</label>
                     <input
                       type="number"
                       value={maxControllerDrawdown}
                       onChange={(e) => setMaxControllerDrawdown(e.target.value)}
-                      placeholder="Optional"
+                      placeholder={tr("Optional")}
                       className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-2 text-sm text-[var(--color-text)] placeholder-[var(--color-text-muted)]/50 outline-none transition-colors focus:border-[var(--color-primary)]"
                     />
                   </div>
@@ -577,7 +580,7 @@ export function DeployBotDialog({
                 onClick={() => { setDeployError(null); deployMutation.mutate(); }}
                 className="mt-2 text-xs font-medium text-[var(--color-red)] underline"
               >
-                Retry
+                {tr("Retry")}
               </button>
             </div>
           )}
@@ -586,7 +589,7 @@ export function DeployBotDialog({
         {/* Footer */}
         <div className="flex items-center justify-between border-t border-[var(--color-border)] px-6 py-4">
           <span className="text-xs text-[var(--color-text-muted)]">
-            {selected.size} config{selected.size !== 1 ? "s" : ""}
+            {selected.size} {tr(selected.size === 1 ? "config" : "configs")}
             {dirtyConfigs.length > 0 && ` · ${dirtyConfigs.length} modified`}
           </span>
           <div className="flex gap-3">
@@ -594,7 +597,7 @@ export function DeployBotDialog({
               onClick={handleClose}
               className="rounded-lg px-4 py-2 text-sm text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
             >
-              Cancel
+              {tr("Cancel")}
             </button>
             <button
               onClick={() => deployMutation.mutate()}
@@ -603,8 +606,8 @@ export function DeployBotDialog({
             >
               <Rocket className="h-4 w-4" />
               {deployMutation.isPending
-                ? dirtyConfigs.length > 0 ? "Saving & Deploying..." : "Deploying..."
-                : dirtyConfigs.length > 0 ? "Save & Deploy" : "Deploy"}
+                ? dirtyConfigs.length > 0 ? tr("Saving & Deploying...") : tr("Deploying...")
+                : dirtyConfigs.length > 0 ? tr("Save & Deploy") : tr("Deploy")}
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Activity, Bot, ChevronDown, ChevronRight, Circle, Layers, Server } from "lucide-react";
 import { useMemo, type ReactNode } from "react";
 
@@ -79,12 +80,13 @@ function NodeIcon({ node, active }: { node: PerfNode; active: boolean }) {
  * two identically-configured controllers of two different bots become
  * indistinguishable.
  */
-function subtitle(node: PerfNode, showBot: boolean): string {
+function subtitle(node: PerfNode, showBot: boolean, tr: ReturnType<typeof useTranslation>): string {
+  const countLabel = (count: number, kind: string) => tr(count === 1 ? `{count} ${kind}` : `{count} ${kind}s`, { count });
   const n = node.children.length;
   switch (node.kind) {
     case "fleet": {
       const ctrls = node.children.filter((c) => c.kind === "controller").length;
-      return `${node.leaves.length} in scope · ${ctrls} controller${ctrls !== 1 ? "s" : ""}`;
+      return tr("{count} in scope · {controllers}", { count: node.leaves.length, controllers: countLabel(ctrls, "controller") });
     }
     // Counted by kind rather than as one total, because that *is* the fact the
     // row exists to state: an agent operates bots and creates loose executors,
@@ -96,14 +98,14 @@ function subtitle(node: PerfNode, showBot: boolean): string {
       const counted = (["bot", "controller", "executor"] as const)
         .map((kind) => [kind, node.children.filter((c) => c.kind === kind).length] as const)
         .filter(([, count]) => count > 0)
-        .map(([kind, count]) => `${count} ${kind}${count !== 1 ? "s" : ""}`);
+        .map(([kind, count]) => countLabel(count, kind));
       // The unattached bucket is one row however many ids it gathers, so it is
       // named rather than counted — "1 orphanss" is not a thing to say.
-      if (node.children.some((c) => c.kind === "orphans")) counted.push("unattached");
-      return counted.join(" · ") || "nothing in scope";
+      if (node.children.some((c) => c.kind === "orphans")) counted.push(tr("unattached"));
+      return counted.join(" · ") || tr("nothing in scope");
     }
     case "bot":
-      return `${n} controller${n !== 1 ? "s" : ""}`;
+      return countLabel(n, "controller");
     // Counted in executors, and credited to no controller, because that is the
     // whole of what this row can prove. Its buckets are keyed by the
     // `controller_id` the executor record carries, and that id is not a
@@ -117,19 +119,19 @@ function subtitle(node: PerfNode, showBot: boolean): string {
     // up to.
     case "orphans": {
       const execs = node.leaves.length;
-      return `${execs} executor${execs !== 1 ? "s" : ""} · not run by a bot`;
+      return tr("{executors} · not run by a bot", { executors: countLabel(execs, "executor") });
     }
     // Counted in executors, because that is all a group ever holds: it exists
     // precisely for the leaves no controller claims, so the bot row's wording
     // would name a level that is not there.
     case "group":
-      return `${n} executor${n !== 1 ? "s" : ""}`;
+      return countLabel(n, "executor");
     case "controller": {
       const leaf = node.leaves[0];
       return [
         leaf?.pair,
         showBot && leaf?.bot ? shortBotName(leaf.bot) : "",
-        n > 0 ? `${n} executor${n !== 1 ? "s" : ""}` : "",
+        n > 0 ? countLabel(n, "executor") : "",
       ]
         .filter(Boolean)
         .join(" · ");
@@ -216,6 +218,7 @@ function ScopeRow({
   compact,
   renderAction,
 }: RowProps) {
+  const tr = useTranslation();
   const active = node.id === activeId;
   // Each row shows what its own subtree adds up to, through the same fold the
   // report pane uses — a row and the pane it opens cannot disagree.
@@ -271,7 +274,7 @@ function ScopeRow({
           <button
             onClick={() => onToggleOpen(node.id)}
             className="px-1.5 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-            title={isOpen ? "Collapse" : "Expand"}
+            title={isOpen ? tr("Collapse") : tr("Expand")}
             aria-expanded={isOpen}
           >
             {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
@@ -318,8 +321,8 @@ function ScopeRow({
             </span>
           </div>
           <div className="mt-0.5 flex items-center gap-2 pl-4.5 text-[10px] text-[var(--color-text-muted)]">
-            <span className="truncate" title={subtitle(node, showBot)}>
-              {subtitle(node, showBot)}
+            <span className="truncate" title={subtitle(node, showBot, tr)}>
+              {subtitle(node, showBot, tr)}
             </span>
             {/* Volume is what tells two similarly-profitable configs apart at a
                 glance, so it rides beside the PnL. */}
@@ -412,12 +415,13 @@ export function ScopeTree({
    */
   renderAction?: (node: PerfNode) => ReactNode;
 }) {
+  const tr = useTranslation();
   // An empty tree is a real answer — every filter ticked off, or a window with
   // nothing in it — and it has to say so, or the sidebar reads as still loading.
   if (root.children.length === 0) {
     return compact ? null : (
       <p className="px-3 py-4 text-center text-[10px] text-[var(--color-text-muted)]">
-        Nothing in scope.
+        {tr("Nothing in scope.")}
       </p>
     );
   }

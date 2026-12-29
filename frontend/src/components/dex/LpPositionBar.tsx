@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMemo } from "react";
 
 import {
@@ -36,6 +37,7 @@ export function LpPositionBar({
   selectedExecutorId,
   onSelect,
 }: Props) {
+  const tr = useTranslation();
   const positions = useMemo(() => {
     const open: LpPosition[] = [];
     for (const ex of executors) {
@@ -100,7 +102,7 @@ export function LpPositionBar({
               )}
               {pos.feesQuote !== null && (
                 <span>
-                  <span className="mr-1 text-[10px] text-[var(--color-text-muted)]">fees</span>
+                  <span className="mr-1 text-[10px] text-[var(--color-text-muted)]">{tr("fees")}</span>
                   {feeAmount(pos.feesQuote)}
                 </span>
               )}

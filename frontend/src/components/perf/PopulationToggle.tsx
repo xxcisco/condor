@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Activity, History } from "lucide-react";
 import type { ComponentType } from "react";
 
@@ -53,23 +54,24 @@ export function PopulationToggle({
   population: Population;
   onChange: (next: Population) => void;
 }) {
+  const tr = useTranslation();
   return (
     <div className="flex gap-0.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] p-0.5">
       <Segment
         value="running"
         current={population}
-        label="Running"
+        label={tr("Running")}
         icon={Activity}
         onSelect={onChange}
-        title="Live controllers and the executors working under them"
+        title={tr("Live controllers and the executors working under them")}
       />
       <Segment
         value="terminated"
         current={population}
-        label="Terminated"
+        label={tr("Terminated")}
         icon={History}
         onSelect={onChange}
-        title="Executors that have closed, and the bot runs that have finished"
+        title={tr("Executors that have closed, and the bot runs that have finished")}
       />
     </div>
   );

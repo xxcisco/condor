@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -61,6 +62,7 @@ export function TickSpine({
   /** Embedded in a row that owns the border: one scrolling line, no chrome. */
   bare?: boolean;
 }) {
+  const tr = useTranslation();
   const { data: journalData } = useQuery({
     queryKey: ["strategy", slug, sslug, "session", sessionNum, "journal"],
     queryFn: () => api.getSessionJournal(slug, sslug, sessionNum),
@@ -147,7 +149,7 @@ export function TickSpine({
         data-spine-empty
         className={`${bare ? "py-2" : "px-4 py-2"} text-[11px] text-[var(--color-text-muted)]`}
       >
-        No ticks recorded for this run.
+        {tr("No ticks recorded for this run.")}
       </p>
     );
   }
@@ -187,7 +189,7 @@ export function TickSpine({
             : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
         }`}
       >
-        Run
+        {tr("Run")}
       </button>
       {ticks.map((entry, index) => {
         const deeds = byTick.get(entry.tick) ?? [];
@@ -243,7 +245,7 @@ export function TickSpine({
       })}
       {!hasActionsLog && (
         <span className="ml-2 shrink-0 whitespace-nowrap text-[10px] text-[var(--color-text-muted)]/70">
-          no action log for this run
+          {tr("no action log for this run")}
         </span>
       )}
       {hovered && hoveredEntry && (
@@ -303,6 +305,7 @@ function BeatCard({
   state: BeatState;
   anchor: DOMRect;
 }) {
+  const tr = useTranslation();
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const left = Math.max(
@@ -342,7 +345,7 @@ function BeatCard({
           {entry.summary}
         </p>
       ) : (
-        <p className="text-[var(--color-text-muted)]">No summary written</p>
+        <p className="text-[var(--color-text-muted)]">{tr("No summary written")}</p>
       )}
 
       {shown.length > 0 && (
@@ -366,7 +369,7 @@ function BeatCard({
           ))}
           {deeds.length > shown.length && (
             <li className="text-[var(--color-text-muted)]">
-              +{deeds.length - shown.length} more
+              +{deeds.length - shown.length} {tr("more")}
             </li>
           )}
         </ul>
@@ -377,7 +380,7 @@ function BeatCard({
       )}
 
       <p className="border-t border-[var(--color-border)] pt-1.5 text-[10px] text-[var(--color-text-muted)]">
-        Click to open this tick
+        {tr("Click to open this tick")}
       </p>
     </div>,
     document.body,

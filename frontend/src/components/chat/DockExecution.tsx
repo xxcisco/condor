@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ChevronDown, ChevronRight } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
@@ -171,6 +172,7 @@ export function DockExecution({
    */
   onOpenAgent?: (slug: string) => void;
 }) {
+  const tr = useTranslation();
   const navigate = useNavigate();
 
   // One call, under the keys `/bots` already holds — so the socket, the poll
@@ -310,7 +312,7 @@ export function DockExecution({
       onClick={() => navigate("/bots")}
       className="flex w-full items-center gap-1 px-3 py-1.5 text-left text-[11px] text-[var(--color-primary)] transition-colors hover:bg-[var(--color-surface-hover)]"
     >
-      Open in Activity
+      {tr("Open in Activity")}
       <ArrowRight className="h-3 w-3" />
     </button>
   );
@@ -319,7 +321,7 @@ export function DockExecution({
     return (
       <div className="flex flex-col">
         <p className="px-3 py-2 text-[11px] text-[var(--color-red)]">
-          Could not read {server}&apos;s fleet.
+          {tr("Could not read")} {server}&apos;s fleet.
         </p>
         {footer}
       </div>
@@ -329,7 +331,7 @@ export function DockExecution({
   if (fleet.isLoading && fleet.controllers.length === 0) {
     return (
       <p className="px-3 py-2 text-[11px] text-[var(--color-text-muted)]">
-        Reading {server}…
+        {tr("Reading")} {server}…
       </p>
     );
   }
@@ -358,13 +360,13 @@ export function DockExecution({
         data-testid="execution-counts"
       >
         <span className="min-w-0 flex-1 truncate">
-          {looping} looping · {deployedCount} controller
+          {looping} {tr("looping ·")} {deployedCount} {tr("controller")}
           {deployedCount === 1 ? "" : "s"}
           {/* Said here rather than left to be counted down the rows: how much
               of a fleet is actually quoting is the first thing this panel is
               read for, and a paused row looks like a quiet one from a distance. */}
           {paused > 0 && (
-            <span className="text-[var(--color-yellow)]"> · {paused} paused</span>
+            <span className="text-[var(--color-yellow)]"> · {paused} {tr("paused")}</span>
           )}
         </span>
         {/* Only when there are some: a PMM fleet runs no executors at all, and
@@ -372,7 +374,7 @@ export function DockExecution({
             fault rather than as the shape of the strategy. */}
         {liveExecutors > 0 && (
           <span className="shrink-0 tabular-nums">
-            {liveExecutors} executor{liveExecutors === 1 ? "" : "s"}
+            {liveExecutors} {tr(liveExecutors === 1 ? "executor" : "executors")}
           </span>
         )}
       </div>
@@ -469,14 +471,14 @@ export function DockExecution({
         <button
           type="button"
           onClick={() => navigate("/bots?population=running")}
-          title="Live executors no running controller claims"
+          title={tr("Live executors no running controller claims")}
           className="flex w-full items-baseline gap-2 border-t border-[var(--color-border)] px-3 py-1 text-left text-[11px] transition-colors hover:bg-[var(--color-surface-hover)]"
         >
           <span className="min-w-0 flex-1 truncate text-[var(--color-text-muted)]">
             {UNATTACHED_BOT}
           </span>
           <span className="shrink-0 tabular-nums text-[var(--color-text-muted)]">
-            {unattached} executor{unattached === 1 ? "" : "s"}
+            {unattached} {tr(unattached === 1 ? "executor" : "executors")}
           </span>
         </button>
       )}
@@ -553,6 +555,7 @@ function AgentRow({
   onToggle: () => void;
   onOpenAgent?: (slug: string) => void;
 }) {
+  const tr = useTranslation();
   const navigate = useNavigate();
   const running = live?.live?.status === "running";
   const due = dueInSec(live?.live ?? null, nowSec);
@@ -654,7 +657,7 @@ function AgentRow({
                 <Link
                   to={decisionHref(live)}
                   data-agent-decision
-                  title="Read the whole tick this came from"
+                  title={tr("Read the whole tick this came from")}
                   className={`min-w-0 truncate transition-colors hover:underline ${
                     live.lastDid.ok ? "" : "text-[var(--color-red)]"
                   }`}

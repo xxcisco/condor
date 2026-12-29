@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, ArrowLeft, Check, Loader2, Sparkles, Wallet } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -62,6 +63,7 @@ export function ConnectHyperliquid({
   onBack: () => void;
   onDone: () => void;
 }) {
+  const tr = useTranslation();
   const qc = useQueryClient();
   const [wallets, setWallets] = useState<DiscoveredWallet[]>([]);
   const [scanning, setScanning] = useState(true);
@@ -208,14 +210,13 @@ export function ConnectHyperliquid({
         disabled={busy}
         className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] disabled:opacity-40"
       >
-        <ArrowLeft className="h-3.5 w-3.5" /> Back
+        <ArrowLeft className="h-3.5 w-3.5" /> {tr("Back")}
       </button>
 
       <div>
-        <h2 className="text-lg font-semibold text-[var(--color-text)]">Connect Hyperliquid</h2>
+        <h2 className="text-lg font-semibold text-[var(--color-text)]">{tr("Connect Hyperliquid")}</h2>
         <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-          Authorize a trade-only agent wallet — your private key never leaves your wallet.
-          Registers both <span className="text-[var(--color-text)]">hyperliquid_perpetual</span> and{" "}
+          {tr("Authorize a trade-only agent wallet — your private key never leaves your wallet. Registers both")} <span className="text-[var(--color-text)]">hyperliquid_perpetual</span> and{" "}
           <span className="text-[var(--color-text)]">hyperliquid</span>.
         </p>
       </div>
@@ -223,7 +224,7 @@ export function ConnectHyperliquid({
       {/* Account name (used as the on-chain agent wallet name) */}
       <div>
         <label className="mb-1 block text-xs text-[var(--color-text-muted)]">
-          Agent name <span className="text-[var(--color-text-muted)]/60">(max 16 chars)</span>
+          {tr("Agent name")} <span className="text-[var(--color-text-muted)]/60">{tr("(max 16 chars)")}</span>
         </label>
         <input
           value={accountName}
@@ -234,8 +235,7 @@ export function ConnectHyperliquid({
           className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 font-mono text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none disabled:opacity-50"
         />
         <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-          Authorized for {AGENT_VALIDITY_DAYS} days (Hyperliquid's maximum) — reconnect before it
-          expires to keep trading.
+          {tr("Authorized for")} {AGENT_VALIDITY_DAYS} {tr("days (Hyperliquid's maximum) — reconnect before it expires to keep trading.")}
         </p>
       </div>
 
@@ -256,7 +256,7 @@ export function ConnectHyperliquid({
                 <>
                   {" "}
                   <span className="text-[var(--color-text-muted)]">
-                    Agent wallet valid until {formatExpiry(conn.validUntil)}.
+                    {tr("Agent wallet valid until")} {formatExpiry(conn.validUntil)}.
                   </span>
                 </>
               )}
@@ -280,9 +280,8 @@ export function ConnectHyperliquid({
                     Earn {REFERRAL_FEE_DISCOUNT} off fees
                   </p>
                   <p className="text-xs text-[var(--color-text-muted)]">
-                    Link the Hummingbot referral code (
-                    <span className="text-[var(--color-text)]">{REFERRAL_CODE}</span>) to your
-                    Hyperliquid account. One-time, signed by your agent wallet.
+                    {tr("Link the Hummingbot referral code (")}
+                    <span className="text-[var(--color-text)]">{REFERRAL_CODE}</span>{tr(") to your Hyperliquid account. One-time, signed by your agent wallet.")}
                   </p>
                 </div>
               </div>
@@ -300,7 +299,7 @@ export function ConnectHyperliquid({
                 >
                   {referral === "linking" ? (
                     <>
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> Linking…
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" /> {tr("Linking…")}
                     </>
                   ) : (
                     "Link code"
@@ -311,7 +310,7 @@ export function ConnectHyperliquid({
                   disabled={referral === "linking"}
                   className="rounded-md px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)] disabled:opacity-50"
                 >
-                  Skip
+                  {tr("Skip")}
                 </button>
               </div>
             </div>
@@ -320,7 +319,7 @@ export function ConnectHyperliquid({
       ) : phase === "saving" ? (
         <div className="space-y-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-sm text-[var(--color-text)]">
           <div className="text-xs text-[var(--color-text-muted)]">
-            Saving credentials — registering both connectors…
+            {tr("Saving credentials — registering both connectors…")}
           </div>
           {SAVE_CONNECTORS.map(({ name, label }) => {
             const st = saveStatus[name];
@@ -335,7 +334,7 @@ export function ConnectHyperliquid({
                 )}
                 <span className={st === "error" ? "text-[var(--color-red)]" : undefined}>{label}</span>
                 {st === "error" && (
-                  <span className="text-xs text-[var(--color-text-muted)]">failed</span>
+                  <span className="text-xs text-[var(--color-text-muted)]">{tr("failed")}</span>
                 )}
               </div>
             );
@@ -351,14 +350,14 @@ export function ConnectHyperliquid({
         </div>
       ) : (
         <div className="space-y-2">
-          <label className="block text-xs text-[var(--color-text-muted)]">Connect wallet</label>
+          <label className="block text-xs text-[var(--color-text-muted)]">{tr("Connect wallet")}</label>
           {scanning ? (
             <div className="flex items-center gap-2 py-3 text-xs text-[var(--color-text-muted)]">
-              <Loader2 className="h-4 w-4 animate-spin" /> Detecting wallets…
+              <Loader2 className="h-4 w-4 animate-spin" /> {tr("Detecting wallets…")}
             </div>
           ) : wallets.length === 0 ? (
             <p className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-xs text-[var(--color-text-muted)]">
-              No browser wallet detected. Install Rabby or MetaMask, then reload.
+              {tr("No browser wallet detected. Install Rabby or MetaMask, then reload.")}
             </p>
           ) : (
             <div className="space-y-2">
@@ -391,14 +390,14 @@ export function ConnectHyperliquid({
             {/funded on Hyperliquid/i.test(error) && (
               <>
                 {" "}
-                New to Hyperliquid?{" "}
+                {tr("New to Hyperliquid?")}{" "}
                 <a
                   href={HYPERLIQUID_SIGNUP_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="font-medium text-[var(--color-primary)] underline"
                 >
-                  Sign up here
+                  {tr("Sign up here")}
                 </a>{" "}
                 to get {REFERRAL_FEE_DISCOUNT} off fees.
               </>
@@ -408,14 +407,14 @@ export function ConnectHyperliquid({
       )}
 
       <p className="text-xs text-[var(--color-text-muted)]">
-        Don't have a Hyperliquid account?{" "}
+        {tr("Don't have a Hyperliquid account?")}{" "}
         <a
           href={HYPERLIQUID_SIGNUP_URL}
           target="_blank"
           rel="noreferrer"
           className="text-[var(--color-primary)] hover:underline"
         >
-          Sign up here
+          {tr("Sign up here")}
         </a>{" "}
         to get {REFERRAL_FEE_DISCOUNT} off trading fees.
       </p>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   Check,
   ChevronDown,
@@ -130,6 +131,7 @@ export function RunStrip({
   /** The reasoning is still arriving — no answer has started landing yet. */
   thinking?: boolean;
 }) {
+  const tr = useTranslation();
   // Computed above the empty early return so the hook below always runs;
   // `every` on an empty list is `true`, which reads correctly as "not running".
   const allDone = toolCalls.every((tc) => toolCallState(tc.status) !== "pending");
@@ -162,12 +164,12 @@ export function RunStrip({
           <ChevronRight className="h-3 w-3 shrink-0" />
         )}
         {running && <Loader2 className="h-3 w-3 shrink-0 animate-spin" />}
-        {thought && <span>{thinking ? "Thinking..." : "Thought"}</span>}
+        {thought && <span>{thinking ? tr("Thinking...") : tr("Thought")}</span>}
         {thought && toolCalls.length > 0 && <span aria-hidden="true">·</span>}
         {toolCalls.length > 0 && (
           <span>
             {allDone ? "Used " : "Running "}
-            {toolCalls.length} tool{toolCalls.length > 1 ? "s" : ""}
+            {toolCalls.length} {tr("tool")}{toolCalls.length > 1 ? "s" : ""}
           </span>
         )}
       </button>

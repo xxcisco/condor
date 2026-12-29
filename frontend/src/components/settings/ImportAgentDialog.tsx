@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   AlertTriangle,
   Check,
@@ -236,13 +237,14 @@ function SecondaryButton({
  * keeping the row's height constant across steps.
  */
 function StepIndicator({ step, onBack }: { step: 1 | 2; onBack: () => void }) {
+  const tr = useTranslation();
   return (
     <p className="flex items-center gap-1 text-[11px] font-semibold text-[var(--color-text-muted)]">
       <button
         type="button"
         onClick={onBack}
         disabled={step === 1}
-        aria-label="Back"
+        aria-label={tr("Back")}
         className="flex items-center justify-center rounded p-0.5 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-[var(--color-text-muted)]"
       >
         <ChevronLeft className="h-3.5 w-3.5" />
@@ -259,11 +261,12 @@ function StepIndicator({ step, onBack }: { step: 1 | 2; onBack: () => void }) {
  * with no executable file writes config and skill text, nothing that runs.
  */
 function ConsentDisclaimer({ plan }: { plan: AgentImportPlan }) {
+  const tr = useTranslation();
   const n = plan.executables.length;
   if (n === 0) {
     return (
       <p className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] p-2.5 text-xs leading-relaxed text-[var(--color-text)]">
-        This install writes {plan.files.length} file{plan.files.length !== 1 ? "s" : ""} and
+        This install writes {plan.files.length} {tr(plan.files.length === 1 ? "file" : "files")} and
         runs no code of its own.
         {plan.hub_reviewed && " The hub has already reviewed this exact bundle."}
       </p>
@@ -273,11 +276,10 @@ function ConsentDisclaimer({ plan }: { plan: AgentImportPlan }) {
     <p className="flex items-start gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/5 p-2.5 text-xs leading-relaxed text-[var(--color-text)]">
       <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400" />
       <span>
-        This agent brings {n} executable file{n !== 1 ? "s" : ""}, and Condor runs them on
-        this machine with no sandbox.{" "}
+        This agent brings {n} executable file{n !== 1 ? "s" : ""}{tr(", and Condor runs them on this machine with no sandbox.")}{" "}
         {plan.hub_reviewed
-          ? "The hub's own review is the only check that has happened on them — read them anyway."
-          : "Nobody but you will have reviewed them before they run."}
+          ? tr("The hub's own review is the only check that has happened on them — read them anyway.")
+          : tr("Nobody but you will have reviewed them before they run.")}
       </span>
     </p>
   );
@@ -420,6 +422,7 @@ export function ImportAgentDialog({
    */
   onDismiss?: () => void;
 }) {
+  const tr = useTranslation();
   const [picked, setPicked] = useState<BundleSource | null>(null);
   const active = source ?? picked;
   const [plan, setPlan] = useState<AgentImportPlan | null>(null);
@@ -703,7 +706,7 @@ export function ImportAgentDialog({
       {!source && (
         <label className="flex w-fit cursor-pointer items-center gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-muted)] transition-all hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]">
           <Upload className="h-4 w-4" />
-          Choose a bundle
+          {tr("Choose a bundle")}
           <input
             type="file"
             accept=".json,application/json"
@@ -725,7 +728,7 @@ export function ImportAgentDialog({
         <div className="space-y-4">
           {busy && (
             <p className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
-              <Loader2 className="h-4 w-4 animate-spin" /> Reading the bundle…
+              <Loader2 className="h-4 w-4 animate-spin" /> {tr("Reading the bundle…")}
             </p>
           )}
 
@@ -778,11 +781,11 @@ export function ImportAgentDialog({
               </p>
             )}
             <p className="pt-0.5 text-[11px] text-[var(--color-text-muted)]">
-              {plan.requires.tools.length} tool{plan.requires.tools.length !== 1 ? "s" : ""} ·{" "}
-              {declaredSkills.length} skill{declaredSkills.length !== 1 ? "s" : ""} ·{" "}
-              {carriedRoutines.length} routine{carriedRoutines.length !== 1 ? "s" : ""} ·{" "}
-              {carriedLoops.length} loop{carriedLoops.length !== 1 ? "s" : ""} ·{" "}
-              {planFileCount} file{planFileCount !== 1 ? "s" : ""} · {plan.total_bytes} bytes
+              {plan.requires.tools.length} {tr(plan.requires.tools.length === 1 ? "tool" : "tools")} ·{" "}
+              {declaredSkills.length} {tr(declaredSkills.length === 1 ? "skill" : "skills")} ·{" "}
+              {carriedRoutines.length} {tr(carriedRoutines.length === 1 ? "routine" : "routines")} ·{" "}
+              {carriedLoops.length} {tr(carriedLoops.length === 1 ? "loop" : "loops")} ·{" "}
+              {planFileCount} {tr(planFileCount === 1 ? "file" : "files")} · {plan.total_bytes} {tr("bytes")}
             </p>
           </div>
 
@@ -841,7 +844,7 @@ export function ImportAgentDialog({
           >
             {plan.requires.tools.length > 0 && (
               <div>
-                <p className="text-[11px] font-semibold text-[var(--color-text)]">Tools</p>
+                <p className="text-[11px] font-semibold text-[var(--color-text)]">{tr("Tools")}</p>
                 <ul className="mt-0.5 flex flex-wrap gap-1">
                   {plan.requires.tools.map((t) => (
                     <li
@@ -856,7 +859,7 @@ export function ImportAgentDialog({
             )}
             {declaredSkills.length > 0 && (
               <div>
-                <p className="text-[11px] font-semibold text-[var(--color-text)]">Skills</p>
+                <p className="text-[11px] font-semibold text-[var(--color-text)]">{tr("Skills")}</p>
                 <ul className="mt-0.5 flex flex-wrap gap-1">
                   {plan.requires.skills.carried.map((s) => (
                     <li
@@ -873,7 +876,7 @@ export function ImportAgentDialog({
                       data-skill="inherited"
                       className="rounded-full border border-dashed border-[var(--color-border)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-text-muted)]"
                     >
-                      {s} (shared)
+                      {s} {tr("(shared)")}
                     </li>
                   ))}
                 </ul>
@@ -881,7 +884,7 @@ export function ImportAgentDialog({
             )}
             {plan.requires.tools.length === 0 && declaredSkills.length === 0 && (
               <p className="text-[11px] text-[var(--color-text-muted)]">
-                Declares no tools or skills of its own.
+                {tr("Declares no tools or skills of its own.")}
               </p>
             )}
           </ReviewSection>
@@ -898,8 +901,8 @@ export function ImportAgentDialog({
                 </p>
                 <p className="mb-2 text-[11px] text-[var(--color-text-muted)]">
                   {plan.hub_reviewed
-                    ? "An imported routine runs inside Condor with no sandbox. The hub already reviewed this exact content, so these arrive with execution consent already granted — read them anyway."
-                    : "A bundle from someone you do not trust is untrusted code: an imported routine runs inside Condor with no sandbox. These arrive muted — read each one before you switch it on."}
+                    ? tr("An imported routine runs inside Condor with no sandbox. The hub already reviewed this exact content, so these arrive with execution consent already granted — read them anyway.")
+                    : tr("A bundle from someone you do not trust is untrusted code: an imported routine runs inside Condor with no sandbox. These arrive muted — read each one before you switch it on.")}
                 </p>
                 <ul className="space-y-0.5">
                   {plan.executables.map((f) => (
@@ -918,7 +921,7 @@ export function ImportAgentDialog({
             )}
             <div>
               <p className="mb-1 text-[11px] font-semibold text-[var(--color-text)]">
-                {plan.files.length} other file{plan.files.length !== 1 ? "s" : ""}
+                {plan.files.length} {tr(plan.files.length === 1 ? "other file" : "other files")}
               </p>
               <ul className="space-y-0.5">
                 {plan.files.map((f) => (
@@ -1019,10 +1022,7 @@ export function ImportAgentDialog({
             >
               <div data-findings>
                 <p className="mb-2 text-[11px] text-[var(--color-text-muted)]">
-                  A bundle from someone you do not trust is untrusted code, and there is
-                  no sandbox here. Every file it would write is named on this screen
-                  before anything is written, and this is what a scan of their contents
-                  found. It warns; it does not prevent.
+                  {tr("A bundle from someone you do not trust is untrusted code, and there is no sandbox here. Every file it would write is named on this screen before anything is written, and this is what a scan of their contents found. It warns; it does not prevent.")}
                 </p>
                 {/* A grid of self-contained panels rather than one tall column:
                     the width is there to show several groups side by side, and
@@ -1089,20 +1089,17 @@ export function ImportAgentDialog({
 
           <ReviewSection summary={`Where it lands — lands as ${plan.slug}`}>
             <p className="text-[11px] text-[var(--color-text-muted)]">
-              Lands as <span className="font-mono">{plan.slug}</span>, owned by you, with no
-              server pin. Muted on arrival:{" "}
+              Lands as <span className="font-mono">{plan.slug}</span>{tr(", owned by you, with no server pin. Muted on arrival:")}{" "}
               {[...plan.mutes.routines, ...plan.mutes.skills].join(", ") || "nothing"}.
               {plan.agent_key_inherited &&
                 ` Its model is not configured here, so it will use yours (${plan.agent_key}).`}
             </p>
             <p className="text-[11px] text-[var(--color-text-muted)]">
-              Version {planDisplayVersion} · exported {plan.exported_at || "at an unknown time"}{" "}
+              {tr("Version")} {planDisplayVersion} {tr("· exported")} {plan.exported_at || "at an unknown time"}{" "}
               as <span className="font-mono">{plan.source_slug}</span>
             </p>
             <p data-agent-uid className="text-[11px] text-[var(--color-text-muted)]">
-              Agent id <span className="font-mono">{plan.agent_uid}</span> — the same
-              agent on every install that imported this bundle, whatever it is named
-              there.
+              {tr("Agent id")} <span className="font-mono">{plan.agent_uid}</span> {tr("— the same agent on every install that imported this bundle, whatever it is named there.")}
             </p>
             {/* The label is not decoration: a handle rendered next to a
                 download without one reads as provenance, and Condor
@@ -1110,7 +1107,7 @@ export function ImportAgentDialog({
                 to check one with. */}
             {(plan.author.name || plan.author.handle) && (
               <p data-bundle-author className="text-[11px] text-[var(--color-text-muted)]">
-                Author (unverified claim):{" "}
+                {tr("Author (unverified claim):")}{" "}
                 <span className="text-[var(--color-text)]">
                   {plan.author.name || plan.author.handle}
                 </span>
@@ -1135,10 +1132,7 @@ export function ImportAgentDialog({
                 <div data-update-offer className="space-y-1.5">
                   <p className="text-xs text-[var(--color-text)]">
                     This is a newer version of{" "}
-                    <span className="font-mono">{plan.collision}</span>, the agent you
-                    already have — version {planDisplayVersion} against the one installed.
-                    Updating keeps its memory, its config, its mutes and anything you
-                    edited here.
+                    <span className="font-mono">{plan.collision}</span>{tr(", the agent you already have — version")} {planDisplayVersion} {tr("against the one installed. Updating keeps its memory, its config, its mutes and anything you edited here.")}
                   </p>
                   <button
                     onClick={() => active && reviewUpdate(active, plan.collision)}
@@ -1146,21 +1140,21 @@ export function ImportAgentDialog({
                     className="flex items-center gap-1.5 rounded-lg border border-[var(--color-primary)]/40 bg-[var(--color-primary-fill)]/10 px-3 py-1.5 text-sm font-semibold text-[var(--color-primary)] transition-all hover:bg-[var(--color-primary-fill)]/20 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <RefreshCw className="h-4 w-4" />
-                    Review the changes
+                    {tr("Review the changes")}
                   </button>
                   <p className="text-[11px] text-[var(--color-text-muted)]">
-                    Or import it as a second agent under another name:
+                    {tr("Or import it as a second agent under another name:")}
                   </p>
                 </div>
               ) : (
                 <p role="alert" className="text-xs text-[var(--color-red)]">
                   An agent called <span className="font-mono">{plan.collision}</span>{" "}
-                  already exists. Import never replaces one — give it another name.
+                  {tr("already exists. Import never replaces one — give it another name.")}
                 </p>
               )}
               <div className="flex items-center gap-2">
                 <input
-                  aria-label="Import as"
+                  aria-label={tr("Import as")}
                   value={asSlug}
                   placeholder={plan.suggested_slug}
                   onChange={(e) => setAsSlug(e.target.value)}
@@ -1171,16 +1165,16 @@ export function ImportAgentDialog({
                   disabled={busy}
                   className="rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] disabled:opacity-50"
                 >
-                  Check name
+                  {tr("Check name")}
                 </button>
               </div>
             </div>
           )}
 
           <div className={wizardActionBar(stickyAction)}>
-            <SecondaryButton onClick={cancel}>Cancel</SecondaryButton>
+            <SecondaryButton onClick={cancel}>{tr("Cancel")}</SecondaryButton>
             <PrimaryButton onClick={() => setStep(2)} disabled={busy}>
-              Continue
+              {tr("Continue")}
             </PrimaryButton>
           </div>
             </>
@@ -1210,11 +1204,11 @@ export function ImportAgentDialog({
                 <PrimaryButton
                   onClick={confirm}
                   disabled={busy || blocked || !consented}
-                  title={!blocked && !consented ? "Tick the box above to enable Import" : undefined}
+                  title={!blocked && !consented ? tr("Tick the box above to enable Import") : undefined}
                   aria-describedby={!blocked && !consented ? "import-consent-hint" : undefined}
                 >
                   <Upload className="h-4 w-4" />
-                  Import {plan.slug}
+                  {tr("Import")} {plan.slug}
                 </PrimaryButton>
               </div>
               {!blocked && !consented && (
@@ -1222,7 +1216,7 @@ export function ImportAgentDialog({
                   id="import-consent-hint"
                   className="text-[11px] text-[var(--color-text-muted)]"
                 >
-                  Tick the box above to enable Import.
+                  {tr("Tick the box above to enable Import.")}
                 </p>
               )}
             </div>
@@ -1239,12 +1233,11 @@ export function ImportAgentDialog({
             <p className="text-sm font-semibold text-[var(--color-text)]">
               {noChanges ? (
                 <>
-                  <span className="font-mono">{update.slug}</span> is already up to
-                  date at version {updateDisplayVersion}
+                  <span className="font-mono">{update.slug}</span> {tr("is already up to date at version")} {updateDisplayVersion}
                 </>
               ) : (
                 <>
-                  Updating <span className="font-mono">{update.slug}</span> — version{" "}
+                  {tr("Updating")} <span className="font-mono">{update.slug}</span> {tr("— version")}{" "}
                   {updateDisplayInstalledVersion || "?"} → {updateDisplayVersion}
                 </>
               )}
@@ -1254,8 +1247,7 @@ export function ImportAgentDialog({
                 "Every file here already matches this agent's library. There is nothing to install."
               ) : (
                 <>
-                  Its memory, config, mutes, journals and session output are untouched.
-                  Nothing is started
+                  {tr("Its memory, config, mutes, journals and session output are untouched. Nothing is started")}
                   {updateHasRoutines
                     ? updateConsentNote(update.hub_reviewed, keptLocalRoutines)
                     : "."}
@@ -1329,11 +1321,10 @@ export function ImportAgentDialog({
               </ul>
 
               <p className="text-[11px] text-[var(--color-text-muted)]">
-                Muted on arrival:{" "}
+                {tr("Muted on arrival:")}{" "}
                 {[...update.mutes.routines, ...update.mutes.skills].join(", ") ||
                   "nothing new"}
-                . The previous bytes of every replaced or deleted file are kept
-                beside the agent, out of its library.
+                {tr(". The previous bytes of every replaced or deleted file are kept beside the agent, out of its library.")}
               </p>
 
               {noChanges ? (
@@ -1342,7 +1333,7 @@ export function ImportAgentDialog({
                     onClick={onDismiss}
                     className="rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-sm font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
                   >
-                    Close
+                    {tr("Close")}
                   </button>
                 )
               ) : (
@@ -1369,13 +1360,13 @@ export function ImportAgentDialog({
                     disabled={busy || (update.hub_reviewed && !consented)}
                     title={
                       update.hub_reviewed && !consented
-                        ? "Tick the box above to enable Update"
+                        ? tr("Tick the box above to enable Update")
                         : undefined
                     }
                     className="flex items-center gap-1.5 rounded-lg border border-[var(--color-primary)]/40 bg-[var(--color-primary-fill)]/10 px-3 py-1.5 text-sm font-semibold text-[var(--color-primary)] transition-all hover:bg-[var(--color-primary-fill)]/20 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <RefreshCw className="h-4 w-4" />
-                    Update {update.slug}
+                    {tr("Update")} {update.slug}
                   </button>
                 </>
               )}
@@ -1409,6 +1400,7 @@ function SuccessScreen({
   onOpenAgent?: (slug: string, text?: string) => void;
   onDismiss?: () => void;
 }) {
+  const tr = useTranslation();
   const result = landed ?? applied;
   if (!result) return null;
   const { slug, hub_reviewed: hubReviewed, findings, mutes } = result;
@@ -1452,8 +1444,8 @@ function SuccessScreen({
           <Check className="h-4 w-4" />
         </span>
         <p className="min-w-0 text-sm font-semibold text-[var(--color-text)]">
-          {landed ? "Imported" : "Updated"} <span className="font-mono">{slug}</span>
-          {applied && <> to version {displayVersion}</>}
+          {landed ? tr("Imported") : tr("Updated")} <span className="font-mono">{slug}</span>
+          {applied && <> {tr("to version")} {displayVersion}</>}
         </p>
       </div>
 
@@ -1465,18 +1457,17 @@ function SuccessScreen({
         className="space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]"
       >
         <p>
-          {landed && <span data-import-done>Nothing is running yet.</span>}
-          {applied && <span data-update-done>Nothing is running yet.</span>}{" "}
-          {isUpdate ? "An update" : "An import"} only writes files, so nothing in it has
-          executed.
+          {landed && <span data-import-done>{tr("Nothing is running yet.")}</span>}
+          {applied && <span data-update-done>{tr("Nothing is running yet.")}</span>}{" "}
+          {isUpdate ? tr("An update") : tr("An import")} {tr("only writes files, so nothing in it has executed.")}
         </p>
         <p>
           {isUpdate
             ? mutedNames.length === 0
-              ? "Nothing new muted — every mute it already had stays as it was."
+              ? tr("Nothing new muted — every mute it already had stays as it was.")
               : `Newly muted: ${mutedNames.join(", ")}. Every mute it already had stays as it was.`
             : mutedNames.length === 0
-              ? "Everything it declares — every tool and skill — comes in enabled."
+              ? tr("Everything it declares — every tool and skill — comes in enabled.")
               : `Muted on arrival: ${mutedNames.join(", ")}.`}
         </p>
         {((isUpdate && appliedHasRoutines) || landedHasRoutines) && (
@@ -1490,8 +1481,8 @@ function SuccessScreen({
                   .replace(/^, and /, "")
                   .replace(/^./, (c) => c.toUpperCase())
               : hubReviewed
-                ? "Every routine arrives with the hub's own review already covering its execution — no further allow is needed."
-                : "Its routines still need your allow, one at a time, before any of them runs."}
+                ? tr("Every routine arrives with the hub's own review already covering its execution — no further allow is needed.")
+                : tr("Its routines still need your allow, one at a time, before any of them runs.")}
           </p>
         )}
       </div>
@@ -1506,7 +1497,7 @@ function SuccessScreen({
           className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] p-2.5"
         >
           <p className="mb-1 text-xs font-semibold text-[var(--color-text)]">
-            {applied.files.length} file{applied.files.length !== 1 ? "s" : ""}
+            {applied.files.length} {tr(applied.files.length === 1 ? "file" : "files")}
           </p>
           <ul className="max-h-48 space-y-0.5 overflow-y-auto pr-0.5">
             {[...applied.files]
@@ -1544,8 +1535,7 @@ function SuccessScreen({
               })}
           </ul>
           <p className="mt-1.5 text-[11px] text-[var(--color-text-muted)]">
-            The previous bytes of every replaced or deleted file are kept beside the
-            agent, out of its library.
+            {tr("The previous bytes of every replaced or deleted file are kept beside the agent, out of its library.")}
           </p>
         </div>
       )}
@@ -1613,17 +1603,15 @@ function SuccessScreen({
           className="space-y-2 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] p-2.5"
         >
           <p className="text-xs font-semibold text-[var(--color-text)]">
-            Review its configuration
+            {tr("Review its configuration")}
           </p>
           <p className="text-[11px] text-[var(--color-text-muted)]">
-            {slug}'s venue, pairs, capital and model are set to its bundled defaults.
-            Condor can walk you through what each one does and help you pick the
-            values you want, before it runs.
+            {slug}{tr("'s venue, pairs, capital and model are set to its bundled defaults. Condor can walk you through what each one does and help you pick the values you want, before it runs.")}
           </p>
           <SecondaryButton
             onClick={() => onOpenAgent(CHAT_SLUG, condorFinalizeMessage(slug, landedLoops))}
           >
-            Finalize setup with Condor
+            {tr("Finalize setup with Condor")}
           </SecondaryButton>
         </div>
       )}
@@ -1631,9 +1619,9 @@ function SuccessScreen({
       {(onOpenAgent || onDismiss) && (
         <div className="flex items-center gap-2 border-t border-[var(--color-border)] pt-3">
           {onOpenAgent && (
-            <PrimaryButton onClick={() => onOpenAgent(CHAT_SLUG)}>Start chatting</PrimaryButton>
+            <PrimaryButton onClick={() => onOpenAgent(CHAT_SLUG)}>{tr("Start chatting")}</PrimaryButton>
           )}
-          {onDismiss && <SecondaryButton onClick={onDismiss}>Close</SecondaryButton>}
+          {onDismiss && <SecondaryButton onClick={onDismiss}>{tr("Close")}</SecondaryButton>}
         </div>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Fragment } from "react";
 
 import { DockExecution } from "@/components/chat/DockExecution";
@@ -94,6 +95,7 @@ export function AccountDock({
    */
   onOpenLoop?: (agentSlug: string, strategySlug: string) => void;
 }) {
+  const tr = useTranslation();
   const { frac, setFrac, defaultFrac } = useDockSplit(DESK_SPLIT_KEY);
   if (shown.length === 0 || !server) return null;
 
@@ -115,7 +117,7 @@ export function AccountDock({
       // a number nobody can act on, and saying it on every section header
       // spent the width the tables now use.
       title={server}
-      subtitle="Portfolio and activity"
+      subtitle={tr("Portfolio and activity")}
       onClose={onClose}
       // No full screen, for the reason the agent panel has none: this is read
       // against the conversation beside it, and the only outcome of the
@@ -142,7 +144,7 @@ export function AccountDock({
                 frac={frac}
                 setFrac={setFrac}
                 defaultFrac={defaultFrac}
-                label="Resize portfolio and execution"
+                label={tr("Resize portfolio and execution")}
               />
             )}
             <DockSection

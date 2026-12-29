@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 /**
  * The top of the workspace rail: how many things sit beside the chat, how
  * they are arranged, and which ones.
@@ -92,6 +93,7 @@ export function LayoutPicker({
   onStackTop: (id: SlotId) => void;
   onStackBottom: (id: SlotId) => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
   const current = CHOICES.find((c) => c.id === choice) ?? CHOICES[0];
@@ -117,7 +119,7 @@ export function LayoutPicker({
       >
         <LayoutGlyph choice={choice} />
         <span className="flex items-center gap-0.5 text-[10px] font-medium leading-none">
-          Layout
+          {tr("Layout")}
           <ChevronDown className={`h-2.5 w-2.5 transition-transform ${open ? "rotate-180" : ""}`} />
         </span>
       </button>
@@ -125,9 +127,9 @@ export function LayoutPicker({
       <AnchoredMenu anchor={anchor} open={open} onClose={() => setOpen(false)} align="right" className="w-[22rem]">
         <div className="space-y-4 p-4">
           <div>
-            <p className="eyebrow">Workspace layout</p>
+            <p className="eyebrow">{tr("Workspace layout")}</p>
             <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-              How many panels sit beside the chat, how they are arranged, and what goes in each.
+              {tr("How many panels sit beside the chat, how they are arranged, and what goes in each.")}
             </p>
           </div>
 
@@ -156,14 +158,14 @@ export function LayoutPicker({
           {choice === "stack" || choice === "side" ? (
             <>
               <SlotPicker
-                title={choice === "stack" ? "Top" : "Panel 1"}
+                title={choice === "stack" ? tr("Top") : tr("Panel 1")}
                 note={choice === "stack" ? "Upper half, next to the chat" : "Next to the chat"}
                 options={[...MAIN, ...SIDE]}
                 value={stackTop}
                 onPick={(id) => onStackTop(id as SlotId)}
               />
               <SlotPicker
-                title={choice === "stack" ? "Bottom" : "Panel 2"}
+                title={choice === "stack" ? tr("Bottom") : tr("Panel 2")}
                 note={
                   choice === "stack"
                     ? "Lower half — drag the line between them"
@@ -177,7 +179,7 @@ export function LayoutPicker({
           ) : (
             choice === "one" && (
               <SlotPicker
-                title="Panel"
+                title={tr("Panel")}
                 note="Next to the chat"
                 options={[...MAIN, ...SIDE]}
                 value={main ?? side}
@@ -189,7 +191,7 @@ export function LayoutPicker({
           )}
 
           <p className="border-t border-[var(--color-border)] pt-3 text-[11px] leading-snug text-[var(--color-text-muted)]">
-            The buttons under the layout open and close each panel directly.
+            {tr("The buttons under the layout open and close each panel directly.")}
           </p>
         </div>
       </AnchoredMenu>

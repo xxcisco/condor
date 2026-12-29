@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -84,6 +85,7 @@ function ExecutorTooltip({
   executor: ExecutorInfo;
   anchorRect: DOMRect;
 }) {
+  const tr = useTranslation();
   const entry = getEntryPrice(executor);
   const exit = getExitPrice(executor);
   const config = executor.config || {};
@@ -135,13 +137,13 @@ function ExecutorTooltip({
           <div className="flex items-center gap-2 mb-1.5 text-[var(--color-text-muted)]">
             {entry > 0 && (
               <span>
-                Entry: <span className="text-[var(--color-text)] font-mono">{formatPriceSig(entry)}</span>
+                {tr("Entry:")} <span className="text-[var(--color-text)] font-mono">{formatPriceSig(entry)}</span>
               </span>
             )}
             {entry > 0 && exit > 0 && exit !== entry && <span>→</span>}
             {exit > 0 && exit !== entry && (
               <span>
-                {active ? "Now" : "Close"}:{" "}
+                {active ? tr("Now") : tr("Close")}:{" "}
                 <span className="text-[var(--color-text)] font-mono">{formatPriceSig(exit)}</span>
               </span>
             )}
@@ -152,31 +154,31 @@ function ExecutorTooltip({
         <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10px]">
           {amount > 0 && (
             <div>
-              <span className="text-[var(--color-text-muted)]">Amount: </span>
+              <span className="text-[var(--color-text-muted)]">{tr("Amount:")} </span>
               <span className="font-mono">{formatUsd(amount)}</span>
             </div>
           )}
           {leverage > 1 && (
             <div>
-              <span className="text-[var(--color-text-muted)]">Leverage: </span>
+              <span className="text-[var(--color-text-muted)]">{tr("Leverage:")} </span>
               <span className="font-mono">{leverage}x</span>
             </div>
           )}
           {slPct > 0 && slPct !== -1 && (
             <div>
-              <span className="text-[var(--color-text-muted)]">SL: </span>
+              <span className="text-[var(--color-text-muted)]">{tr("SL:")} </span>
               <span className="font-mono text-[var(--color-red)]">{(slPct * 100).toFixed(2)}%</span>
             </div>
           )}
           {tpPct > 0 && tpPct !== -1 && (
             <div>
-              <span className="text-[var(--color-text-muted)]">TP: </span>
+              <span className="text-[var(--color-text-muted)]">{tr("TP:")} </span>
               <span className="font-mono text-[var(--color-green)]">{(tpPct * 100).toFixed(2)}%</span>
             </div>
           )}
           {executor.type === "grid" && !!config.start_price && (
             <div className="col-span-2">
-              <span className="text-[var(--color-text-muted)]">Range: </span>
+              <span className="text-[var(--color-text-muted)]">{tr("Range:")} </span>
               <span className="font-mono">
                 {formatPriceSig(Number(config.start_price as number))} – {formatPriceSig(Number(config.end_price as number))}
               </span>
@@ -184,7 +186,7 @@ function ExecutorTooltip({
           )}
           {executor.close_type && !active && (
             <div className="col-span-2">
-              <span className="text-[var(--color-text-muted)]">Close: </span>
+              <span className="text-[var(--color-text-muted)]">{tr("Close:")} </span>
               <span>{executor.close_type.replace(/_/g, " ")}</span>
             </div>
           )}
@@ -248,6 +250,7 @@ export function TradeBottomPane({
   selectedExecutorId,
   onExecutorSelect,
 }: TradeBottomPaneProps) {
+  const tr = useTranslation();
   const { server } = useServer();
   const queryClient = useQueryClient();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -430,12 +433,12 @@ export function TradeBottomPane({
       >
         <div className="flex items-center gap-3">
           <span>
-            {executors.length} executor{executors.length !== 1 ? "s" : ""}
+            {executors.length} {tr(executors.length === 1 ? "executor" : "executors")}
             {activeExecutors.length > 0 && (
-              <span className="text-[var(--color-green)]"> ({activeExecutors.length} active)</span>
+              <span className="text-[var(--color-green)]"> ({activeExecutors.length} {tr("active)")}</span>
             )}
             {" · "}
-            {positions.length} position{positions.length !== 1 ? "s" : ""}
+            {positions.length} {tr(positions.length === 1 ? "position" : "positions")}
           </span>
           {executors.length > 0 && (
             <>
@@ -482,7 +485,7 @@ export function TradeBottomPane({
                   : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               }`}
             >
-              Executors ({executors.length})
+              {tr("Executors (")}{executors.length})
             </button>
             <button
               onClick={() => setTab("positions")}
@@ -492,7 +495,7 @@ export function TradeBottomPane({
                   : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               }`}
             >
-              Positions ({positions.length})
+              {tr("Positions (")}{positions.length})
               {isLoadingPositions && <Loader2 className="ml-1 inline h-3 w-3 animate-spin" />}
             </button>
             {/* This pane is the slice for one market or pool; Activity is where
@@ -501,9 +504,9 @@ export function TradeBottomPane({
             <Link
               to="/bots"
               className="flex shrink-0 items-center gap-1 border-l border-[var(--color-border)] px-3 text-[11px] font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-surface-hover)]"
-              title="Every executor and position, with history and PnL"
+              title={tr("Every executor and position, with history and PnL")}
             >
-              All in Activity
+              {tr("All in Activity")}
               <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -515,15 +518,15 @@ export function TradeBottomPane({
                 <thead className="sticky top-0 bg-[var(--color-surface)] z-[1]">
                   <tr className="border-b border-[var(--color-border)] text-left text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
                     <th className="px-3 py-1.5 font-medium">ID</th>
-                    <th className="px-3 py-1.5 font-medium">Type</th>
-                    <th className="px-3 py-1.5 font-medium">Side</th>
-                    <SortTh col="status" current={sortCol} asc={sortAsc} onClick={handleSortClick}>Status</SortTh>
-                    <th className="px-3 py-1.5 font-medium text-right">Entry</th>
-                    <th className="px-3 py-1.5 font-medium text-right">Price</th>
-                    <SortTh col="pnl" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">PnL</SortTh>
-                    <SortTh col="pnl_pct" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">PnL%</SortTh>
-                    <SortTh col="volume" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">Volume</SortTh>
-                    <SortTh col="age" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">Age</SortTh>
+                    <th className="px-3 py-1.5 font-medium">{tr("Type")}</th>
+                    <th className="px-3 py-1.5 font-medium">{tr("Side")}</th>
+                    <SortTh col="status" current={sortCol} asc={sortAsc} onClick={handleSortClick}>{tr("Status")}</SortTh>
+                    <th className="px-3 py-1.5 font-medium text-right">{tr("Entry")}</th>
+                    <th className="px-3 py-1.5 font-medium text-right">{tr("Price")}</th>
+                    <SortTh col="pnl" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">{tr("PnL")}</SortTh>
+                    <SortTh col="pnl_pct" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">{tr("PnL%")}</SortTh>
+                    <SortTh col="volume" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">{tr("Volume")}</SortTh>
+                    <SortTh col="age" current={sortCol} asc={sortAsc} onClick={handleSortClick} align="right">{tr("Age")}</SortTh>
                     <th className="w-8" />
                   </tr>
                 </thead>
@@ -531,7 +534,7 @@ export function TradeBottomPane({
                   {sortedExecutors.length === 0 ? (
                     <tr>
                       <td colSpan={11} className="px-3 py-3 text-center text-[var(--color-text-muted)]">
-                        No executors for this pair
+                        {tr("No executors for this pair")}
                       </td>
                     </tr>
                   ) : (
@@ -584,7 +587,7 @@ export function TradeBottomPane({
                             {active ? (
                               <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-green)]/15 px-1.5 py-0.5 text-[9px] font-bold text-[var(--color-green)]">
                                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-green)] animate-pulse" />
-                                ACTIVE
+                                {tr("ACTIVE")}
                               </span>
                             ) : (
                               <span className="rounded px-1.5 py-0.5 text-[9px] font-medium bg-[var(--color-text-muted)]/10 text-[var(--color-text-muted)] capitalize">
@@ -625,7 +628,7 @@ export function TradeBottomPane({
                                 onClick={() => handleStop(ex.id)}
                                 disabled={stopping}
                                 className="rounded p-0.5 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-red)]/20 hover:text-[var(--color-red)] disabled:opacity-50"
-                                title="Stop executor"
+                                title={tr("Stop executor")}
                               >
                                 {stopping ? (
                                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -647,7 +650,7 @@ export function TradeBottomPane({
               <div className="space-y-1 p-2">
                 {positions.length === 0 ? (
                   <p className="py-3 text-center text-[var(--color-text-muted)]">
-                    No positions for this pair
+                    {tr("No positions for this pair")}
                   </p>
                 ) : (
                   positions.map((pos, i) => {
@@ -675,9 +678,9 @@ export function TradeBottomPane({
                             {pos.pool_scoped === false && (
                               <span
                                 className="rounded border border-[var(--color-border)] px-1 py-0.5 text-[9px] text-[var(--color-text-muted)]"
-                                title="Held from a swap, which the aggregator routed itself — this is a position in the pair, not in this pool."
+                                title={tr("Held from a swap, which the aggregator routed itself — this is a position in the pair, not in this pool.")}
                               >
-                                any pool
+                                {tr("any pool")}
                               </span>
                             )}
                             <div className="text-[11px]">
@@ -691,7 +694,7 @@ export function TradeBottomPane({
                           <div className="flex items-center gap-3 text-[11px]">
                             {!isFlat && (
                               <span className="text-[var(--color-text-muted)]">
-                                Now: {formatPriceSig(pos.current_price)}
+                                {tr("Now:")} {formatPriceSig(pos.current_price)}
                               </span>
                             )}
                             {pos.leverage > 1 && (
@@ -704,7 +707,7 @@ export function TradeBottomPane({
                               onClick={() => handleClearPosition(pos)}
                               disabled={isClearing}
                               className="rounded p-0.5 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-red)]/20 hover:text-[var(--color-red)] disabled:opacity-50"
-                              title="Clear position"
+                              title={tr("Clear position")}
                             >
                               {isClearing ? (
                                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -716,15 +719,15 @@ export function TradeBottomPane({
                         </div>
                         <div className="mt-1 flex items-center gap-3 text-[10px] text-[var(--color-text-muted)]">
                           <span>
-                            Realized: <span className={`font-mono ${pnlTextClass(pos.realized_pnl)}`}>
+                            {tr("Realized:")} <span className={`font-mono ${pnlTextClass(pos.realized_pnl)}`}>
                               {fmtPnl(pos.realized_pnl)}
                             </span>
                           </span>
                           <span>
-                            Fees: <span className="font-mono">{fmtAmt(Math.abs(pos.cum_fees))}</span>
+                            {tr("Fees:")} <span className="font-mono">{fmtAmt(Math.abs(pos.cum_fees))}</span>
                           </span>
                           {pos.executor_count > 0 && (
-                            <span>{pos.executor_count} executor{pos.executor_count !== 1 ? "s" : ""}</span>
+                            <span>{pos.executor_count} {tr(pos.executor_count === 1 ? "executor" : "executors")}</span>
                           )}
                         </div>
                       </div>
@@ -748,8 +751,8 @@ export function TradeBottomPane({
       {/* Stop confirmation */}
       <ConfirmDialog
         open={confirmStopId !== null}
-        title="Stop executor"
-        confirmLabel="Stop"
+        title={tr("Stop executor")}
+        confirmLabel={tr("Stop")}
         pendingLabel="Stopping..."
         isPending={stopMutation.isPending}
         isError={stopMutation.isError}
@@ -762,7 +765,7 @@ export function TradeBottomPane({
         onClose={() => setConfirmStopId(null)}
       >
         <p className="text-[var(--color-text)]">
-          Stop executor <span className="font-mono text-[var(--color-text-muted)]">{confirmStopId?.slice(0, 8)}</span>?
+          {tr("Stop executor")} <span className="font-mono text-[var(--color-text-muted)]">{confirmStopId?.slice(0, 8)}</span>?
         </p>
         <label className="mt-3 flex cursor-pointer select-none items-center gap-2">
           <input
@@ -781,8 +784,8 @@ export function TradeBottomPane({
       {/* Clear position confirmation */}
       <ConfirmDialog
         open={confirmClearPos !== null}
-        title="Clear position"
-        confirmLabel="Clear"
+        title={tr("Clear position")}
+        confirmLabel={tr("Clear")}
         pendingLabel="Clearing..."
         isPending={clearPositionMutation.isPending}
         isError={clearPositionMutation.isError}
@@ -795,11 +798,11 @@ export function TradeBottomPane({
         onClose={() => setConfirmClearPos(null)}
       >
         <p className="text-[var(--color-text)]">
-          Clear <span className="font-medium">{confirmClearPos?.position_side?.toUpperCase()}</span> position on{" "}
+          {tr("Clear")} <span className="font-medium">{confirmClearPos?.position_side?.toUpperCase()}</span> position on{" "}
           <span className="font-mono text-[var(--color-text-muted)]">{confirmClearPos?.trading_pair}</span>?
         </p>
         <p className="mt-1 text-[11px] text-[var(--color-text-muted)]">
-          This resets the tracked position state. It does not close the position on the exchange.
+          {tr("This resets the tracked position state. It does not close the position on the exchange.")}
         </p>
       </ConfirmDialog>
     </div>

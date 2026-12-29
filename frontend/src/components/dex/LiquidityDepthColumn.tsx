@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useRef } from "react";
 
 import type { ChartPriceAxis } from "@/components/trade/TradeChart";
@@ -53,6 +54,7 @@ export function LiquidityDepthColumn({
   width = 72,
   percentile = 90,
 }: Props) {
+  const tr = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -244,7 +246,7 @@ export function LiquidityDepthColumn({
       ref={containerRef}
       style={{ width }}
       className="relative shrink-0 overflow-hidden border-l border-[var(--color-border)]"
-      title="Liquidity by price — base above the active price, quote below"
+      title={tr("Liquidity by price — base above the active price, quote below")}
     >
       <canvas ref={canvasRef} className="absolute left-0 top-0" />
     </div>

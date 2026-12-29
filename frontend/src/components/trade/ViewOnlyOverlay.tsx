@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { KeyRound } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -17,6 +18,7 @@ import { formatConnectorName } from "@/lib/formatters";
  * is scoped to one panel and names the venue, because the fix is per-venue.
  */
 export function ViewOnlyOverlay({ connector }: { connector: string }) {
+  const tr = useTranslation();
   return (
     <div className="absolute inset-0 z-20 flex items-center justify-center">
       <div className="absolute inset-0 bg-[var(--color-bg)]/60 backdrop-blur-sm" />
@@ -30,14 +32,14 @@ export function ViewOnlyOverlay({ connector }: { connector: string }) {
           View only — no API keys for {formatConnectorName(connector)}
         </h3>
         <p className="mb-4 max-w-[15rem] text-[11px] leading-relaxed text-[var(--color-text-muted)]">
-          Charts, order book and market data are live. Add keys to trade here.
+          {tr("Charts, order book and market data are live. Add keys to trade here.")}
         </p>
 
         <Link
           to="/settings?tab=keys"
           className="rounded-lg bg-[var(--color-primary-fill)] px-4 py-2 text-xs font-semibold text-[var(--on-primary)] transition-all hover:bg-[var(--color-primary-hover)] active:scale-[0.98]"
         >
-          Add API keys
+          {tr("Add API keys")}
         </Link>
       </div>
     </div>

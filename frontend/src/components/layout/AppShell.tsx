@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -51,6 +52,7 @@ export function AppShell() {
 }
 
 function AppShellBody() {
+  const tr = useTranslation();
   const { server } = useServer();
   const { pathname, search } = useLocation();
   // The Hub and an agent's workspace are Agents' pages (see the nav below).
@@ -127,8 +129,8 @@ function AppShellBody() {
                 key={to}
                 to={to}
                 end={to === "/"}
-                title={label}
-                aria-label={label}
+                title={tr(label)}
+                aria-label={tr(label)}
                 className={({ isActive }) =>
                   `flex shrink-0 items-center gap-2 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors min-[1120px]:px-3 ${
                     // `end` keeps `/` from matching every route, so the Hub and
@@ -144,7 +146,7 @@ function AppShellBody() {
                 }
               >
                 <Icon className="h-4 w-4 shrink-0" />
-                <span className="hidden min-[1120px]:inline">{label}</span>
+                <span className="hidden min-[1120px]:inline">{tr(label)}</span>
               </NavLink>
             ))}
           </nav>

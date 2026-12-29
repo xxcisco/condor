@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { RotateCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
@@ -75,6 +76,7 @@ export function RelaunchBanner() {
 }
 
 function RelaunchStrip({ data }: { data: Relaunch }) {
+  const tr = useTranslation();
   const [phase, setPhase] = useState<Phase>("counting");
   const [left, setLeft] = useState(COUNTDOWN_SECONDS);
   const [showHow, setShowHow] = useState(false);
@@ -163,7 +165,7 @@ function RelaunchStrip({ data }: { data: Relaunch }) {
       <p className="min-w-0 flex-1 text-xs leading-relaxed text-[var(--color-text)]">
         {phase === "counting" && (
           <>
-            <strong className="font-semibold">Condor has been updated.</strong>{" "}
+            <strong className="font-semibold">{tr("Condor has been updated.")}</strong>{" "}
             <span className="text-[var(--color-text-muted)]">
               Restarting in {left}s to apply it
               {moved ? (
@@ -172,35 +174,33 @@ function RelaunchStrip({ data }: { data: Relaunch }) {
                   (<span className="font-mono">{moved}</span>)
                 </>
               ) : null}
-              . Bots and open positions are untouched.
+              {tr(". Bots and open positions are untouched.")}
             </span>
           </>
         )}
         {phase === "restarting" && (
           <>
-            <strong className="font-semibold">Restarting Condor…</strong>{" "}
+            <strong className="font-semibold">{tr("Restarting Condor…")}</strong>{" "}
             <span className="text-[var(--color-text-muted)]">
-              This page will reconnect and reload on its own.
+              {tr("This page will reconnect and reload on its own.")}
             </span>
           </>
         )}
         {phase === "stuck" && (
           <>
-            <strong className="font-semibold">Condor has not come back.</strong>{" "}
+            <strong className="font-semibold">{tr("Condor has not come back.")}</strong>{" "}
             <span className="text-[var(--color-text-muted)]">
-              Check the terminal it was started from — if the restart failed, the
-              reason is in <span className="font-mono">.condor/restart-failure.log</span>.
+              {tr("Check the terminal it was started from — if the restart failed, the reason is in")} <span className="font-mono">.condor/restart-failure.log</span>.
             </span>
           </>
         )}
         {phase === "denied" && (
           <>
             <strong className="font-semibold">
-              This seat cannot restart Condor.
+              {tr("This seat cannot restart Condor.")}
             </strong>{" "}
             <span className="text-[var(--color-text-muted)]">
-              The update is on disk, but applying it needs the admin role — the
-              request was refused. Give this user{" "}
+              {tr("The update is on disk, but applying it needs the admin role — the request was refused. Give this user")}{" "}
               <span className="font-mono">role: admin</span> in{" "}
               <span className="font-mono">config.yml</span>, or run{" "}
               <span className="font-mono">make restart</span> on the host.
@@ -209,9 +209,9 @@ function RelaunchStrip({ data }: { data: Relaunch }) {
         )}
         {phase === "cancelled" && (
           <>
-            <strong className="font-semibold">Condor has been updated.</strong>{" "}
+            <strong className="font-semibold">{tr("Condor has been updated.")}</strong>{" "}
             <span className="text-[var(--color-text-muted)]">
-              It is still running the code it booted with
+              {tr("It is still running the code it booted with")}
               {moved ? (
                 <>
                   {" "}
@@ -229,7 +229,7 @@ function RelaunchStrip({ data }: { data: Relaunch }) {
           onClick={() => setPhase("cancelled")}
           className="shrink-0 whitespace-nowrap rounded-md border border-[var(--color-border)] px-3 py-1 text-xs font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface-hover)]"
         >
-          Cancel
+          {tr("Cancel")}
         </button>
       )}
 
@@ -244,7 +244,7 @@ function RelaunchStrip({ data }: { data: Relaunch }) {
           onClick={() => void relaunchNow()}
           className="shrink-0 whitespace-nowrap rounded-md bg-[var(--color-yellow)]/20 px-3 py-1 text-xs font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-yellow)]/30"
         >
-          Restart now
+          {tr("Restart now")}
         </button>
       )}
 
@@ -253,18 +253,17 @@ function RelaunchStrip({ data }: { data: Relaunch }) {
           onClick={() => setShowHow((v) => !v)}
           className="shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
         >
-          {showHow ? "Hide" : "How?"}
+          {showHow ? tr("Hide") : tr("How?")}
         </button>
       )}
 
       {showHow && phase === "cancelled" && (
         <p className="w-full text-xs leading-relaxed text-[var(--color-text-muted)]">
-          Restart now restarts Condor in place. You can also run{" "}
+          {tr("Restart now restarts Condor in place. You can also run")}{" "}
           <code className="rounded bg-[var(--color-surface-hover)] px-1 py-0.5 font-mono text-[11px] text-[var(--color-text)]">
             make restart
           </code>{" "}
-          from the Condor directory. Bots and open positions are untouched;
-          continuous routines and agent loops are restored on the way back up.
+          {tr("from the Condor directory. Bots and open positions are untouched; continuous routines and agent loops are restored on the way back up.")}
         </p>
       )}
     </div>

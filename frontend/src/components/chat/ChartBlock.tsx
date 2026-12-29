@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 // ── Interactive charts inside a chat bubble ──
 //
 // The agent draws by writing a ```chart fence with a small JSON spec, exactly
@@ -329,6 +330,7 @@ class ChartErrorBoundary extends Component<{ raw: string; children: ReactNode },
  * is the text the model actually wrote.
  */
 export function ChartBlock({ raw, live }: { raw: string; live: boolean }) {
+  const tr = useTranslation();
   const spec = parseChartSpec(raw);
 
   if (!spec) {
@@ -336,7 +338,7 @@ export function ChartBlock({ raw, live }: { raw: string; live: boolean }) {
       return (
         <div className="my-2 flex items-center gap-1.5 rounded-lg border border-[var(--chat-rule)] bg-[var(--chat-inset)] px-3 py-2 text-xs text-[var(--color-text-muted)]">
           <Loader2 className="h-3 w-3 animate-spin" />
-          Rendering chart...
+          {tr("Rendering chart...")}
         </div>
       );
     }

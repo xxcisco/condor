@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Fragment, useRef, useState } from "react";
 import { Star, X } from "lucide-react";
 
@@ -67,6 +68,7 @@ export function FavoritesStrip({
   pair,
   onPick,
 }: FavoritesStripProps) {
+  const tr = useTranslation();
   const { favorites, toggle, reorder } = useMarketFavorites(server);
   // Where the drag started, and the gap it would land in. Both are indices into
   // `favorites` — never into the rendered order, which now differs from it;
@@ -125,7 +127,7 @@ export function FavoritesStrip({
   return (
     <div
       role="toolbar"
-      aria-label="Starred markets"
+      aria-label={tr("Starred markets")}
       className="flex items-center gap-1 overflow-x-auto border-b border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 scrollbar-none"
     >
       <Star className="h-3 w-3 shrink-0 fill-[var(--color-yellow)] text-[var(--color-yellow)]" />
@@ -217,7 +219,7 @@ export function FavoritesStrip({
               <button
                 onClick={() => toggle({ connector: f.connector, pair: f.pair })}
                 aria-label={`Unstar ${f.pair} on ${formatConnectorName(f.connector)}`}
-                title="Unstar"
+                title={tr("Unstar")}
                 className="px-1 py-0.5 text-[var(--color-text-muted)] opacity-0 transition-opacity hover:text-[var(--color-text)] focus-visible:opacity-100 group-hover:opacity-100"
               >
                 <X className="h-2.5 w-2.5" />

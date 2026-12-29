@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Activity, Plus, Repeat } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
@@ -105,6 +106,7 @@ export function AgentRunScreen({
    */
   onSection?: (next: PaneSection, patch?: WorkspaceUrlPatch) => void;
 }) {
+  const tr = useTranslation();
   const isPane = variant === "pane";
   const navigate = useNavigate();
 
@@ -372,7 +374,7 @@ export function AgentRunScreen({
           />
         ) : (
           <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-            Loading this loop's playbook…
+            {tr("Loading this loop's playbook…")}
           </p>
         );
     }
@@ -467,12 +469,12 @@ export function AgentRunScreen({
           <EmptyState
             compact
             icon={<Repeat />}
-            title="No loops yet"
-            description="A loop is a strategy this agent runs on a timer: each tick it reads the market and decides what to do."
+            title={tr("No loops yet")}
+            description={tr("A loop is a strategy this agent runs on a timer: each tick it reads the market and decides what to do.")}
             action={
               <Button variant="primary" size="sm" onClick={() => setCreatingLoop(true)}>
                 <Plus className="h-3.5 w-3.5" />
-                Start a loop
+                {tr("Start a loop")}
               </Button>
             }
           />
@@ -519,9 +521,10 @@ function PaneTabs({
   wide?: boolean;
   onSelect: (id: PaneSection) => void;
 }) {
+  const tr = useTranslation();
   return (
     <nav
-      aria-label="Sections"
+      aria-label={tr("Sections")}
       role="tablist"
       data-pane-tabs
       // No border of its own: the row it shares with the spine draws it.
@@ -533,7 +536,7 @@ function PaneTabs({
     >
       {PANE_SECTIONS.map((id) => {
         const { label, Icon } =
-          id === "now" ? { label: "Now", Icon: Activity } : SECTION_META[id];
+          id === "now" ? { label: tr("Now"), Icon: Activity } : SECTION_META[id];
         const fact = facts[id];
         const on = id === active;
         return (
@@ -544,7 +547,7 @@ function PaneTabs({
             aria-selected={on}
             data-pane-tab={id}
             onClick={() => onSelect(id)}
-            title={id === "now" ? "The run: vitals, last decision, what it deployed" : SECTION_META[id].hint}
+            title={id === "now" ? tr("The run: vitals, last decision, what it deployed") : SECTION_META[id].hint}
             className={`-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-2 font-medium transition-colors ${
               wide ? "py-2.5 text-sm" : "py-2 text-xs"
             } ${

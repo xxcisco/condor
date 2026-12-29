@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Bot, Loader2, MessageSquare, Pencil } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -33,6 +34,7 @@ export function ChatIdentity({
   /** The saved conversation behind the chat; absent until one exists. */
   conversationId?: string;
 }) {
+  const tr = useTranslation();
   const Icon = bound ? Bot : MessageSquare;
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -78,7 +80,7 @@ export function ChatIdentity({
     <div className="flex min-w-0 flex-1 items-center gap-2 text-sm">
       <span
         className="flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--color-surface-hover)] px-2 py-0.5 text-xs font-medium text-[var(--color-text)]"
-        title={bound ? `This chat is with ${agentName}` : "This chat is with Condor, the general assistant"}
+        title={bound ? `This chat is with ${agentName}` : tr("This chat is with Condor, the general assistant")}
       >
         <Icon className="h-3.5 w-3.5 text-[var(--color-text-muted)]" />
         {agentName}
@@ -95,7 +97,7 @@ export function ChatIdentity({
             if (e.key === "Enter") commit();
             if (e.key === "Escape") setEditing(false);
           }}
-          aria-label="Chat name"
+          aria-label={tr("Chat name")}
           maxLength={120}
           className="min-w-0 max-w-md flex-1 rounded-md border border-[var(--color-primary)] bg-[var(--color-surface)] px-2 py-0.5 text-sm text-[var(--color-text)] outline-none"
         />
@@ -106,18 +108,18 @@ export function ChatIdentity({
             setDraft(title);
             setEditing(true);
           }}
-          title="Rename this chat"
+          title={tr("Rename this chat")}
           className="group flex min-w-0 items-center gap-1.5 rounded-md px-1.5 py-0.5 text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface-hover)]"
         >
-          <span className="min-w-0 truncate">{title || "New chat"}</span>
+          <span className="min-w-0 truncate">{title || tr("New chat")}</span>
           <Pencil className="h-3 w-3 shrink-0 text-[var(--color-text-muted)] opacity-0 transition-opacity group-hover:opacity-100" />
         </button>
       ) : (
         <span
           className="min-w-0 truncate px-1.5 text-[var(--color-text-muted)]"
-          title="A chat can be renamed once something has been said in it"
+          title={tr("A chat can be renamed once something has been said in it")}
         >
-          {title || "New chat"}
+          {title || tr("New chat")}
         </span>
       )}
 
@@ -127,14 +129,14 @@ export function ChatIdentity({
           className="shrink-0 rounded-md bg-[var(--color-red)]/10 px-1.5 py-0.5 text-xs font-medium text-[var(--color-red)]"
           title={`The name was not saved: ${error}`}
         >
-          Not saved
+          {tr("Not saved")}
         </span>
       )}
 
       {busy && (
         <Loader2
           className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--color-primary)]"
-          aria-label="Answering"
+          aria-label={tr("Answering")}
         />
       )}
     </div>

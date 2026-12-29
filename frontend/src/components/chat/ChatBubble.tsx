@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowUpRight,
@@ -47,6 +48,7 @@ import { collectViewFacts, renderViewBlock } from "@/lib/viewFacts";
  * the pathname answers the question again.
  */
 export function ChatBubble() {
+  const tr = useTranslation();
   const chat = useChat();
   const { server } = useServer();
   const { pathname, search, state: locationState } = useLocation();
@@ -141,8 +143,8 @@ export function ChatBubble() {
       <button
         onClick={() => toggle(true)}
         className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--color-primary-fill)] text-[var(--on-primary)] shadow-lg transition-opacity hover:opacity-90"
-        title={connectionLost ? "Chat is reconnecting…" : "Ask about this page"}
-        aria-label="Open quick chat"
+        title={connectionLost ? tr("Chat is reconnecting…") : tr("Ask about this page")}
+        aria-label={tr("Open quick chat")}
       >
         <MessageSquare className="h-5 w-5" />
         {connectionLost && (
@@ -211,16 +213,16 @@ export function ChatBubble() {
           <button
             onClick={openInWorkspace}
             className="flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-1 text-[11px] font-medium text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-            title="Continue this conversation in the full chat workspace"
+            title={tr("Continue this conversation in the full chat workspace")}
           >
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-            Back to chat
+            {tr("Back to chat")}
           </button>
           <button
             onClick={() => toggle(false)}
             className="rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-            title="Minimize"
-            aria-label="Minimize quick chat"
+            title={tr("Minimize")}
+            aria-label={tr("Minimize quick chat")}
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -371,6 +373,7 @@ function BubbleHero({
   /** `files` only when the user attached something; `Starters` sends words. */
   onAsk: (text: string, files?: File[]) => void;
 }) {
+  const tr = useTranslation();
   return (
     // Hung from the top, not centred: centring re-balanced the whole hero on
     // every line the composer grew, so the icon and the title climbed the panel
@@ -378,7 +381,7 @@ function BubbleHero({
     <div className="flex flex-1 flex-col items-center px-3 pt-6 text-center">
       <MessageSquare className="mb-3 h-8 w-8 text-[var(--color-text-muted)] opacity-30" />
       <p className="text-sm font-medium text-[var(--color-text)]">
-        Ask {name} about this page
+        {tr("Ask")} {name} {tr("about this page")}
       </p>
       {routeLabel && (
         <div className="mt-2">

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -47,13 +48,13 @@ function runSymbol(perf: ArchivedBotPerformance): string {
  * are already dollars and say nothing.
  */
 function ConversionNote({ perf }: { perf: ArchivedBotPerformance }) {
+  const tr = useTranslation();
   const rate = perf.usd_rates[perf.quote_currency];
 
   if (!perf.converted) {
     return (
       <p className="text-[10px] text-amber-500/90">
-        No USD rate for {perf.quote_currency || "this run's quote"} — figures are
-        shown in their own quote currency, not dollars.
+        No USD rate for {perf.quote_currency || "this run's quote"} {tr("— figures are shown in their own quote currency, not dollars.")}
       </p>
     );
   }
@@ -127,6 +128,7 @@ function ExecutorTable({
   executorCount: number;
   symbol: string;
 }) {
+  const tr = useTranslation();
   const [page, setPage] = useState(0);
   const [sortField, setSortField] = useState<SortField>("pnl");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
@@ -177,7 +179,7 @@ function ExecutorTable({
   return (
     <div>
       <h3 className="text-xs font-medium text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
-        Executors ({total})
+        {tr("Executors (")}{total})
       </h3>
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] overflow-auto">
         {isLoading ? (
@@ -189,24 +191,24 @@ function ExecutorTable({
             <thead>
               <tr className="border-b border-[var(--color-border)] text-[var(--color-text-muted)]">
                 <th className="px-3 py-2 text-left font-medium">ID</th>
-                <th className="px-3 py-2 text-left font-medium">Type</th>
-                <th className="px-3 py-2 text-left font-medium">Pair</th>
-                <th className="px-3 py-2 text-left font-medium">Side</th>
-                <th className="px-3 py-2 text-left font-medium">Close Type</th>
-                <th className="px-3 py-2 text-right font-medium">Entry</th>
-                <th className="px-3 py-2 text-right font-medium">Exit</th>
+                <th className="px-3 py-2 text-left font-medium">{tr("Type")}</th>
+                <th className="px-3 py-2 text-left font-medium">{tr("Pair")}</th>
+                <th className="px-3 py-2 text-left font-medium">{tr("Side")}</th>
+                <th className="px-3 py-2 text-left font-medium">{tr("Close Type")}</th>
+                <th className="px-3 py-2 text-right font-medium">{tr("Entry")}</th>
+                <th className="px-3 py-2 text-right font-medium">{tr("Exit")}</th>
                 <th
                   className="px-3 py-2 text-right font-medium cursor-pointer hover:text-[var(--color-text)]"
                   onClick={() => toggleSort("pnl")}
                 >
-                  PnL{sortIndicator("pnl")}
+                  {tr("PnL")}{sortIndicator("pnl")}
                 </th>
-                <th className="px-3 py-2 text-right font-medium">Fees</th>
+                <th className="px-3 py-2 text-right font-medium">{tr("Fees")}</th>
                 <th
                   className="px-3 py-2 text-right font-medium cursor-pointer hover:text-[var(--color-text)]"
                   onClick={() => toggleSort("volume")}
                 >
-                  Volume{sortIndicator("volume")}
+                  {tr("Volume")}{sortIndicator("volume")}
                 </th>
               </tr>
             </thead>
@@ -305,6 +307,7 @@ function ControllerTable({
   charted: string | null;
   onChart: (controllerId: string | null) => void;
 }) {
+  const tr = useTranslation();
   const { data, isLoading } = useQuery({
     queryKey: ["archived-controllers", server, dbPath],
     queryFn: () => api.getArchivedControllers(server, dbPath),
@@ -339,19 +342,19 @@ function ControllerTable({
   return (
     <div>
       <h3 className="text-xs font-medium text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
-        Controllers ({controllers.length})
+        {tr("Controllers (")}{controllers.length})
       </h3>
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] overflow-auto">
         <table className="w-full text-xs">
           <thead>
             <tr className="border-b border-[var(--color-border)] text-[var(--color-text-muted)]">
-              <th className="px-3 py-2 text-left font-medium">Controller</th>
-              <th className="px-3 py-2 text-left font-medium">Pairs</th>
-              <th className="px-3 py-2 text-right font-medium">PnL</th>
-              <th className="px-3 py-2 text-right font-medium">Volume</th>
-              <th className="px-3 py-2 text-right font-medium">Fees</th>
-              <th className="px-3 py-2 text-right font-medium">Executors</th>
-              <th className="px-3 py-2 text-right font-medium">Chart</th>
+              <th className="px-3 py-2 text-left font-medium">{tr("Controller")}</th>
+              <th className="px-3 py-2 text-left font-medium">{tr("Pairs")}</th>
+              <th className="px-3 py-2 text-right font-medium">{tr("PnL")}</th>
+              <th className="px-3 py-2 text-right font-medium">{tr("Volume")}</th>
+              <th className="px-3 py-2 text-right font-medium">{tr("Fees")}</th>
+              <th className="px-3 py-2 text-right font-medium">{tr("Executors")}</th>
+              <th className="px-3 py-2 text-right font-medium">{tr("Chart")}</th>
             </tr>
           </thead>
           <tbody>
@@ -369,7 +372,7 @@ function ControllerTable({
                   <td className="px-3 py-1.5 font-mono">
                     {c.controller_id || (
                       <span className="text-[var(--color-text-muted)] italic">
-                        no controller
+                        {tr("no controller")}
                       </span>
                     )}
                   </td>
@@ -391,7 +394,7 @@ function ControllerTable({
                       onClick={() => onChart(unattributed ? null : c.controller_id)}
                       title={
                         unattributed
-                          ? "These executors ran under no controller — the run chart is their chart"
+                          ? tr("These executors ran under no controller — the run chart is their chart")
                           : `Chart ${c.controller_id}`
                       }
                       className="p-1 rounded hover:bg-[var(--color-surface-hover)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
@@ -407,9 +410,7 @@ function ControllerTable({
       </div>
       {!reconciles && (
         <p className="mt-1.5 text-[10px] text-[var(--color-text-muted)]">
-          Rolled up from this run's executors. The cards above come from its
-          trade rows, which carry no controller — for this run the two do not
-          total the same.
+          {tr("Rolled up from this run's executors. The cards above come from its trade rows, which carry no controller — for this run the two do not total the same.")}
         </p>
       )}
     </div>
@@ -438,6 +439,7 @@ function ArchivedReportPanel({
   controllerId: string | null;
   label: string;
 }) {
+  const tr = useTranslation();
   const { reportId, isLoading, isRunning, error, chart, regenerate } =
     useArchivedReport(server, dbPath, controllerId ?? "");
 
@@ -445,14 +447,14 @@ function ArchivedReportPanel({
     <div>
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-xs font-medium text-[var(--color-text-muted)] uppercase tracking-wider">
-          Chart — {label}
+          {tr("Chart —")} {label}
         </h3>
         {reportId && !isRunning && (
           <button
             onClick={regenerate}
             className="flex items-center gap-1 text-[11px] text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
           >
-            <RefreshCw className="h-3 w-3" /> Regenerate
+            <RefreshCw className="h-3 w-3" /> {tr("Regenerate")}
           </button>
         )}
       </div>
@@ -462,7 +464,7 @@ function ArchivedReportPanel({
           <div className="flex flex-col items-center justify-center h-48 gap-3">
             <Loader2 className="h-5 w-5 animate-spin text-[var(--color-text-muted)]" />
             <p className="text-xs text-[var(--color-text-muted)]">
-              Charting {label}…
+              {tr("Charting")} {label}…
             </p>
           </div>
         ) : reportId ? (
@@ -485,7 +487,7 @@ function ArchivedReportPanel({
               onClick={chart}
               className="flex items-center gap-2 rounded px-3 py-1.5 text-xs bg-[var(--color-primary-fill)]/20 text-[var(--color-primary)] border border-[var(--color-primary)]/40 hover:bg-[var(--color-primary-fill)]/30"
             >
-              <BarChart3 className="h-3.5 w-3.5" /> Chart
+              <BarChart3 className="h-3.5 w-3.5" /> {tr("Chart")}
             </button>
             {error && <p className="text-[10px] text-[var(--color-red)]">{error}</p>}
           </div>
@@ -514,6 +516,7 @@ interface Props {
  * rather than stranding the reader on a bare loader.
  */
 export function ArchivedBotDetail({ dbPath, botName, onBack }: Props) {
+  const tr = useTranslation();
   const { server } = useServer();
 
   // Query 1: Performance summary (no executors) — fast path
@@ -537,7 +540,7 @@ export function ArchivedBotDetail({ dbPath, botName, onBack }: Props) {
       onClick={onBack}
       className="flex items-center gap-2 text-sm text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
     >
-      <ArrowLeft className="h-4 w-4" /> Back to runs
+      <ArrowLeft className="h-4 w-4" /> {tr("Back to runs")}
     </button>
   );
 
@@ -550,7 +553,7 @@ export function ArchivedBotDetail({ dbPath, botName, onBack }: Props) {
         </div>
         <div className="flex flex-col items-center justify-center h-48 gap-3">
           <Loader2 className="h-6 w-6 animate-spin text-[var(--color-text-muted)]" />
-          <p className="text-xs text-[var(--color-text-muted)]">Reading archived database…</p>
+          <p className="text-xs text-[var(--color-text-muted)]">{tr("Reading archived database…")}</p>
         </div>
       </div>
     );
@@ -564,7 +567,7 @@ export function ArchivedBotDetail({ dbPath, botName, onBack }: Props) {
           <h2 className="text-lg font-semibold">{botName}</h2>
         </div>
         <div className="flex items-center justify-center h-48 text-[var(--color-red)]">
-          Failed to load performance data
+          {tr("Failed to load performance data")}
         </div>
       </div>
     );
@@ -593,18 +596,18 @@ export function ArchivedBotDetail({ dbPath, botName, onBack }: Props) {
       {/* Stats row */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         <StatCard
-          label="Total PnL"
+          label={tr("Total PnL")}
           value={formatCurrencyPnl(perf.total_pnl, symbol)}
           className={pnlTextClass(perf.total_pnl)}
         />
-        <StatCard label="Volume" value={formatCurrencyVolume(perf.total_volume, symbol)} />
-        <StatCard label="Fees" value={formatCurrencyVolume(perf.total_fees, symbol)} />
+        <StatCard label={tr("Volume")} value={formatCurrencyVolume(perf.total_volume, symbol)} />
+        <StatCard label={tr("Fees")} value={formatCurrencyVolume(perf.total_fees, symbol)} />
         <StatCard
-          label={perf.stats_source === "executors" ? "Executors" : "Trades"}
+          label={perf.stats_source === "executors" ? tr("Executors") : tr("Trades")}
           value={perf.trade_count.toLocaleString()}
         />
-        <StatCard label="Buy / Sell" value={`${perf.buy_count} / ${perf.sell_count}`} />
-        <StatCard label="Pairs" value={String(perf.trading_pairs.length)} />
+        <StatCard label={tr("Buy / Sell")} value={`${perf.buy_count} / ${perf.sell_count}`} />
+        <StatCard label={tr("Pairs")} value={String(perf.trading_pairs.length)} />
       </div>
 
       <ConversionNote perf={perf} />
@@ -634,7 +637,7 @@ export function ArchivedBotDetail({ dbPath, botName, onBack }: Props) {
       {pnlPairs.length > 0 && (
         <div>
           <h3 className="text-xs font-medium text-[var(--color-text-muted)] mb-2 uppercase tracking-wider">
-            PnL by Trading Pair
+            {tr("PnL by Trading Pair")}
           </h3>
           <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3 space-y-2">
             {pnlPairs.map(([pair, pnl]) => (

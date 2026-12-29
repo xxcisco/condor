@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { DockSplitHandle } from "@/components/chat/DockSplitHandle";
@@ -198,6 +199,7 @@ function PaneResizeHandle({
   /** What a double-click returns to — the opening split of whoever is in. */
   defaultFrac: number;
 }) {
+  const tr = useTranslation();
   const geom = useRef({ rowRight: 0, avail: 1 });
 
   const { onMouseDown: startDrag, isDragging } = useResizeDrag({
@@ -237,7 +239,7 @@ function PaneResizeHandle({
     <div
       role="separator"
       aria-orientation="vertical"
-      aria-label="Resize workspace pane"
+      aria-label={tr("Resize workspace pane")}
       aria-valuenow={Math.round(frac * 100)}
       aria-valuemin={Math.round(MIN_FRAC * 100)}
       aria-valuemax={Math.round(MAX_FRAC * 100)}
@@ -245,7 +247,7 @@ function PaneResizeHandle({
       onMouseDown={onMouseDown}
       onKeyDown={onKeyDown}
       onDoubleClick={() => setFrac(defaultFrac)}
-      title="Drag to resize — double-click to reset"
+      title={tr("Drag to resize — double-click to reset")}
       className={`w-1.5 shrink-0 cursor-col-resize transition-colors hover:bg-[var(--color-primary-fill)]/30 focus:outline-none focus-visible:bg-[var(--color-primary-fill)]/30 ${
         isDragging ? "bg-[var(--color-primary-fill)]/30" : ""
       }`}
@@ -272,6 +274,7 @@ export function WorkspacePaneOutlet({
    */
   split?: "col" | "row" | null;
 } = {}) {
+  const tr = useTranslation();
   const pane = useWorkspacePane();
   // Before the early return: hooks run on every render. Each arrangement keeps
   // its own seam — a stack split 50/50 says nothing about how wide a side
@@ -318,7 +321,7 @@ export function WorkspacePaneOutlet({
       >
         <aside
           ref={setHost}
-          aria-label="Workspace pane"
+          aria-label={tr("Workspace pane")}
           // `basis-0` so the two halves divide by their grow alone — the shares
           // the seam sets — rather than by how big their content happens to be.
           style={dir ? { flexGrow: split.frac } : undefined}
@@ -330,7 +333,7 @@ export function WorkspacePaneOutlet({
             frac={split.frac}
             setFrac={split.setFrac}
             defaultFrac={split.defaultFrac}
-            label={row ? "Resize the side-by-side panels" : "Resize the stacked panels"}
+            label={row ? tr("Resize the side-by-side panels") : tr("Resize the stacked panels")}
           />
         )}
         <div

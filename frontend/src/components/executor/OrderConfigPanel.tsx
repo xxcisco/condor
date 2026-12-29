@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect } from "react";
 import { Sparkles } from "lucide-react";
 
@@ -67,6 +68,7 @@ export function OrderConfigPanel({
   baseSymbol,
   quoteSymbol,
 }: Props) {
+  const tr = useTranslation();
   const displayBase = baseSymbol || pair?.split("-")[0] || "base";
   const displayQuote = quoteSymbol || pair?.split("-")[1] || "quote";
   const options = strategies
@@ -120,7 +122,7 @@ export function OrderConfigPanel({
 
       {/* Order Config */}
       <div className="space-y-2.5">
-        <SectionHeader>Order</SectionHeader>
+        <SectionHeader>{tr("Order")}</SectionHeader>
         <div>
           <AmountField
             value={state.amount}
@@ -139,7 +141,7 @@ export function OrderConfigPanel({
           />
         </div>
         <SelectField
-          label="Execution Strategy"
+          label={tr("Execution Strategy")}
           value={state.execution_strategy}
           field="execution_strategy"
           dispatch={dispatch}
@@ -150,7 +152,7 @@ export function OrderConfigPanel({
         <LeverageField value={state.leverage} field="leverage" dispatch={dispatch} isSpot={isSpot} />
         {!isSpot && (
           <SelectField
-            label="Position Action"
+            label={tr("Position Action")}
             value={state.position_action}
             field="position_action"
             dispatch={dispatch}
@@ -163,19 +165,19 @@ export function OrderConfigPanel({
       {needsPrice && (
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <SectionHeader>Price</SectionHeader>
+            <SectionHeader>{tr("Price")}</SectionHeader>
             {currentPrice && currentPrice > 0 && (
               <button
                 onClick={() => dispatch({ type: "SET_FIELD", field: "price", value: currentPrice })}
                 className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-[10px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)]"
               >
                 <Sparkles className="h-3 w-3" />
-                Use current
+                {tr("Use current")}
               </button>
             )}
           </div>
           <PriceField
-            label="Order Price"
+            label={tr("Order Price")}
             value={state.price}
             field="price"
             activePickField={state.activePickField}
@@ -188,9 +190,9 @@ export function OrderConfigPanel({
       {/* Chaser config */}
       {isChaser && (
         <div className="space-y-2.5">
-          <SectionHeader>Chaser Config</SectionHeader>
+          <SectionHeader>{tr("Chaser Config")}</SectionHeader>
           <NumberField
-            label="Distance"
+            label={tr("Distance")}
             value={state.chaser_distance}
             field="chaser_distance"
             dispatch={dispatch}
@@ -199,7 +201,7 @@ export function OrderConfigPanel({
             suffix="%"
           />
           <NumberField
-            label="Refresh Threshold"
+            label={tr("Refresh Threshold")}
             value={state.chaser_refresh_threshold}
             field="chaser_refresh_threshold"
             dispatch={dispatch}
@@ -208,7 +210,7 @@ export function OrderConfigPanel({
             suffix="%"
           />
           <p className="text-[10px] text-[var(--color-text-muted)]">
-            Chaser continuously adjusts limit order to chase the best price.
+            {tr("Chaser continuously adjusts limit order to chase the best price.")}
           </p>
         </div>
       )}

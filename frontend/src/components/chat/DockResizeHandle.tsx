@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useResizeDrag } from "@/hooks/useResizeDrag";
 
 /**
@@ -37,6 +38,7 @@ export function DockResizeHandle({
   /** What this seam separates, for the reader who cannot see it. */
   label: string;
 }) {
+  const tr = useTranslation();
   const { onMouseDown, isDragging } = useResizeDrag({
     axis: "x",
     value: width,
@@ -66,7 +68,7 @@ export function DockResizeHandle({
       onMouseDown={onMouseDown}
       onKeyDown={onKeyDown}
       onDoubleClick={() => onWidth(reset)}
-      title="Drag to resize — double-click to reset"
+      title={tr("Drag to resize — double-click to reset")}
       className={`-ml-1 w-1.5 shrink-0 cursor-col-resize transition-colors hover:bg-[var(--color-primary-fill)]/30 focus:outline-none focus-visible:bg-[var(--color-primary-fill)]/30 ${
         isDragging ? "bg-[var(--color-primary-fill)]/30" : ""
       }`}

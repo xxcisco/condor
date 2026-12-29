@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Check, ChevronDown, Search, Star, X } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 
@@ -49,6 +50,7 @@ function ChainSelect({
   network: string;
   onChange: (next: string) => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -64,7 +66,7 @@ function ChainSelect({
         ref={setAnchor}
         onClick={() => setOpen(!open)}
         aria-expanded={open}
-        title="Chain to browse pools on"
+        title={tr("Chain to browse pools on")}
         className="flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-2 py-1 text-xs text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface-hover)]"
       >
         {current?.label ?? network}
@@ -114,6 +116,7 @@ function DexFilter({
   selected: string[];
   onChange: (next: string[]) => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState("");
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
@@ -184,7 +187,7 @@ function DexFilter({
           <input
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder="Filter venues…"
+            placeholder={tr("Filter venues…")}
             autoFocus
             spellCheck={false}
             className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1 text-xs text-[var(--color-text)] placeholder:text-[var(--color-text-muted)]"
@@ -220,7 +223,7 @@ function DexFilter({
           })}
           {!shown.length && (
             <div className="px-3 py-2 text-xs text-[var(--color-text-muted)]">
-              No venue matches.
+              {tr("No venue matches.")}
             </div>
           )}
         </div>
@@ -258,6 +261,7 @@ export function PoolSourceTabs({
   onQueryChange,
   favoriteCount,
 }: Props) {
+  const tr = useTranslation();
   const isSearch = source.kind === "gecko" && source.view === "token";
   const showGatewayTabs = network.startsWith(GATEWAY_TAB_CHAIN);
   /**
@@ -294,7 +298,7 @@ export function PoolSourceTabs({
     if (!value.trim() && isSearch) onSourceChange(lastList);
   };
   const searchLabel =
-    source.kind === "gateway" ? "Filter pools by name…" : "Paste a pool or token address…";
+    tr(source.kind === "gateway" ? "Filter pools by name…" : "Paste a pool or token address…");
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--color-border)] px-4 py-2">
@@ -307,12 +311,12 @@ export function PoolSourceTabs({
       <button
         onClick={() => pick({ kind: "favorites" })}
         className={`${tabClass(source.kind === "favorites")} flex items-center gap-1`}
-        title="Pools you starred"
+        title={tr("Pools you starred")}
       >
         <Star
           className={`h-3 w-3 ${source.kind === "favorites" ? "fill-[var(--color-primary)] text-[var(--color-primary)]" : ""}`}
         />
-        Favorites
+        {tr("Favorites")}
         {favoriteCount > 0 && (
           <span className="text-[11px] text-[var(--color-text-muted)]">{favoriteCount}</span>
         )}
@@ -323,14 +327,14 @@ export function PoolSourceTabs({
           groups — they used to run together in one strip with the search
           action and the favorites between them. */}
       <div className="flex flex-wrap items-center gap-0.5">
-        <span className={GROUP_LABEL}>Browse</span>
+        <span className={GROUP_LABEL}>{tr("Browse")}</span>
         {GECKO_TABS.filter((t) => t.view !== "token").map((t) => (
           <button
             key={t.view}
             onClick={() => pick({ kind: "gecko", view: t.view })}
             className={tabClass(sameSource(source, { kind: "gecko", view: t.view }))}
           >
-            {t.label}
+            {tr(t.label)}
           </button>
         ))}
       </div>
@@ -339,9 +343,9 @@ export function PoolSourceTabs({
         <div className="flex flex-wrap items-center gap-0.5">
           <span
             className={GROUP_LABEL}
-            title="Pools Gateway lists for this venue — the ones it can open positions in"
+            title={tr("Pools Gateway lists for this venue — the ones it can open positions in")}
           >
-            On Gateway
+            {tr("On Gateway")}
           </span>
           {GATEWAY_TABS.map((t) => (
             <button
@@ -349,7 +353,7 @@ export function PoolSourceTabs({
               onClick={() => pick({ kind: "gateway", connector: t.connector })}
               className={tabClass(sameSource(source, { kind: "gateway", connector: t.connector }))}
             >
-              {t.label}
+              {tr(t.label)}
             </button>
           ))}
         </div>
@@ -374,7 +378,7 @@ export function PoolSourceTabs({
           {query && (
             <button
               onClick={() => onSearchInput("")}
-              aria-label="Clear search"
+              aria-label={tr("Clear search")}
               className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
             >
               <X className="h-3 w-3" />

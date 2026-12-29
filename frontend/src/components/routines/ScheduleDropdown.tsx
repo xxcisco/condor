@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
@@ -18,6 +19,7 @@ interface Props {
 }
 
 export function ScheduleDropdown({ onSchedule, disabled }: Props) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
 
   return (
@@ -28,7 +30,7 @@ export function ScheduleDropdown({ onSchedule, disabled }: Props) {
         onClick={() => setOpen(!open)}
         className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface-hover)] disabled:opacity-50"
       >
-        Schedule
+        {tr("Schedule")}
         <ChevronDown className="h-3 w-3" />
       </button>
       {open && (
@@ -43,7 +45,7 @@ export function ScheduleDropdown({ onSchedule, disabled }: Props) {
               }}
               className="block w-full px-3 py-1.5 text-left text-xs text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
             >
-              Every {p.label}
+              {tr("Every")} {p.label}
             </button>
           ))}
         </div>

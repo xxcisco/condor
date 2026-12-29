@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Bot, ExternalLink, Server, Zap } from "lucide-react";
 import { type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
@@ -97,6 +98,7 @@ export function AgentScopeHeader({
   botName,
   children,
 }: AgentScopeHeaderProps) {
+  const tr = useTranslation();
   const navigate = useNavigate();
   // A bucket is a leftover, not an owner: there is no loop behind it to report
   // on and no key to mint a colour from, so it gets the name and the fold and
@@ -191,7 +193,7 @@ export function AgentScopeHeader({
                 : `Open ${owner.strategySlug}`
             }
           >
-            Open session
+            {tr("Open session")}
             <ExternalLink className="h-2.5 w-2.5" />
           </button>
         )}
@@ -205,7 +207,7 @@ export function AgentScopeHeader({
         <span
           data-loop-liveness
           className="block truncate text-[10px] tabular-nums text-[var(--color-text-muted)]"
-          title="When this loop last obtained a reading, and last completed a call that changed the market. Both are outcomes — a tick that achieved nothing moves neither."
+          title={tr("When this loop last obtained a reading, and last completed a call that changed the market. Both are outcomes — a tick that achieved nothing moves neither.")}
         >
           {liveness.join(" · ")}
         </span>
@@ -248,7 +250,7 @@ export function AgentScopeHeader({
       )}
       {live?.lastError && (
         <span className="block truncate text-[10px] text-amber-500/90" title={live.lastError}>
-          Last tick errored: {live.lastError}
+          {tr("Last tick errored:")} {live.lastError}
         </span>
       )}
       {legacyBots.length > 0 && (
@@ -256,7 +258,7 @@ export function AgentScopeHeader({
           className="block truncate text-[10px] text-amber-500/90"
           title={`These were configured before this loop's namespace existed, so this scope folds their whole record: ${legacyBots.join(", ")}`}
         >
-          includes trading from before this loop adopted {legacyBots.join(", ")}
+          {tr("includes trading from before this loop adopted")} {legacyBots.join(", ")}
         </span>
       )}
       {children}

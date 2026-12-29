@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Brain, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Search, Square, X, Zap } from "lucide-react";
 import { useMemo, useState } from "react";
 
@@ -68,6 +69,7 @@ export function RoutineLibrarySidebar({
    *  turn. Neither applies from md up, where the two sit side by side. */
   phone?: "full" | "hidden";
 }) {
+  const tr = useTranslation();
   const agents = useMemo(() => routineAgents(routines), [routines]);
   const condorCount = routines.filter((r) => !routineAgent(r)).length;
   const agentCount = routines.length - condorCount;
@@ -150,13 +152,13 @@ export function RoutineLibrarySidebar({
       <div className="flex items-center justify-between border-b border-[var(--color-border)] px-3 py-2.5">
         {!compact && (
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-            Routines
+            {tr("Routines")}
           </span>
         )}
         <button
           onClick={onToggleCompact}
           className={`${phone ? "hidden md:inline-flex" : ""} rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]`}
-          title={compact ? "Expand the library" : "Collapse to the rail"}
+          title={compact ? tr("Expand the library") : tr("Collapse to the rail")}
         >
           {compact ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronLeft className="h-3.5 w-3.5" />}
         </button>
@@ -171,14 +173,14 @@ export function RoutineLibrarySidebar({
               type="text"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Search routines…"
+              placeholder={tr("Search routines…")}
               className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] py-1 pl-7 pr-6 text-[11px] text-[var(--color-text)] placeholder:text-[var(--color-text-muted)]/70 focus:border-[var(--color-primary)] focus:outline-none"
             />
             {search && (
               <button
                 onClick={() => onSearchChange("")}
                 className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-0.5 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-                title="Clear search"
+                title={tr("Clear search")}
               >
                 <X className="h-3 w-3" />
               </button>
@@ -206,7 +208,7 @@ export function RoutineLibrarySidebar({
       >
         {listed.length === 0 && !compact && (
           <p className="px-1 py-6 text-center text-[11px] text-[var(--color-text-muted)]">
-            {routines.length === 0 ? "No routines available" : "No matches"}
+            {routines.length === 0 ? tr("No routines available") : tr("No matches")}
           </p>
         )}
         {listed.map((r) => {
@@ -215,7 +217,9 @@ export function RoutineLibrarySidebar({
             (i) => i.routine_name === r.name && live(i.status),
           );
           const owner = routineAgent(r);
-          const displayName = r.name.replace(/_/g, " ");
+          const parts = r.name.split("/");
+          const name = parts.pop()!.replace(/_/g, " ");
+          const displayName = [...parts, tr(name)].join("/");
           const info = reportInfo.get(r.name);
           const reportCount = info?.count ?? r.report_count;
 
@@ -282,7 +286,7 @@ export function RoutineLibrarySidebar({
                 </span>
               )}
               <p className="mt-1 truncate text-[10px] text-[var(--color-text-muted)]">
-                {info ? info.title : r.description}
+                {info ? info.title : tr(r.description)}
               </p>
               <div className="mt-1 flex items-center gap-1.5">
                 {info ? (
@@ -301,7 +305,7 @@ export function RoutineLibrarySidebar({
                   </>
                 ) : (
                   <span className="text-[9px] italic text-[var(--color-text-muted)]/40">
-                    No reports yet
+                    {tr("No reports yet")}
                   </span>
                 )}
               </div>
@@ -315,7 +319,7 @@ export function RoutineLibrarySidebar({
       {!compact && runs.length > 0 && (
         <div className="max-h-52 shrink-0 overflow-y-auto border-t border-[var(--color-border)] scrollbar-thin">
           <h3 className="sticky top-0 bg-[var(--color-surface)] px-3 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-            Runs <span className="font-medium opacity-60">{runs.length}</span>
+            {tr("Runs")} <span className="font-medium opacity-60">{runs.length}</span>
           </h3>
           <div className="px-2 pb-2">
             {shownRuns.map((inst) => (
@@ -361,7 +365,7 @@ export function RoutineLibrarySidebar({
                     onClick={() => onStopInstance(inst.instance_id)}
                     disabled={stopping}
                     className="rounded p-1 text-[var(--color-text-muted)] opacity-0 transition-all hover:bg-[var(--color-red)]/10 hover:text-[var(--color-red)] group-hover:opacity-100"
-                    title="Stop"
+                    title={tr("Stop")}
                   >
                     <Square className="h-2.5 w-2.5" />
                   </button>
@@ -373,7 +377,7 @@ export function RoutineLibrarySidebar({
                 onClick={() => setShowAllRuns(true)}
                 className="mt-1 w-full rounded border border-dashed border-[var(--color-border)] py-1 text-[10px] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               >
-                +{hiddenRuns} more
+                +{hiddenRuns} {tr("more")}
               </button>
             )}
             {showAllRuns && runs.length > RUNS_COLLAPSED_LIMIT && (
@@ -381,7 +385,7 @@ export function RoutineLibrarySidebar({
                 onClick={() => setShowAllRuns(false)}
                 className="mt-1 w-full rounded border border-dashed border-[var(--color-border)] py-1 text-[10px] font-medium text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               >
-                Show less
+                {tr("Show less")}
               </button>
             )}
           </div>
@@ -395,12 +399,12 @@ export function RoutineLibrarySidebar({
             <span className="flex items-center gap-0.5">
               <Kbd><ChevronUp className="h-2.5 w-2.5" /></Kbd>
               <Kbd><ChevronDown className="h-2.5 w-2.5" /></Kbd>
-              <span className="ml-0.5">source</span>
+              <span className="ml-0.5">{tr("source")}</span>
             </span>
             <span className="flex items-center gap-0.5">
               <Kbd><ChevronLeft className="h-2.5 w-2.5" /></Kbd>
               <Kbd><ChevronRight className="h-2.5 w-2.5" /></Kbd>
-              <span className="ml-0.5">report</span>
+              <span className="ml-0.5">{tr("report")}</span>
             </span>
             <Kbd>esc</Kbd>
           </span>

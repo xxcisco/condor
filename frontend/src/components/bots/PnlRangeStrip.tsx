@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 // ── The range strip: drag to zoom the loaded window (READ-249) ──
 //
 // A slim track under the two panes showing the *whole* loaded window, with the
@@ -80,6 +81,7 @@ interface Props {
 }
 
 export function PnlRangeStrip({ data, start, end, color, onSelect, onScrub }: Props) {
+  const tr = useTranslation();
   const trackRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -282,7 +284,7 @@ export function PnlRangeStrip({ data, start, end, color, onSelect, onScrub }: Pr
             data-range-traveller={grab}
             role="slider"
             tabIndex={-1}
-            aria-label={grab === "start" ? "Window start" : "Window end"}
+            aria-label={grab === "start" ? tr("Window start") : tr("Window end")}
             aria-valuenow={Math.round(at)}
             aria-valuemin={0}
             aria-valuemax={100}

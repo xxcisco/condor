@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ArrowRight, Layers } from "lucide-react";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
@@ -87,6 +88,7 @@ export function PositionsTab({
   formatValue,
   formatPnlValue,
 }: Props) {
+  const tr = useTranslation();
   const navigate = useNavigate();
 
   // Biggest first: the row worth looking at is the one with the most in it, and
@@ -119,15 +121,15 @@ export function PositionsTab({
     return (
       <div className="flex flex-col items-center gap-2 py-16 text-[var(--color-text-muted)]">
         <Layers className="h-10 w-10" />
-        <p>No open positions.</p>
+        <p>{tr("No open positions.")}</p>
         <p className="text-sm">
-          A position appears here when an executor or bot opens one.
+          {tr("A position appears here when an executor or bot opens one.")}
         </p>
         <button
           onClick={() => navigate("/trade")}
           className="mt-1 text-sm text-[var(--color-primary)] hover:underline"
         >
-          Open the trade workspace
+          {tr("Open the trade workspace")}
         </button>
       </div>
     );
@@ -139,10 +141,10 @@ export function PositionsTab({
       {sortedHolds.length > 0 && (
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-4">
-            <h2 className="text-sm font-semibold">Holds</h2>
+            <h2 className="text-sm font-semibold">{tr("Holds")}</h2>
             {/* Load-bearing, not decoration: this is the honest scope of the data. */}
             <span className="text-xs text-[var(--color-text-muted)]">
-              Opened by Condor&apos;s executors and bots
+              {tr("Opened by Condor&apos;s executors and bots")}
             </span>
           </div>
 
@@ -150,14 +152,14 @@ export function PositionsTab({
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
-                  <th className={TH}>Pair</th>
-                  <th className={TH}>Side</th>
-                  <th className={THR}>Size</th>
-                  <th className={THR}>Entry</th>
-                  <th className={THR}>Mark</th>
-                  <th className={THR}>Unrl PnL</th>
-                  <th className={THR}>Lev</th>
-                  <th className={TH}>Source</th>
+                  <th className={TH}>{tr("Pair")}</th>
+                  <th className={TH}>{tr("Side")}</th>
+                  <th className={THR}>{tr("Size")}</th>
+                  <th className={THR}>{tr("Entry")}</th>
+                  <th className={THR}>{tr("Mark")}</th>
+                  <th className={THR}>{tr("Unrl PnL")}</th>
+                  <th className={THR}>{tr("Lev")}</th>
+                  <th className={TH}>{tr("Source")}</th>
                   <th className="w-8" />
                 </tr>
               </thead>
@@ -229,9 +231,9 @@ export function PositionsTab({
       {lpPositions.length > 0 && (
         <div>
           <div className="mb-2 flex items-baseline justify-between gap-4">
-            <h2 className="text-sm font-semibold">Liquidity</h2>
+            <h2 className="text-sm font-semibold">{tr("Liquidity")}</h2>
             <span className="text-xs text-[var(--color-text-muted)]">
-              {lpPositions.length} open range{lpPositions.length === 1 ? "" : "s"}
+              {lpPositions.length} {tr(lpPositions.length === 1 ? "open range" : "open ranges")}
             </span>
           </div>
 
@@ -239,12 +241,12 @@ export function PositionsTab({
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
-                  <th className={TH}>Pool</th>
-                  <th className={TH}>State</th>
-                  <th className={TH}>Range</th>
-                  <th className={THR}>Value</th>
-                  <th className={THR}>Fees</th>
-                  <th className={THR}>PnL</th>
+                  <th className={TH}>{tr("Pool")}</th>
+                  <th className={TH}>{tr("State")}</th>
+                  <th className={TH}>{tr("Range")}</th>
+                  <th className={THR}>{tr("Value")}</th>
+                  <th className={THR}>{tr("Fees")}</th>
+                  <th className={THR}>{tr("PnL")}</th>
                   <th className="w-8" />
                 </tr>
               </thead>

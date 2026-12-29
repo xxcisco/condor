@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Edit2,
@@ -45,6 +46,7 @@ function buildServerUpdate({ host, port, username, password }: ServerForm) {
 }
 
 export function ServersSettings() {
+  const tr = useTranslation();
   const qc = useQueryClient();
   const { server: activeServer, setServer } = useServer();
   const [adding, setAdding] = useState(false);
@@ -130,14 +132,14 @@ export function ServersSettings() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-[var(--color-text-muted)]">
-          {servers.length} server{servers.length !== 1 ? "s" : ""} configured
+          {servers.length} {tr(servers.length === 1 ? "server" : "servers")} {tr("configured")}
         </p>
         {!adding && (
           <button
             onClick={() => { setAdding(true); setEditing(null); setForm(EMPTY_FORM); }}
             className="flex items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/80"
           >
-            <Plus className="h-3.5 w-3.5" /> Add Server
+            <Plus className="h-3.5 w-3.5" /> {tr("Add Server")}
           </button>
         )}
       </div>
@@ -149,12 +151,12 @@ export function ServersSettings() {
           className="rounded-lg border border-[var(--color-primary)]/30 bg-[var(--color-surface)] p-4"
         >
           <h3 className="mb-3 text-sm font-semibold text-[var(--color-text)]">
-            {editing ? `Edit ${editing}` : "Add Server"}
+            {editing ? `Edit ${editing}` : tr("Add Server")}
           </h3>
           <div className="grid grid-cols-2 gap-3">
             {!editing && (
               <div className="col-span-2">
-                <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Name</label>
+                <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Name")}</label>
                 <input
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -164,7 +166,7 @@ export function ServersSettings() {
               </div>
             )}
             <div>
-              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Host</label>
+              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Host")}</label>
               <input
                 value={form.host}
                 onChange={(e) => setForm({ ...form, host: e.target.value })}
@@ -173,7 +175,7 @@ export function ServersSettings() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Port</label>
+              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Port")}</label>
               <input
                 type="number"
                 value={form.port}
@@ -182,22 +184,22 @@ export function ServersSettings() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Username</label>
+              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Username")}</label>
               <input
                 value={form.username}
                 onChange={(e) => setForm({ ...form, username: e.target.value })}
                 className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
-                placeholder={editing ? "(unchanged)" : "admin"}
+                placeholder={editing ? tr("(unchanged)") : "admin"}
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Password</label>
+              <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Password")}</label>
               <input
                 type="password"
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
                 className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
-                placeholder={editing ? "(unchanged)" : ""}
+                placeholder={editing ? tr("(unchanged)") : ""}
               />
             </div>
           </div>
@@ -208,14 +210,14 @@ export function ServersSettings() {
               className="flex items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/80 disabled:opacity-50"
             >
               {(addMut.isPending || updateMut.isPending) && <Loader2 className="h-3 w-3 animate-spin" />}
-              {editing ? "Save" : "Add"}
+              {editing ? tr("Save") : tr("Add")}
             </button>
             <button
               type="button"
               onClick={() => { setAdding(false); setEditing(null); setForm(EMPTY_FORM); }}
               className="rounded-md px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
             >
-              Cancel
+              {tr("Cancel")}
             </button>
           </div>
           {(addMut.error || updateMut.error) && (
@@ -240,7 +242,7 @@ export function ServersSettings() {
                     ? "bg-emerald-400 shadow-[0_0_6px_theme(colors.emerald.400)]"
                     : "bg-[var(--color-text-muted)]/40"
                 }`}
-                title={s.online ? "Online" : "Offline"}
+                title={s.online ? tr("Online") : tr("Offline")}
               />
               <div>
                 <div className="flex items-center gap-2">
@@ -250,7 +252,7 @@ export function ServersSettings() {
                   </span>
                   {s.is_default && (
                     <span className="rounded bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-amber-400">
-                      Default
+                      {tr("Default")}
                     </span>
                   )}
                 </div>
@@ -263,7 +265,7 @@ export function ServersSettings() {
                     step. The backend only fills this for the owner. */}
                 {isOwner(s) && (s.shared_with?.length ?? 0) > 0 && (
                   <span className="mt-0.5 block text-xs text-[var(--color-text-muted)]">
-                    Shared with{" "}
+                    {tr("Shared with")}{" "}
                     {s.shared_with?.map((m, i) => (
                       <span key={m.user_id}>
                         {i > 0 && ", "}
@@ -297,8 +299,8 @@ export function ServersSettings() {
                     ? "text-amber-400"
                     : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-amber-400 disabled:opacity-50"
                 }`}
-                title={s.is_default ? "Default server" : "Set as default"}
-                aria-label={s.is_default ? "Default server" : `Set ${s.name} as default`}
+                title={s.is_default ? tr("Default server") : tr("Set as default")}
+                aria-label={s.is_default ? tr("Default server") : `Set ${s.name} as default`}
               >
                 {defaultMut.isPending && defaultMut.variables === s.name ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -311,7 +313,7 @@ export function ServersSettings() {
                   <button
                     onClick={() => startEdit(s)}
                     className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-primary)]"
-                    title="Edit"
+                    title={tr("Edit")}
                   >
                     <Edit2 className="h-3.5 w-3.5" />
                   </button>
@@ -321,7 +323,7 @@ export function ServersSettings() {
                     onConfirm={() => deleteMut.mutate(s.name)}
                     onCancel={() => setConfirmDelete(null)}
                     pending={deleteMut.isPending}
-                    triggerLabel="Delete"
+                    triggerLabel={tr("Delete")}
                   />
                 </>
               )}
@@ -331,7 +333,7 @@ export function ServersSettings() {
 
         {servers.length === 0 && (
           <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-            No servers configured. Add one to get started.
+            {tr("No servers configured. Add one to get started.")}
           </p>
         )}
 

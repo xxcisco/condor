@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, FileText, MessageSquareQuote } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -80,6 +81,7 @@ export function NowView({
    */
   variant?: "page" | "pane";
 }) {
+  const tr = useTranslation();
   const [showReport, setShowReport] = useState(false);
   const last = decisions[decisions.length - 1] ?? null;
 
@@ -110,7 +112,7 @@ export function NowView({
       onClick={() => setShowReport(true)}
       className="flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--color-border)] px-2.5 py-1 text-[11px] font-medium normal-case tracking-normal text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]"
     >
-      <FileText className="h-3 w-3" /> Session report
+      <FileText className="h-3 w-3" /> {tr("Session report")}
     </button>
   );
 
@@ -136,7 +138,7 @@ export function NowView({
         >
           <header className="flex items-center justify-between gap-3 px-4 pt-3 pb-2">
             <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-              {hasChart && !pnlSeries?.length ? "PnL timeline" : "Realized PnL"}
+              {hasChart && !pnlSeries?.length ? tr("PnL timeline") : tr("Realized PnL")}
             </h3>
             {reportDoor}
           </header>
@@ -178,13 +180,13 @@ export function NowView({
         className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
       >
         <h3 className="mb-3 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-          <MessageSquareQuote className="h-3.5 w-3.5" /> Last decision
+          <MessageSquareQuote className="h-3.5 w-3.5" /> {tr("Last decision")}
           {last && last.tick > 0 && (
             <button
               type="button"
               onClick={() => onOpenTick(last.tick)}
               className="rounded bg-[var(--color-surface-hover)] px-1.5 py-0.5 font-mono text-[10px] normal-case tracking-normal text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
-              title="Read the whole tick this came from"
+              title={tr("Read the whole tick this came from")}
             >
               #{last.tick}
             </button>
@@ -220,8 +222,8 @@ export function NowView({
         ) : (
           <p className="text-xs text-[var(--color-text-muted)]">
             {sessionNum > 0
-              ? "This run has not decided anything yet."
-              : "This loop has not run yet."}
+              ? tr("This run has not decided anything yet.")
+              : tr("This loop has not run yet.")}
           </p>
         )}
       </div>
@@ -263,6 +265,7 @@ function Alert({
   alert: WorkspaceAlert;
   onOpenTick: (tick: number) => void;
 }) {
+  const tr = useTranslation();
   const failed = alert.kind === "failed";
   const tick = alert.tick;
   return (
@@ -282,7 +285,7 @@ function Alert({
           onClick={() => onOpenTick(tick)}
           className="shrink-0 rounded border border-[currentColor]/30 px-1.5 py-0.5 font-mono text-[10px] transition-opacity hover:opacity-80"
         >
-          Open #{tick}
+          {tr("Open #")}{tick}
         </button>
       )}
     </div>

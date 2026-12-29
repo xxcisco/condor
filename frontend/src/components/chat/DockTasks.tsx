@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, Square } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -45,6 +46,7 @@ export function DockTasks({
   /** Who this conversation talks to; scopes the history. "" before a slot settles. */
   agentSlug: string;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [openId, setOpenId] = useState<string | null>(null);
   const [confirmStopId, setConfirmStopId] = useState<string | null>(null);
@@ -93,14 +95,14 @@ export function DockTasks({
             key={s.id}
             type="button"
             onClick={() => setScope(s.id)}
-            title={s.hint}
+            title={tr(s.hint)}
             className={`rounded px-1.5 py-0.5 text-[10px] transition-colors ${
               scope === s.id
                 ? "bg-[var(--color-primary-fill)]/15 text-[var(--color-primary)]"
                 : "text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
             }`}
           >
-            {s.label}
+            {tr(s.label)}
           </button>
         ))}
       </div>
@@ -110,14 +112,14 @@ export function DockTasks({
           {agentSlug && (
             <div className="flex items-center gap-2 px-1 py-1 text-[10px] text-[var(--color-text-muted)]">
               <span className="min-w-0 flex-1 truncate">
-                {historyAll ? "Every agent" : agentSlug}
+                {historyAll ? tr("Every agent") : agentSlug}
               </span>
               <button
                 type="button"
                 onClick={() => setHistoryAll((v) => !v)}
                 className="shrink-0 rounded border border-[var(--color-border)] px-1.5 py-0.5 transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
               >
-                {historyAll ? `Only ${agentSlug}` : "All agents"}
+                {historyAll ? `Only ${agentSlug}` : tr("All agents")}
               </button>
             </div>
           )}
@@ -132,8 +134,8 @@ export function DockTasks({
       ) : ordered.length === 0 ? (
         <p className="px-3 py-2 text-[11px] text-[var(--color-text-muted)]">
           {scope === "all"
-            ? "No background tasks running."
-            : "Nothing delegated from this conversation yet."}
+            ? tr("No background tasks running.")
+            : tr("Nothing delegated from this conversation yet.")}
         </p>
       ) : (
         <div className="space-y-px">
@@ -173,7 +175,7 @@ export function DockTasks({
                       onClick={() => stopMutation.mutate(d.task_id)}
                       disabled={stopMutation.isPending}
                       className="mt-0.5 flex h-5 shrink-0 items-center rounded border border-red-500/30 bg-red-500/10 px-1.5 text-[10px] text-red-400 transition-colors hover:bg-red-500/20 disabled:opacity-40"
-                      title="Confirm stop"
+                      title={tr("Confirm stop")}
                     >
                       {stopMutation.isPending ? (
                         <Loader2 className="h-3 w-3 animate-spin" />
@@ -186,7 +188,7 @@ export function DockTasks({
                       type="button"
                       onClick={() => setConfirmStopId(d.task_id)}
                       className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-red-500/30 bg-red-500/10 text-red-400 transition-colors hover:bg-red-500/20"
-                      title="Stop task"
+                      title={tr("Stop task")}
                     >
                       <Square className="h-2.5 w-2.5" />
                     </button>

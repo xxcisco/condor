@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   type Signal,
   type SignalGroup,
@@ -42,6 +43,7 @@ function SignalRow({ signal }: { signal: Signal }) {
 }
 
 function Group({ title, signals }: { title: string; signals: Signal[] }) {
+  const tr = useTranslation();
   const flagged = signals.filter((s) => s.state === "flagged").length;
   return (
     <section data-group={title} className="flex flex-col gap-1">
@@ -54,7 +56,7 @@ function Group({ title, signals }: { title: string; signals: Signal[] }) {
         )}
       </h4>
       {signals.length === 0 ? (
-        <p className="text-[10px] text-[var(--color-text-muted)]">Nothing to read here.</p>
+        <p className="text-[10px] text-[var(--color-text-muted)]">{tr("Nothing to read here.")}</p>
       ) : (
         // Keyed by position as well as label: two venues on two hosts can
         // render the same label, and a duplicate key drops a row silently.
@@ -74,11 +76,12 @@ function Group({ title, signals }: { title: string; signals: Signal[] }) {
  * rendering of it.
  */
 export function FleetDiagnostics({ groups }: { groups: readonly SignalGroup[] }) {
+  const tr = useTranslation();
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 overflow-y-auto">
       <p className="text-[10px] leading-snug text-[var(--color-text-muted)]">
-        Signals, not logs. A reading this view could not take is drawn as{" "}
-        <span className="italic">unknown</span> and never as ok.
+        {tr("Signals, not logs. A reading this view could not take is drawn as")}{" "}
+        <span className="italic">{tr("unknown")}</span> and never as ok.
       </p>
       {groups.map((group) => (
         <Group key={group.title} title={group.title} signals={group.signals} />

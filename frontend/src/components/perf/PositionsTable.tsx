@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMemo } from "react";
 
 import { formatCurrencyPnl, formatCurrencyVolume, pnlColor } from "@/lib/formatters";
@@ -41,6 +42,7 @@ export function PositionsTable({
   currencySymbol: string;
   showController: boolean;
 }) {
+  const tr = useTranslation();
   const extraColumns = useMemo(() => positionExtraColumns(rows), [rows]);
 
   return (
@@ -49,21 +51,21 @@ export function PositionsTable({
         <table className="w-full text-[11px]">
           <thead>
             <tr className="border-y border-[var(--color-border)]/60 bg-[var(--color-bg)] text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-              {showController && <th className="px-3 py-1.5 text-left font-medium">Controller</th>}
-              <th className="px-3 py-1.5 text-left font-medium">Connector</th>
-              <th className="px-3 py-1.5 text-left font-medium">Pair</th>
-              <th className="px-3 py-1.5 text-left font-medium">Side</th>
-              <th className="px-3 py-1.5 text-right font-medium">Amount</th>
-              <th className="px-3 py-1.5 text-right font-medium">Breakeven</th>
-              <th className="px-3 py-1.5 text-right font-medium" title="Amount x breakeven price">
-                Notional
+              {showController && <th className="px-3 py-1.5 text-left font-medium">{tr("Controller")}</th>}
+              <th className="px-3 py-1.5 text-left font-medium">{tr("Connector")}</th>
+              <th className="px-3 py-1.5 text-left font-medium">{tr("Pair")}</th>
+              <th className="px-3 py-1.5 text-left font-medium">{tr("Side")}</th>
+              <th className="px-3 py-1.5 text-right font-medium">{tr("Amount")}</th>
+              <th className="px-3 py-1.5 text-right font-medium">{tr("Breakeven")}</th>
+              <th className="px-3 py-1.5 text-right font-medium" title={tr("Amount x breakeven price")}>
+                {tr("Notional")}
               </th>
               {extraColumns.map((k) => (
                 <th key={k} className="px-3 py-1.5 text-right font-medium">{k}</th>
               ))}
-              <th className="px-3 py-1.5 text-right font-medium">Realized</th>
-              <th className="px-3 py-1.5 text-right font-medium">Unrealized</th>
-              <th className="px-3 py-1.5 text-right font-medium">Volume</th>
+              <th className="px-3 py-1.5 text-right font-medium">{tr("Realized")}</th>
+              <th className="px-3 py-1.5 text-right font-medium">{tr("Unrealized")}</th>
+              <th className="px-3 py-1.5 text-right font-medium">{tr("Volume")}</th>
             </tr>
           </thead>
           <tbody>

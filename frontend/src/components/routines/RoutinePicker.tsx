@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Brain, ChevronDown, ChevronUp, Search, Zap } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
@@ -60,6 +61,7 @@ export function RoutinePicker({
   /** Step buttons beside the trigger, for the reader who is not on a keyboard. */
   arrows?: boolean;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   // State, not a ref: the portalled panel only gets coordinates once a render
   // has handed it the resolved trigger element.
@@ -145,11 +147,11 @@ export function RoutinePicker({
         setOpen((v) => !v);
       }}
       onKeyDown={onTriggerKey}
-      aria-label="Routine"
+      aria-label={tr("Routine")}
       aria-haspopup="listbox"
       aria-expanded={open}
       title={
-        active ? `${active.name} — ↑/↓ for the next routine` : "Pick a routine"
+        active ? `${active.name} — ↑/↓ for the next routine` : tr("Pick a routine")
       }
       className={`flex items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-left transition-colors hover:border-[var(--color-primary)]/40 hover:bg-[var(--color-surface-hover)] focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]/40 ${
         dock ? "w-full" : "min-w-0 max-w-[260px] flex-1"
@@ -161,7 +163,7 @@ export function RoutinePicker({
         <Zap className="h-3 w-3 shrink-0 text-[var(--color-text-muted)]" />
       )}
       <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-[var(--color-text)]">
-        {active ? formatRoutineName(active.name) : "Pick a routine"}
+        {active ? tr(formatRoutineName(active.name)) : tr("Pick a routine")}
       </span>
       {active && active.report_count > 0 && (
         <span className="shrink-0 text-[9px] text-[var(--color-text-muted)]/70">
@@ -177,8 +179,8 @@ export function RoutinePicker({
       <select
         value={scope}
         onChange={(e) => onScopeChange(e.target.value)}
-        aria-label="Routine scope"
-        title="Whose routines this list shows"
+        aria-label={tr("Routine scope")}
+        title={tr("Whose routines this list shows")}
         className={`w-full cursor-pointer appearance-none rounded-md border py-1 pl-2 pr-6 text-[10px] font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)]/40 ${
           scope === "all" || scope === "condor" || scope === "routine"
             ? "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
@@ -212,7 +214,7 @@ export function RoutinePicker({
         type="button"
         onClick={() => step(delta)}
         disabled={!target}
-        aria-label={up ? "Previous routine" : "Next routine"}
+        aria-label={up ? tr("Previous routine") : tr("Next routine")}
         title={
           target
             ? `${up ? "Previous" : "Next"}: ${formatRoutineName(target.name)}`
@@ -267,7 +269,7 @@ export function RoutinePicker({
           </div>
           {matches.length === 0 ? (
             <p className="px-3 py-3 text-[11px] text-[var(--color-text-muted)]">
-              No routine matches.
+              {tr("No routine matches.")}
             </p>
           ) : (
             matches.map((r) => {
@@ -300,7 +302,7 @@ export function RoutinePicker({
                           : "text-[var(--color-text)]"
                       }`}
                     >
-                      {formatRoutineName(r.name)}
+                      {tr(formatRoutineName(r.name))}
                     </span>
                     {running.has(r.name) && (
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_4px_theme(colors.emerald.400)]" />
@@ -314,7 +316,7 @@ export function RoutinePicker({
                   <span className="block truncate pl-4 text-[10px] text-[var(--color-text-muted)]/70">
                     {/* Only a mixed list has to say whose routine this is. */}
                     {rowOwner && scope === "all" ? `${rowOwner} · ` : ""}
-                    {r.description}
+                    {tr(r.description)}
                   </span>
                 </button>
               );

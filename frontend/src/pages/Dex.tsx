@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -49,6 +50,7 @@ const ADDRESS_RE = /^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/;
  * pins the chart, the stats and both executors to that exact pool.
  */
 export function Dex() {
+  const tr = useTranslation();
   const { server } = useServer();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -349,8 +351,7 @@ export function Dex() {
       <div>
         <h1 className="text-lg font-semibold">DEX</h1>
         <p className="text-sm text-[var(--color-text-muted)]">
-          Pools Condor trades through Gateway. Open one to chart it, swap in it
-          and provide liquidity to it.
+          {tr("Pools Condor trades through Gateway. Open one to chart it, swap in it and provide liquidity to it.")}
         </p>
       </div>
 
@@ -402,7 +403,7 @@ export function Dex() {
               </span>
             </span>
             <span className="flex items-center gap-1 text-xs text-[var(--color-primary)]">
-              Open pool
+              {tr("Open pool")}
               <ArrowRight className="h-3 w-3" />
             </span>
           </button>

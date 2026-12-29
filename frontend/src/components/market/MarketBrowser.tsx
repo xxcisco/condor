@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUp, Loader2, Search, Star, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -60,6 +61,7 @@ export function MarketBrowser({
   onPick,
   onClose,
 }: MarketBrowserProps) {
+  const tr = useTranslation();
   const [search, setSearch] = useState("");
   const [quote, setQuote] = useState(ALL_QUOTES);
   const [sortKey, setSortKey] = useState<SortKey>("usd_volume");
@@ -259,7 +261,7 @@ export function MarketBrowser({
   return (
     <div
       role="dialog"
-      aria-label="Browse markets"
+      aria-label={tr("Browse markets")}
       onKeyDown={handleKeyDown}
       className="fixed inset-0 z-50 flex w-full md:absolute md:inset-auto md:left-0 md:top-0 md:z-40 md:max-w-3xl md:max-h-[min(34rem,70vh)] md:rounded-br-lg md:border-b md:border-r border-[var(--color-border)] bg-[var(--color-bg)] shadow-lg"
     >
@@ -307,11 +309,11 @@ export function MarketBrowser({
                 setQuote(e.target.value);
                 setActiveIndex(0);
               }}
-              aria-label="Filter by quote asset"
-              title="Filter by quote asset"
+              aria-label={tr("Filter by quote asset")}
+              title={tr("Filter by quote asset")}
               className="shrink-0 rounded border border-[var(--color-border)] bg-[var(--color-bg)] px-1.5 py-1 text-[11px] text-[var(--color-text)] focus:outline-none"
             >
-              <option value={ALL_QUOTES}>All quotes</option>
+              <option value={ALL_QUOTES}>{tr("All quotes")}</option>
               {quotes.map((q) => (
                 <option key={q} value={q}>
                   {q}
@@ -326,7 +328,7 @@ export function MarketBrowser({
               setActiveIndex(0);
             }}
             aria-pressed={favoritesOnly}
-            title="Show starred markets only"
+            title={tr("Show starred markets only")}
             className={`flex shrink-0 items-center gap-1 rounded border px-2 py-1 text-[11px] transition-colors ${
               favoritesOnly
                 ? "border-[var(--color-yellow)] text-[var(--color-yellow)]"
@@ -334,7 +336,7 @@ export function MarketBrowser({
             }`}
           >
             <Star className={`h-3 w-3 ${favoritesOnly ? "fill-current" : ""}`} />
-            Starred
+            {tr("Starred")}
           </button>
 
           {isFetching && (
@@ -343,8 +345,8 @@ export function MarketBrowser({
 
           <button
             onClick={onClose}
-            title="Close (Esc)"
-            aria-label="Close market browser"
+            title={tr("Close (Esc)")}
+            aria-label={tr("Close market browser")}
             className="shrink-0 rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
           >
             <X className="h-4 w-4" />
@@ -358,19 +360,19 @@ export function MarketBrowser({
             onClick={() => toggleSort("trading_pair")}
             className="flex items-center gap-1 hover:text-[var(--color-text)]"
           >
-            Pair {sortIcon("trading_pair")}
+            {tr("Pair")} {sortIcon("trading_pair")}
           </button>
           <button
             onClick={() => toggleSort("price")}
             className="flex items-center justify-end gap-1 hover:text-[var(--color-text)]"
           >
-            Price {sortIcon("price")}
+            {tr("Price")} {sortIcon("price")}
           </button>
           <button
             onClick={() => toggleSort("usd_volume")}
             className="flex items-center justify-end gap-1 hover:text-[var(--color-text)]"
           >
-            24h Vol {sortIcon("usd_volume")}
+            {tr("24h Vol")} {sortIcon("usd_volume")}
           </button>
           <button
             onClick={() => toggleSort("change_pct")}
@@ -385,16 +387,16 @@ export function MarketBrowser({
         <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto">
           {isLoading ? (
             <p className="px-3 py-8 text-center text-xs text-[var(--color-text-muted)]">
-              Loading markets...
+              {tr("Loading markets...")}
             </p>
           ) : visible.length === 0 ? (
             <div className="flex flex-col items-center gap-2 px-3 py-8 text-center text-xs text-[var(--color-text-muted)]">
               <p>
                 {tickers.length === 0
-                  ? "No ticker data for this venue"
+                  ? tr("No ticker data for this venue")
                   : favoritesOnly
-                    ? "No starred markets on this venue"
-                    : "No markets match the search"}
+                    ? tr("No starred markets on this venue")
+                    : tr("No markets match the search")}
               </p>
               {/* A token that is not listed on any order-book venue may well
                   trade in an on-chain pool — the other half of trading in
@@ -406,7 +408,7 @@ export function MarketBrowser({
                   onClick={onClose}
                   className="inline-flex items-center gap-1 font-medium text-[var(--color-primary)] hover:underline"
                 >
-                  Looking for an on-chain token? Browse DEX pools
+                  {tr("Looking for an on-chain token? Browse DEX pools")}
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               )}
@@ -488,7 +490,7 @@ export function MarketBrowser({
 
         {/* Footer: how many of how many */}
         <div className="border-t border-[var(--color-border)] px-3 py-1.5 text-center text-[10px] text-[var(--color-text-muted)]">
-          Showing {visible.length.toLocaleString()} of {rows.length.toLocaleString()}
+          {tr("Showing")} {visible.length.toLocaleString()} of {rows.length.toLocaleString()}
           {rows.length > MAX_ROWS && " — refine your search"}
         </div>
       </div>

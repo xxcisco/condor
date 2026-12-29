@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -46,6 +47,7 @@ export function DelegationSheet({
   task: Delegation | DelegationListing;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const isConsult = (task.kind ?? "delegate") === "consult";
   // Follow the task: while it runs there is no result yet, so the transcript
   // *is* the view. Once it is finished the answer is what the task was for, and
@@ -102,7 +104,7 @@ export function DelegationSheet({
       ) : (
         <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
           <Loader2 className="h-3 w-3 animate-spin" />
-          Loading result…
+          {tr("Loading result…")}
         </div>
       )}
     </WorkspaceSheet>

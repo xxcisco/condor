@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2, RotateCcw, Save } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
@@ -67,6 +68,7 @@ export function StrategyConfigEditor({
    */
   confirmDiff?: boolean;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
 
   // Memoized so typing does not re-run `yaml.dump`, and so a refetch that
@@ -152,7 +154,7 @@ export function StrategyConfigEditor({
             onClick={() => edit(originalYaml)}
             className="flex items-center gap-1 text-[11px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
           >
-            <RotateCcw className="h-3 w-3" /> Reset
+            <RotateCcw className="h-3 w-3" /> {tr("Reset")}
           </button>
         )}
         <button
@@ -171,10 +173,10 @@ export function StrategyConfigEditor({
             <Save className="h-3.5 w-3.5" />
           )}
           {saveMutation.isPending
-            ? "Saving..."
+            ? tr("Saving...")
             : diffMutation.isPending
-              ? "Comparing..."
-              : "Save"}
+              ? tr("Comparing...")
+              : tr("Save")}
         </button>
       </div>
 
@@ -188,7 +190,7 @@ export function StrategyConfigEditor({
         >
           {pendingDiff.length === 0 ? (
             <p className="text-[var(--color-text-muted)]">
-              Nothing a save would change.
+              {tr("Nothing a save would change.")}
             </p>
           ) : (
             <ul className="space-y-0.5 font-mono text-[var(--color-text)]">
@@ -206,14 +208,14 @@ export function StrategyConfigEditor({
               }}
               className="rounded-md bg-[var(--color-primary-fill)] px-2.5 py-1 text-[11px] font-semibold text-[var(--on-primary)]"
             >
-              Confirm
+              {tr("Confirm")}
             </button>
             <button
               type="button"
               onClick={() => setPendingDiff(null)}
               className="text-[11px] text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
             >
-              Cancel
+              {tr("Cancel")}
             </button>
           </div>
         </div>
@@ -241,7 +243,7 @@ export function StrategyConfigEditor({
         >
           {saveMutation.error instanceof Error
             ? saveMutation.error.message
-            : "Save failed"}
+            : tr("Save failed")}
         </div>
       )}
 
@@ -253,7 +255,7 @@ export function StrategyConfigEditor({
         >
           {diffMutation.error instanceof Error
             ? diffMutation.error.message
-            : "Could not compare the change"}
+            : tr("Could not compare the change")}
         </div>
       )}
 

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ChevronDown } from "lucide-react";
 
 import {
@@ -63,6 +64,7 @@ export function LoopBar({
   /** The live engine, when there is one — the cadence and the countdown. */
   instance: RunningInstance | null;
 }) {
+  const tr = useTranslation();
   const live = !!run && isLiveRun(run);
   // One clock for the bar, alive only while a run is. A `Date.now()` here would
   // be a render-phase read of a moving value, and on a bar that only re-renders
@@ -86,7 +88,7 @@ export function LoopBar({
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-[var(--color-border)] px-4 py-1.5 text-xs">
       {strategies.length > 0 && (
         <Picker
-          label="Loop"
+          label={tr("Loop")}
           value={sslug ?? ""}
           onChange={onSelectStrategy}
           options={strategies.map((s) => ({ value: s.slug, label: s.name }))}
@@ -95,7 +97,7 @@ export function LoopBar({
 
       {run && (
         <Picker
-          label="Run"
+          label={tr("Run")}
           value={run.run_id}
           onChange={onSelectRun}
           options={runs.map((r) => ({
@@ -133,7 +135,7 @@ export function LoopBar({
         <>
           <span className="opacity-40">·</span>
           <span className="font-mono text-[var(--color-text-muted)]">
-            every {countdown(instance.frequency_sec)}
+            {tr("every")} {countdown(instance.frequency_sec)}
           </span>
         </>
       )}

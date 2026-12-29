@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Layers, Server } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -56,6 +57,7 @@ export function AgentFleet({
   /** The run the loop bar has selected, which is what the fleet is narrowed to. */
   run: AgentRunRow | null;
 }) {
+  const tr = useTranslation();
   const { server: ambient, setServer } = useServer();
   const [searchParams] = useSearchParams();
   const population = parsePopulation(searchParams.get("population"));
@@ -110,8 +112,7 @@ export function AgentFleet({
   if (!server) {
     return (
       <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-        This agent has no server pinned, and no server is selected — so there is no
-        fleet to read. Pin one from the header above.
+        {tr("This agent has no server pinned, and no server is selected — so there is no fleet to read. Pin one from the header above.")}
       </p>
     );
   }
@@ -119,7 +120,7 @@ export function AgentFleet({
   if (fleet.error) {
     return (
       <p className="py-8 text-center text-sm text-[var(--color-red)]">
-        {fleet.error instanceof Error ? fleet.error.message : "Failed to read the fleet."}
+        {fleet.error instanceof Error ? fleet.error.message : tr("Failed to read the fleet.")}
       </p>
     );
   }
@@ -128,16 +129,16 @@ export function AgentFleet({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-b border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-[11px] text-[var(--color-text-muted)]">
         <span className="tabular-nums">
-          Showing {counts.mine.toLocaleString()} of {counts.total.toLocaleString()}{" "}
-          {counts.total === 1 ? "controller" : "controllers"} — {ownerRowLabel(fleet.owners, runKey)}
+          {tr("Showing")} {counts.mine.toLocaleString()} of {counts.total.toLocaleString()}{" "}
+          {counts.total === 1 ? tr("controller") : tr("controllers")} — {ownerRowLabel(fleet.owners, runKey)}
           &apos;s
         </span>
         <Link
           to={`/bots?scope=${encodeURIComponent(rootScope)}`}
           className="inline-flex items-center gap-1 text-[var(--color-text-muted)] underline-offset-2 transition-colors hover:text-[var(--color-primary)] hover:underline"
-          title="The same records, beside everything else that is trading"
+          title={tr("The same records, beside everything else that is trading")}
         >
-          <Layers className="h-3 w-3" /> the whole fleet
+          <Layers className="h-3 w-3" /> {tr("the whole fleet")}
         </Link>
         {/* An agent whose bots run somewhere else has a fleet — it is just not
             on the server the rest of the app is pointed at. Say which, and
@@ -152,7 +153,7 @@ export function AgentFleet({
               onClick={() => setServer(serverName)}
               className="rounded border border-[var(--color-border)] px-1.5 py-0.5 text-[10px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]"
             >
-              switch
+              {tr("switch")}
             </button>
           </span>
         )}

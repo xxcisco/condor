@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 
@@ -97,6 +98,7 @@ export function DockRoutines({
   /** Where a row asks to be read: the dock owns the pane (see {@link ContextDock}). */
   onLibraryChange?: (focus: LibraryFocus) => void;
 }) {
+  const tr = useTranslation();
   // Only fetched while the section is open — the dock renders children behind
   // its own collapse, so this query starts with the first expand.
   const { data: reportData } = useQuery({
@@ -142,7 +144,7 @@ export function DockRoutines({
     <>
       {runs.length === 0 ? (
         <p className="px-3 py-2 text-[11px] text-[var(--color-text-muted)]">
-          {agentSlug ? "This agent has no routine runs." : "No routine runs yet."}
+          {agentSlug ? tr("This agent has no routine runs.") : tr("No routine runs yet.")}
         </p>
       ) : (
         <div className="space-y-px">
@@ -175,7 +177,7 @@ export function DockRoutines({
         </div>
       )}
       {/* The routines page: the whole library, its schedules and reports. */}
-      <DockOpenLink to="/routines" label="Open routines" />
+      <DockOpenLink to="/routines" label={tr("Open routines")} />
     </>
   );
 }
@@ -308,6 +310,7 @@ export function RoutineLibrarySheet({
   runContext?: RoutineRunContext;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   const navigate = useNavigate();
 
   /**
@@ -341,7 +344,7 @@ export function RoutineLibrarySheet({
           ? formatRoutineName(library.source)
           : agentName
             ? `Every routine ${agentName} can run`
-            : "Routines"
+            : tr("Routines")
       }
       header={
         <RoutinePicker

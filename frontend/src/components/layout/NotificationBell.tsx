@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, Bot, Loader2, Terminal, Trash2, Workflow, Zap } from "lucide-react";
@@ -45,6 +46,7 @@ function preview(text: string): string {
  * catches up even when the socket is gone.
  */
 export function NotificationBell() {
+  const tr = useTranslation();
   const { token } = useAuth();
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -151,7 +153,7 @@ export function NotificationBell() {
         aria-expanded={open}
         aria-haspopup="menu"
         className="relative rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-accent)]"
-        title={unread > 0 ? `${unread} unread notification(s)` : "Notifications"}
+        title={unread > 0 ? tr("{count} unread notification(s)", { count: unread }) : tr("Notifications")}
       >
         <Bell className="h-4 w-4" />
         {unread > 0 && (
@@ -171,50 +173,50 @@ export function NotificationBell() {
       >
         <div className="flex items-center justify-between px-3 py-1.5">
           <span className="text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-            Notifications
+            {tr("Notifications")}
           </span>
           {items.length > 0 &&
             (confirmingClear ? (
               <span className="flex items-center gap-2 text-[10px]">
-                <span className="text-[var(--color-text-muted)]">Clear all?</span>
+                <span className="text-[var(--color-text-muted)]">{tr("Clear all?")}</span>
                 <button
                   onClick={() => clearAll.mutate()}
                   disabled={clearAll.isPending}
                   className="flex items-center gap-1 font-medium text-[var(--color-red)] hover:underline disabled:opacity-50"
-                  title="Permanently delete all notifications"
+                  title={tr("Permanently delete all notifications")}
                 >
                   {clearAll.isPending && <Loader2 className="h-3 w-3 animate-spin" />}
-                  Clear
+                  {tr("Clear")}
                 </button>
                 <button
                   onClick={cancelClear}
                   disabled={clearAll.isPending}
                   className="text-[var(--color-text-muted)] hover:text-[var(--color-accent)]"
                 >
-                  Cancel
+                  {tr("Cancel")}
                 </button>
               </span>
             ) : (
               <button
                 onClick={() => setConfirmingClear(true)}
                 className="flex items-center gap-1 text-[10px] text-[var(--color-text-muted)] hover:text-[var(--color-accent)]"
-                title="Clear all notifications"
+                title={tr("Clear all notifications")}
               >
                 <Trash2 className="h-3 w-3" />
-                Clear all
+                {tr("Clear all")}
               </button>
             ))}
         </div>
 
         {clearAll.isError && (
           <div role="alert" className="px-3 pb-1.5 text-[10px] text-[var(--color-red)]">
-            Couldn't clear notifications. Try again.
+            {tr("Couldn't clear notifications. Try again.")}
           </div>
         )}
 
         {items.length === 0 && (
           <div className="px-3 py-6 text-center text-xs text-[var(--color-text-muted)]">
-            Nothing yet. Finished tasks show up here.
+            {tr("Nothing yet. Finished tasks show up here.")}
           </div>
         )}
 

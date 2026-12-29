@@ -1,8 +1,14 @@
+import { useTranslation } from "@/lib/i18n";
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
 import { SERVER_KEY } from "@/lib/auth";
 import { areaForRoute, buildDiagnostics } from "@/lib/diagnostics";
 import { openIssueDraft } from "@/lib/github-issue";
+
+function LocalizedText({ text }: { text: string }) {
+  const tr = useTranslation();
+  return <>{tr(text)}</>;
+}
 
 function isChunkLoadError(error: Error): boolean {
   const msg = error.message || "";
@@ -96,10 +102,10 @@ export class ErrorBoundary extends Component<Props, State> {
         <div className="flex h-full items-center justify-center">
           <div className="w-full max-w-md rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-center">
             <h2 className="mb-2 text-lg font-semibold text-[var(--color-red)]">
-              Something went wrong
+              <LocalizedText text="Something went wrong" />
             </h2>
             <p className="mb-4 text-sm text-[var(--color-text-muted)]">
-              {this.state.error?.message || "An unexpected error occurred."}
+              <LocalizedText text={this.state.error?.message || "An unexpected error occurred."} />
             </p>
             <button
               onClick={() => {
@@ -111,14 +117,14 @@ export class ErrorBoundary extends Component<Props, State> {
               }}
               className="rounded-md bg-[var(--color-primary-fill)] px-4 py-2 text-sm font-medium text-[var(--on-primary)] transition-colors hover:opacity-90"
             >
-              {this.state.error && isChunkLoadError(this.state.error) ? "Reload" : "Try Again"}
+              <LocalizedText text={this.state.error && isChunkLoadError(this.state.error) ? "Reload" : "Try Again"} />
             </button>
             {this.state.error && !isChunkLoadError(this.state.error) && (
               <button
                 onClick={this.reportCrash}
                 className="ml-2 rounded-md border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
               >
-                Report this
+                <LocalizedText text="Report this" />
               </button>
             )}
           </div>

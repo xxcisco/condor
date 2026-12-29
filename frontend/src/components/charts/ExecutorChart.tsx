@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -133,6 +134,7 @@ export function ExecutorChart({
   onSnapshotClick,
   onSnapshotHover,
 }: ExecutorChartProps) {
+  const tr = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
@@ -720,13 +722,13 @@ export function ExecutorChart({
         </p>
         <div className="flex items-center gap-2">
           {isLoading && (
-            <span className="text-[10px] text-[var(--color-text-muted)]">Loading...</span>
+            <span className="text-[10px] text-[var(--color-text-muted)]">{tr("Loading...")}</span>
           )}
           {isError && (
-            <span className="text-[10px] text-red-400">Failed to load candles</span>
+            <span className="text-[10px] text-red-400">{tr("Failed to load candles")}</span>
           )}
           {!isLoading && !isError && candles && candles.length === 0 && (
-            <span className="text-[10px] text-[var(--color-text-muted)]">No candle data</span>
+            <span className="text-[10px] text-[var(--color-text-muted)]">{tr("No candle data")}</span>
           )}
           {overlays.length > 1 && (
             <span className="text-[10px] text-[var(--color-text-muted)]">
@@ -736,7 +738,7 @@ export function ExecutorChart({
           <button
             onClick={toggleFullscreen}
             className="p-0.5 rounded hover:bg-[var(--color-surface-hover)] transition-colors text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-            title={fullscreen ? "Exit fullscreen (Esc)" : "Fullscreen"}
+            title={fullscreen ? tr("Exit fullscreen (Esc)") : tr("Fullscreen")}
           >
             {fullscreen ? (
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

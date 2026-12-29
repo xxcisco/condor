@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ExternalLink } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -118,6 +119,7 @@ export function AgentPanel({
   /** Draw in the stacked layout's lower slot instead of the pane (see `WorkspaceSheet`). */
   slot?: "main" | "below";
 }) {
+  const tr = useTranslation();
   const reportDirty = useRef(onDirtyChange);
   useEffect(() => {
     reportDirty.current = onDirtyChange;
@@ -144,7 +146,7 @@ export function AgentPanel({
             title={`Open ${name}'s workspace — its runs, what it deployed and what it made`}
             className="flex shrink-0 items-center gap-1 rounded border border-[var(--color-border)] px-2 py-1 text-[11px] text-[var(--color-text-muted)] transition-colors hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]"
           >
-            <ExternalLink className="h-3.5 w-3.5" /> Workspace
+            <ExternalLink className="h-3.5 w-3.5" /> {tr("Workspace")}
           </Link>
           {wiring}
         </div>

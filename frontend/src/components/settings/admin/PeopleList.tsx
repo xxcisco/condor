@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2, Search } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -49,6 +50,7 @@ export function PeopleList({
   /** Deep link from a server card: open this person's panel on arrival. */
   initialUserId?: number;
 }) {
+  const tr = useTranslation();
   const pendingCount = people.filter((p) => p.role === "pending").length;
   const [filter, setFilter] = useState<Filter | null>(null);
   const [search, setSearch] = useState("");
@@ -74,8 +76,8 @@ export function PeopleList({
   const tabs: { key: Filter; label: string }[] = [
     { key: "all", label: `All ${people.length}` },
     { key: "pending", label: `Pending ${pendingCount}` },
-    { key: "blocked", label: "Blocked" },
-    { key: "no-access", label: "No access" },
+    { key: "blocked", label: tr("Blocked") },
+    { key: "no-access", label: tr("No access") },
   ];
 
   if (isLoading) {
@@ -94,8 +96,8 @@ export function PeopleList({
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="name, @handle or id"
-            aria-label="Search people"
+            placeholder={tr("name, @handle or id")}
+            aria-label={tr("Search people")}
             className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] py-1.5 pl-8 pr-3 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-primary)] focus:outline-none"
           />
         </div>
@@ -120,7 +122,7 @@ export function PeopleList({
 
       {shown.length === 0 ? (
         <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-          {people.length === 0 ? "No one is registered yet." : "Nobody matches."}
+          {people.length === 0 ? tr("No one is registered yet.") : tr("Nobody matches.")}
         </p>
       ) : (
         <div className="space-y-2">

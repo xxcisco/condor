@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
 
@@ -75,6 +76,7 @@ export function SessionExecutors({
    */
   chartsOnly?: boolean;
 }) {
+  const tr = useTranslation();
   // REST data (fallback + historical executors)
   const { data: sessionDetail } = useQuery({
     queryKey: ["strategy-session-executors", slug, sslug, sessionNum],
@@ -197,8 +199,8 @@ export function SessionExecutors({
     return (
       <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-xs leading-relaxed text-[var(--color-text-muted)]">
         {botMode
-          ? "No open positions right now. This session trades through bots, whose per-trade rows stay inside each bot instance's own database and never reach the executor table — the realized figures above come from the controllers' performance history instead."
-          : "No executors for this session."}
+          ? tr("No open positions right now. This session trades through bots, whose per-trade rows stay inside each bot instance's own database and never reach the executor table — the realized figures above come from the controllers' performance history instead.")
+          : tr("No executors for this session.")}
       </p>
     );
   }

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -32,6 +33,7 @@ export function MemoryEditor({
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const tr = useTranslation();
   const [name, setName] = useState(existing?.name ?? "");
   const [description, setDescription] = useState(existing?.description ?? "");
   const [type, setType] = useState(existing?.type ?? "fact");
@@ -62,7 +64,7 @@ export function MemoryEditor({
 
   return (
     <EditorShell
-      title={existing ? `Editing ${existing.name}` : "New memory"}
+      title={existing ? `Editing ${existing.name}` : tr("New memory")}
       canSave={canSave}
       isPending={save.isPending}
       error={save.error}
@@ -71,23 +73,23 @@ export function MemoryEditor({
     >
       {!existing && (
         <Field
-          label="Name"
+          label={tr("Name")}
           value={name}
           onChange={touch(setName)}
           placeholder="e.g. favourite-pair"
-          hint="Slugified — writing an existing name overwrites that memory."
+          hint={tr("Slugified — writing an existing name overwrites that memory.")}
           mono
         />
       )}
       <Field
-        label="Description"
+        label={tr("Description")}
         value={description}
         onChange={touch(setDescription)}
-        placeholder="One line — this is what the agent scans to decide it is relevant"
+        placeholder={tr("One line — this is what the agent scans to decide it is relevant")}
       />
       <div>
         <label className="mb-1 block text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-          Type
+          {tr("Type")}
         </label>
         <select
           value={type}
@@ -103,12 +105,12 @@ export function MemoryEditor({
       </div>
       <div>
         <label className="mb-1 block text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-          Body
+          {tr("Body")}
         </label>
         <BodyArea
           value={body}
           onChange={touch(setBody)}
-          placeholder="The fact itself."
+          placeholder={tr("The fact itself.")}
         />
       </div>
     </EditorShell>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -114,6 +115,7 @@ export const ChatRail = memo(function ChatRail({
   /** A chat was deleted from the rail; whatever still holds it on screen lets go. */
   onDeletedConversation?: (id: string) => void;
 }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(readOpen);
 
   // The agent a row's menu asked to delete, held here rather than in the row:
@@ -182,14 +184,14 @@ export const ChatRail = memo(function ChatRail({
         <button
           onClick={() => toggle(true)}
           className="rounded p-1 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-          title="Show agents and conversations"
+          title={tr("Show agents and conversations")}
         >
           <PanelLeftOpen className="h-4 w-4" />
         </button>
         <button
           onClick={onNew}
           className="rounded p-1 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-          title="New chat"
+          title={tr("New chat")}
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -198,7 +200,7 @@ export const ChatRail = memo(function ChatRail({
             that must not cost the only way in. */}
         <Link
           to="/hub"
-          title="Botcamp Hub — install published agents, or publish your own"
+          title={tr("Botcamp Hub — install published agents, or publish your own")}
           aria-current={hubActive ? "page" : undefined}
           className={`rounded p-1 transition-colors hover:bg-[var(--color-surface-hover)] ${
             hubActive
@@ -237,7 +239,7 @@ export const ChatRail = memo(function ChatRail({
         <button
           onClick={() => toggle(false)}
           className="hidden rounded p-1 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] md:block"
-          title="Collapse"
+          title={tr("Collapse")}
         >
           <PanelLeftClose className="h-3.5 w-3.5" />
         </button>
@@ -256,7 +258,7 @@ export const ChatRail = memo(function ChatRail({
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-fill)] text-[var(--on-primary)]">
             <Plus className="h-3.5 w-3.5" />
           </span>
-          New chat
+          {tr("New chat")}
         </button>
       </div>
 
@@ -326,7 +328,7 @@ export const ChatRail = memo(function ChatRail({
                     ? onTalk(talkSlug, isCondor ? null : agent)
                     : undefined // an empty archive: nothing to open
               }
-              newTitle={`New chat with ${name}`}
+              newTitle={tr("New chat with {name}", { name })}
               onNew={agent ? () => onTalk(talkSlug, isCondor ? null : agent, true) : undefined}
               slug={!isCondor && agent ? slug : undefined}
               running={live}
@@ -346,7 +348,7 @@ export const ChatRail = memo(function ChatRail({
       <div className="mt-auto border-t border-[var(--color-border)] p-2">
         <Link
           to="/hub"
-          title="Botcamp Hub — install published agents, or publish your own"
+          title={tr("Botcamp Hub — install published agents, or publish your own")}
           aria-current={hubActive ? "page" : undefined}
           onClick={onClose}
           className={`group flex w-full items-center gap-2.5 rounded-md border px-2.5 py-2 text-left transition-colors ${
@@ -375,7 +377,7 @@ export const ChatRail = memo(function ChatRail({
               Agent Hub
             </span>
             <span className="block truncate text-[10px] text-[var(--color-text-muted)]">
-              Browse and publish agents
+              {tr("Browse and publish agents")}
             </span>
           </span>
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)] transition-transform group-hover:translate-x-0.5" />
@@ -403,11 +405,11 @@ export const ChatRail = memo(function ChatRail({
           setPendingDelete(null);
         }}
       >
-        Delete{" "}
+        {tr("Delete")}{" "}
         <strong className="text-[var(--color-text)]">
           {pendingDelete?.name}
         </strong>
-        , its loops and your chats with it? This cannot be undone.
+        {tr(", its loops and your chats with it? This cannot be undone.")}
       </ConfirmDialog>
     </aside>
   );
@@ -438,6 +440,7 @@ function LiveStrip({
   agents: AgentSummary[];
   runningTasks: number;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   // State, not a ref: the portalled panel only gets coordinates once a render
   // has handed it the resolved trigger element.
@@ -463,11 +466,11 @@ function LiveStrip({
         <Link
           to={EXECUTION_PATH}
           className={rowClass}
-          title="See every agent and what it last did"
+          title={tr("See every agent and what it last did")}
         >
           {icon}
           <span className="min-w-0 flex-1 truncate">
-            Nothing looping{tasks}
+            {tr("Nothing looping")}{tasks}
           </span>
           <ArrowUpRight className="h-3 w-3 shrink-0" />
         </Link>
@@ -479,7 +482,7 @@ function LiveStrip({
         >
           {icon}
           <span className="min-w-0 flex-1 truncate">
-            {agents[0].name} live{tasks}
+            {agents[0].name} {tr("live")}{tasks}
           </span>
           <ArrowUpRight className="h-3 w-3 shrink-0" />
         </Link>
@@ -490,11 +493,11 @@ function LiveStrip({
           className={rowClass}
           aria-expanded={open}
           aria-haspopup="listbox"
-          title="Open a running agent's loops"
+          title={tr("Open a running agent's loops")}
         >
           {icon}
           <span className="min-w-0 flex-1 truncate">
-            {agents.length} live{tasks}
+            {agents.length} {tr("live")}{tasks}
           </span>
           <ChevronDown className="h-3 w-3 shrink-0" />
         </button>
@@ -532,7 +535,7 @@ function LiveStrip({
           onClick={() => setOpen(false)}
           className="mt-0.5 flex items-center gap-2 border-t border-[var(--color-border)] px-2.5 py-1.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
         >
-          <span className="min-w-0 flex-1 truncate">The whole fleet</span>
+          <span className="min-w-0 flex-1 truncate">{tr("The whole fleet")}</span>
           <ArrowUpRight className="h-3 w-3 shrink-0" />
         </Link>
       </AnchoredMenu>
@@ -582,6 +585,7 @@ function RailRow({
   running?: boolean;
   onDelete?: () => void;
 }) {
+  const tr = useTranslation();
   return (
     // The row and its hover actions are siblings, not one button with
     // buttons inside: the actions float over the row's end (count, chevron)
@@ -602,9 +606,9 @@ function RailRow({
         {live && (
           <span
             className="shrink-0 rounded-md border border-[var(--color-green)]/30 bg-[var(--color-green)]/10 px-1.5 py-px text-2xs font-medium text-[var(--color-green)]"
-            title="Loop running"
+            title={tr("Loop running")}
           >
-            Live
+            {tr("Live")}
           </span>
         )}
         {isNew && (
@@ -612,22 +616,22 @@ function RailRow({
           // clicked (`ChatRail`'s `markSeen`).
           <span
             className="shrink-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-px text-2xs font-medium text-[var(--color-text-muted)]"
-            title="Cloned from Botcamp — not opened yet"
+            title={tr("Cloned from Botcamp — not opened yet")}
           >
-            New
+            {tr("New")}
           </span>
         )}
         {attention === "waiting" ? (
           <AlertTriangle
             className="h-3.5 w-3.5 shrink-0 text-[var(--color-yellow)]"
-            aria-label="A chat is waiting for your approval"
+            aria-label={tr("A chat is waiting for your approval")}
           >
-            <title>A chat is waiting for your approval</title>
+            <title>{tr("A chat is waiting for your approval")}</title>
           </AlertTriangle>
         ) : attention === "busy" ? (
           <Loader2
             className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--color-primary)]"
-            aria-label="Answering"
+            aria-label={tr("Answering")}
           />
         ) : null}
         {!!count && (
@@ -702,6 +706,7 @@ function RowMenu({
   running?: boolean;
   onDelete: () => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
 
@@ -761,13 +766,13 @@ function RowMenu({
             onClick={() => setOpen(false)}
             className="flex items-center gap-2 px-2.5 py-1.5 text-xs text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
           >
-            <span className="min-w-0 flex-1 truncate">Open workspace</span>
+            <span className="min-w-0 flex-1 truncate">{tr("Open workspace")}</span>
             <ArrowUpRight className="h-3 w-3 shrink-0 text-[var(--color-text-muted)]" />
           </Link>
           <button
             role="menuitem"
             disabled={running}
-            title={running ? "Stop its loops before deleting" : undefined}
+            title={running ? tr("Stop its loops before deleting") : undefined}
             onClick={() => {
               setOpen(false);
               onDelete();
@@ -776,7 +781,7 @@ function RowMenu({
           >
             <Trash2 className="h-3 w-3 shrink-0" />
             <span className="min-w-0 flex-1 truncate">
-              {running ? "Delete — stop its loops first" : "Delete…"}
+              {running ? tr("Delete — stop its loops first") : tr("Delete…")}
             </span>
           </button>
         </div>

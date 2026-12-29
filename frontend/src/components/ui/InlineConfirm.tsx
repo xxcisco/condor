@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Check, Loader2, Trash2, X } from "lucide-react";
 
 /**
@@ -44,6 +45,7 @@ export function InlineConfirm({
   cancelLabel = "Cancel delete",
   size = "sm",
 }: InlineConfirmProps) {
+  const tr = useTranslation();
   const icon = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
 
   if (!confirming) {
@@ -51,8 +53,8 @@ export function InlineConfirm({
       <button
         onClick={onRequest}
         disabled={disabled}
-        title={triggerLabel}
-        aria-label={triggerLabel}
+        title={tr(triggerLabel)}
+        aria-label={tr(triggerLabel)}
         className="shrink-0 rounded p-1.5 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-red)]/10 hover:text-[var(--color-red)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[var(--color-text-muted)]"
       >
         <Trash2 className={icon} />
@@ -65,8 +67,8 @@ export function InlineConfirm({
       <button
         onClick={onConfirm}
         disabled={pending}
-        title={confirmLabel}
-        aria-label={confirmLabel}
+        title={tr(confirmLabel)}
+        aria-label={tr(confirmLabel)}
         className="rounded p-1.5 text-[var(--color-red)] hover:bg-[var(--color-red)]/10 disabled:opacity-50"
       >
         {pending ? (
@@ -77,8 +79,8 @@ export function InlineConfirm({
       </button>
       <button
         onClick={onCancel}
-        title={cancelLabel}
-        aria-label={cancelLabel}
+        title={tr(cancelLabel)}
+        aria-label={tr(cancelLabel)}
         className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
       >
         <X className={icon} />

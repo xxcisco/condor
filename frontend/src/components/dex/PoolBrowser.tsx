@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   ChevronDown,
   ChevronLeft,
@@ -106,6 +107,7 @@ export function PoolBrowser({
   hasMore,
   onPageChange,
 }: Props) {
+  const tr = useTranslation();
   const navigate = useNavigate();
   const { toggle, isFavorite } = useDexFavorites();
   const [sortKey, setSortKey] = useState<SortKey>("reserve_usd");
@@ -146,7 +148,7 @@ export function PoolBrowser({
   const pager =
     !hasMore && page <= 1 ? null : (
       <div className="flex items-center justify-between border-t border-[var(--color-border)] px-4 py-2 text-xs text-[var(--color-text-muted)]">
-        <span>Page {page}</span>
+        <span>{tr("Page")} {page}</span>
         <div className="flex items-center gap-1">
           <button
             onClick={() => onPageChange(page - 1)}
@@ -154,14 +156,14 @@ export function PoolBrowser({
             className="flex items-center gap-1 rounded-md border border-[var(--color-border)] px-2 py-1 transition-colors hover:bg-[var(--color-surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="h-3 w-3" />
-            Prev
+            {tr("Prev")}
           </button>
           <button
             onClick={() => onPageChange(page + 1)}
             disabled={!hasMore}
             className="flex items-center gap-1 rounded-md border border-[var(--color-border)] px-2 py-1 transition-colors hover:bg-[var(--color-surface-hover)] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Next
+            {tr("Next")}
             <ChevronRight className="h-3 w-3" />
           </button>
         </div>
@@ -171,7 +173,7 @@ export function PoolBrowser({
   if (isLoading) {
     return (
       <div className="px-4 py-10 text-center text-sm text-[var(--color-text-muted)]">
-        Loading pools…
+        {tr("Loading pools…")}
       </div>
     );
   }
@@ -195,7 +197,7 @@ export function PoolBrowser({
             <tr className="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
               <th className="w-8 px-2 py-3" />
               <SortTh
-                label="Pair"
+                label={tr("Pair")}
                 col="name"
                 sortKey={sortKey}
                 sortDir={sortDir}
@@ -209,7 +211,7 @@ export function PoolBrowser({
                 onSort={handleSort}
               />
               <SortTh
-                label="TVL"
+                label={tr("TVL")}
                 col="reserve_usd"
                 sortKey={sortKey}
                 sortDir={sortDir}
@@ -217,7 +219,7 @@ export function PoolBrowser({
                 align="right"
               />
               <SortTh
-                label="Vol 24h"
+                label={tr("Vol 24h")}
                 col="volume_24h"
                 sortKey={sortKey}
                 sortDir={sortDir}
@@ -225,7 +227,7 @@ export function PoolBrowser({
                 align="right"
               />
               <SortTh
-                label="24h"
+                label={tr("24h")}
                 col="price_change_24h"
                 sortKey={sortKey}
                 sortDir={sortDir}
@@ -237,25 +239,25 @@ export function PoolBrowser({
                   {/* Meteora's `apr` is the day's fees over TVL, not an annual
                       rate — labelling it APR next to a 170% APY reads as broken. */}
                   <SortTh
-                    label="Fee/TVL"
+                    label={tr("Fee/TVL")}
                     col="apr"
                     sortKey={sortKey}
                     sortDir={sortDir}
                     onSort={handleSort}
                     align="right"
-                    title="Last 24h of fees over TVL. A ~ marks a figure derived from volume and the fee tier because the connector reports none."
+                    title={tr("Last 24h of fees over TVL. A ~ marks a figure derived from volume and the fee tier because the connector reports none.")}
                   />
                   <SortTh
-                    label="APY"
+                    label={tr("APY")}
                     col="apy"
                     sortKey={sortKey}
                     sortDir={sortDir}
                     onSort={handleSort}
                     align="right"
-                    title="Annualized yield. A ~ marks a figure derived from volume and the fee tier because the connector reports none."
+                    title={tr("Annualized yield. A ~ marks a figure derived from volume and the fee tier because the connector reports none.")}
                   />
                   <th className="px-4 py-3 text-right text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-                    Bin
+                    {tr("Bin")}
                   </th>
                 </>
               )}
@@ -282,7 +284,7 @@ export function PoolBrowser({
                   title={
                     p.tradable
                       ? undefined
-                      : "Gateway has no connector for this chain"
+                      : tr("Gateway has no connector for this chain")
                   }
                   className={`border-b border-[var(--color-border)] transition-colors ${
                     p.tradable
@@ -297,7 +299,7 @@ export function PoolBrowser({
                         toggle({ network: poolNetwork, address: p.address });
                       }}
                       title={
-                        starred ? "Remove from favorites" : "Add to favorites"
+                        starred ? tr("Remove from favorites") : tr("Add to favorites")
                       }
                       className="flex items-center justify-center p-1 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
                     >
@@ -314,7 +316,7 @@ export function PoolBrowser({
                     {poolLabel(p)}
                     {!p.tradable && (
                       <span className="ml-2 text-[10px] font-normal text-[var(--color-text-muted)]">
-                        not on Gateway
+                        {tr("not on Gateway")}
                       </span>
                     )}
                   </td>
@@ -366,7 +368,7 @@ export function PoolBrowser({
                       </span>
                     ) : (
                       <span className="text-[10px] text-[var(--color-text-muted)]">
-                        swap only
+                        {tr("swap only")}
                       </span>
                     )}
                   </td>

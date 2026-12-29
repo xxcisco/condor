@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
@@ -181,6 +182,7 @@ function readStack(): StackPick | null {
 }
 
 export function AgentChatTab() {
+  const tr = useTranslation();
   const chat = useChat();
   const { server } = useServer();
   // Its id is half the session key a run from the dock's library carries.
@@ -814,7 +816,7 @@ export function AgentChatTab() {
   const keepsBelowDraft = () =>
     !belowDirty ||
     stack?.bottom !== "agent" ||
-    window.confirm("The lower Agent panel has unsaved changes. Discard them?");
+    window.confirm(tr("The lower Agent panel has unsaved changes. Discard them?"));
 
   /**
    * The layout picker's view of the row: what fills the wide pane, what fills
@@ -1111,7 +1113,7 @@ export function AgentChatTab() {
               <button
                 onClick={() => setRailOpen((v) => !v)}
                 className="rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] md:hidden"
-                title={railOpen ? "Hide conversations" : "Show conversations"}
+                title={railOpen ? tr("Hide conversations") : tr("Show conversations")}
               >
                 {railOpen ? (
                   <PanelLeftClose className="h-4 w-4" />
@@ -1474,7 +1476,7 @@ export function AgentChatTab() {
               items: [
                 {
                   id: "agent",
-                  label: "Agent",
+                  label: tr("Agent"),
                   Icon: Bot,
                   // What the pane opens is the agent's seven Being sections
                   // again (FEAT-118) — what it *is*. What it did is a click
@@ -1540,6 +1542,7 @@ function Hero({
   onAsk: (text: string, files?: File[]) => void;
   onPickBrain: (selection: BrainSelection) => void;
 }) {
+  const tr = useTranslation();
   const starters = useStarters(
     agent?.slug || "",
     agent ? AGENT_STARTERS : CONDOR_STARTERS,
@@ -1551,7 +1554,7 @@ function Hero({
     <div className="flex flex-1 flex-col items-center justify-center px-2">
       <div className="w-full max-w-xl">
         <h2 className="text-center text-xl font-semibold text-[var(--color-text)]">
-          Ask {agent?.name || "Condor"}
+          {tr("Ask")} {agent?.name || "Condor"}
         </h2>
         <p className="mt-1 text-center text-sm text-[var(--color-text-muted)]">
           {agent?.description ||

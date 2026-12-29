@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { GROUPING_PRESETS, formatGrouping, type GroupAxis } from "@/lib/perf-grouping";
 
 /**
@@ -27,11 +28,12 @@ export function GroupByPicker({
   grouping: readonly GroupAxis[];
   onChange: (axes: readonly GroupAxis[]) => void;
 }) {
+  const tr = useTranslation();
   const current = formatGrouping(grouping);
   return (
     <div
       role="group"
-      aria-label="Group by"
+      aria-label={tr("Group by")}
       className="flex gap-0.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] p-0.5"
     >
       {GROUPING_PRESETS.map((preset) => {
@@ -42,14 +44,14 @@ export function GroupByPicker({
             type="button"
             onClick={() => onChange(preset.axes)}
             aria-pressed={active}
-            title={preset.hint}
+            title={tr(preset.hint)}
             className={`flex-1 rounded px-1 py-1 text-[10px] font-medium transition-colors ${
               active
                 ? "bg-[var(--color-primary-fill)]/15 text-[var(--color-primary)]"
                 : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
             }`}
           >
-            {preset.label}
+            {tr(preset.label)}
           </button>
         );
       })}

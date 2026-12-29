@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Loader2 } from "lucide-react";
 
 import type { AdminPerson } from "@/lib/admin-api";
@@ -26,6 +27,7 @@ export function ServerAccessGrid({
   pendingServer: string | null;
   error?: string;
 }) {
+  const tr = useTranslation();
   const approved = person.role === "user" || person.is_admin;
   const reason = !person.known
     ? "This id holds access but has no user record. It can only be revoked."
@@ -36,7 +38,7 @@ export function ServerAccessGrid({
   if (person.servers.length === 0) {
     return (
       <p className="text-xs text-[var(--color-text-muted)]">
-        No servers are registered yet.
+        {tr("No servers are registered yet.")}
       </p>
     );
   }
@@ -65,11 +67,11 @@ export function ServerAccessGrid({
 
             {grant.implicit ? (
               <span className="shrink-0 text-xs text-[var(--color-text-muted)]">
-                all servers · by role
+                {tr("all servers · by role")}
               </span>
             ) : owned ? (
               <span className="shrink-0 text-xs text-[var(--color-text-muted)]">
-                owner
+                {tr("owner")}
               </span>
             ) : (
               <div className="flex shrink-0 items-center gap-1">

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, Check, ChevronDown, Loader2, Plus, Send, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -28,6 +29,7 @@ function TagsInput({
   hint?: string;
   validate?: (v: string) => boolean;
 }) {
+  const tr = useTranslation();
   const [draft, setDraft] = useState("");
   const [error, setError] = useState(false);
 
@@ -81,7 +83,7 @@ function TagsInput({
             }
           }}
           onBlur={commit}
-          placeholder={values.length === 0 ? placeholder : "Add another…"}
+          placeholder={values.length === 0 ? placeholder : tr("Add another…")}
           className="min-w-[140px] flex-1 bg-transparent px-1 py-0.5 text-sm text-[var(--color-text)] focus:outline-none"
         />
         <button
@@ -89,10 +91,10 @@ function TagsInput({
           onClick={commit}
           disabled={!draft.trim()}
           className="flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-semibold text-[var(--color-primary)] hover:bg-[var(--color-surface-hover)] disabled:opacity-40"
-          title="Add"
+          title={tr("Add")}
         >
           <Plus className="h-3 w-3" />
-          Add
+          {tr("Add")}
         </button>
       </div>
       {hint && (
@@ -103,6 +105,7 @@ function TagsInput({
 }
 
 function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
+  const tr = useTranslation();
   return (
     <button
       type="button"
@@ -113,12 +116,13 @@ function Toggle({ on, onClick }: { on: boolean; onClick: () => void }) {
           : "bg-[var(--color-surface-hover)] text-[var(--color-text-muted)]"
       }`}
     >
-      {on ? "ON" : "OFF"}
+      {on ? tr("ON") : tr("OFF")}
     </button>
   );
 }
 
 function HooksForm({ routineName }: { routineName: string }) {
+  const tr = useTranslation();
   const qc = useQueryClient();
   const [hooks, setHooks] = useState<RoutineHooks>(EMPTY);
 
@@ -142,7 +146,7 @@ function HooksForm({ routineName }: { routineName: string }) {
   return (
     <div className="space-y-4">
       <p className="text-[11px] text-[var(--color-text-muted)]">
-        Send the report to these Telegram chats after the routine runs.
+        {tr("Send the report to these Telegram chats after the routine runs.")}
       </p>
 
       {/* Telegram */}
@@ -165,15 +169,15 @@ function HooksForm({ routineName }: { routineName: string }) {
         <TagsInput
           values={hooks.telegram.chat_ids}
           onChange={(v) => setHooks((h) => ({ ...h, telegram: { ...h.telegram, chat_ids: v } }))}
-          placeholder="-1001234567890 (group) or user id"
-          hint="Add multiple chats — press Enter, comma, or Add after each id."
+          placeholder={tr("-1001234567890 (group) or user id")}
+          hint={tr("Add multiple chats — press Enter, comma, or Add after each id.")}
           validate={(v) => /^-?\d+$/.test(v)}
         />
       </div>
 
       {/* Trigger + Save (compact row) */}
       <div className="space-y-1.5">
-        <span className="text-xs font-medium text-[var(--color-text)]">Send when</span>
+        <span className="text-xs font-medium text-[var(--color-text)]">{tr("Send when")}</span>
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
             <select
@@ -183,9 +187,9 @@ function HooksForm({ routineName }: { routineName: string }) {
               }
               className="w-full appearance-none rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 pr-8 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
             >
-              <option value="success">On success only</option>
-              <option value="always">Always (success or error)</option>
-              <option value="failure">On error only</option>
+              <option value="success">{tr("On success only")}</option>
+              <option value="always">{tr("Always (success or error)")}</option>
+              <option value="failure">{tr("On error only")}</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--color-text-muted)]" />
           </div>
@@ -200,7 +204,7 @@ function HooksForm({ routineName }: { routineName: string }) {
             ) : saveMutation.isSuccess ? (
               <Check className="h-3.5 w-3.5" />
             ) : null}
-            Save
+            {tr("Save")}
           </button>
         </div>
         {saveMutation.isError && (
@@ -214,6 +218,7 @@ function HooksForm({ routineName }: { routineName: string }) {
 }
 
 export function RoutineHooksPanel({ routineName, collapsible = true }: Props) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
 
   if (!collapsible) {
@@ -229,7 +234,7 @@ export function RoutineHooksPanel({ routineName, collapsible = true }: Props) {
       >
         <Bell className="h-3.5 w-3.5 text-[var(--color-text-muted)]" />
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          Notifications
+          {tr("Notifications")}
         </span>
         <ChevronDown
           className={`ml-auto h-4 w-4 text-[var(--color-text-muted)] transition-transform ${open ? "rotate-180" : ""}`}

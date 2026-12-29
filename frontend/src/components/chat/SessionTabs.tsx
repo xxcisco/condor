@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   AlertTriangle,
   Bot,
@@ -202,6 +203,7 @@ function NewChatTab({
   agents: AgentSummary[];
   onNew: (slug: string, agent: AgentSummary | null) => void;
 }) {
+  const tr = useTranslation();
   const [open, setOpen] = useState(false);
   // State, not a ref: the portalled panel only gets coordinates once a render
   // has handed it the resolved trigger element.
@@ -222,8 +224,8 @@ function NewChatTab({
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="New chat"
-        title="New chat"
+        aria-label={tr("New chat")}
+        title={tr("New chat")}
         className={`flex shrink-0 items-center self-center rounded p-1 transition-colors ${
           open
             ? "bg-[var(--color-surface-hover)] text-[var(--color-text)]"
@@ -243,7 +245,7 @@ function NewChatTab({
         className="flex w-[236px] flex-col py-0.5"
       >
         <div className="px-2.5 pb-1 pt-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-          New chat with
+          {tr("New chat with")}
         </div>
         <NewChatOption
           label={condor?.name || "Condor"}
@@ -282,6 +284,7 @@ function NewChatOption({
   live?: boolean;
   onClick: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <button
       role="menuitem"
@@ -294,7 +297,7 @@ function NewChatOption({
       {live && (
         <span
           className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
-          title="Loop running"
+          title={tr("Loop running")}
         />
       )}
     </button>
@@ -331,6 +334,7 @@ function SessionTab({
   onClick: () => void;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   // The tab answers one question: *who* you are talking to. The model and the
   // server belong to the agent panel, one click away on the rail's Agent tile,
   // so neither is restated here. An unbound chat is "Condor" — the same word
@@ -396,13 +400,13 @@ function SessionTab({
       {needsApproval && (
         <AlertTriangle
           className="h-3 w-3 shrink-0 text-[var(--color-yellow)]"
-          aria-label="Waiting for your approval"
+          aria-label={tr("Waiting for your approval")}
         />
       )}
       <span
         role="button"
         tabIndex={0}
-        aria-label="Close session"
+        aria-label={tr("Close session")}
         onClick={(e) => {
           e.stopPropagation();
           onClose();
@@ -414,7 +418,7 @@ function SessionTab({
             onClose();
           }
         }}
-        title="Close this chat (the conversation stays in the list)"
+        title={tr("Close this chat (the conversation stays in the list)")}
         // Always shown on the tab you are in; on the others, on hover — a
         // close that only exists under the pointer read as "these never go".
         className={`ml-0.5 rounded p-0.5 transition-opacity hover:bg-[var(--color-surface-hover)] group-hover:opacity-100 focus-visible:opacity-100 group-focus-within:opacity-100 ${

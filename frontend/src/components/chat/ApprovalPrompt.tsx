@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Hand } from "lucide-react";
 
@@ -51,6 +52,7 @@ export function ApprovalPrompt({
   request: PermissionRequest;
   onResolve: (requestId: string, approved: boolean) => void;
 }) {
+  const tr = useTranslation();
   const secondsLeft = useSecondsLeft(request.deadline);
   const expired = secondsLeft === 0;
   const args =
@@ -61,7 +63,7 @@ export function ApprovalPrompt({
   return (
     <section
       role="region"
-      aria-label="Approval needed"
+      aria-label={tr("Approval needed")}
       aria-live="assertive"
       className="mb-2 overflow-hidden rounded-lg border-2 border-[var(--color-primary)] bg-[var(--color-surface)] shadow-lg"
     >
@@ -74,12 +76,12 @@ export function ApprovalPrompt({
         )}
         <Hand className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />
         <p className="min-w-0 flex-1 text-sm font-semibold text-[var(--color-text)]">
-          {expired ? "Approval timed out" : "Paused — waiting for your approval"}
+          {expired ? tr("Approval timed out") : tr("Paused — waiting for your approval")}
         </p>
         {secondsLeft !== null && !expired && (
           <span
             className="shrink-0 font-mono text-xs tabular-nums text-[var(--color-text-muted)]"
-            title="Denied automatically when this runs out"
+            title={tr("Denied automatically when this runs out")}
           >
             {mmss(secondsLeft)}
           </span>
@@ -88,7 +90,7 @@ export function ApprovalPrompt({
 
       <div className="space-y-2 px-3 py-2.5">
         <p className="text-xs text-[var(--color-text-muted)]">
-          {request.origin ? `${request.origin} wants to run:` : "The agent wants to run:"}
+          {request.origin ? `${request.origin} wants to run:` : tr("The agent wants to run:")}
         </p>
         <p className="text-sm font-medium text-[var(--color-text)]">{request.summary}</p>
         {request.detail && (
@@ -117,13 +119,13 @@ export function ApprovalPrompt({
         {expired ? (
           <>
             <p className="min-w-0 flex-1 text-xs text-[var(--color-text-muted)]">
-              Nobody answered in time, so it was not run.
+              {tr("Nobody answered in time, so it was not run.")}
             </p>
             <button
               onClick={() => onResolve(request.request_id, false)}
               className="rounded-md border border-[var(--color-border)] px-3 py-1.5 text-sm font-medium text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
             >
-              Dismiss
+              {tr("Dismiss")}
             </button>
           </>
         ) : (
@@ -132,17 +134,16 @@ export function ApprovalPrompt({
               onClick={() => onResolve(request.request_id, true)}
               className="rounded-md bg-[var(--color-primary-fill)] px-4 py-1.5 text-sm font-semibold text-[var(--on-primary)] hover:bg-[var(--color-primary-hover)]"
             >
-              Allow
+              {tr("Allow")}
             </button>
             <button
               onClick={() => onResolve(request.request_id, false)}
               className="rounded-md border border-[var(--color-border)] px-4 py-1.5 text-sm font-medium text-[var(--color-text)] hover:border-[var(--color-red)] hover:text-[var(--color-red)]"
             >
-              Deny
+              {tr("Deny")}
             </button>
             <p className="min-w-0 flex-1 text-[11px] leading-snug text-[var(--color-text-muted)]">
-              Nothing runs until you choose. A chat reply is not an answer —
-              sending one cancels this call.
+              {tr("Nothing runs until you choose. A chat reply is not an answer — sending one cancels this call.")}
             </p>
           </>
         )}

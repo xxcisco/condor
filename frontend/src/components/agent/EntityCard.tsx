@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ChevronRight, FlaskConical, Trash2, type LucideIcon } from "lucide-react";
 
 import { deriveAgentStatus } from "@/components/agent/agentStatus";
@@ -57,6 +58,7 @@ export function EntityCard({
   onClick: () => void;
   onDelete: () => void;
 }) {
+  const tr = useTranslation();
   const status = deriveAgentStatus(entity);
   const isLive = status === "running";
   // The loop the card is a summary of. A card that says "running" and nothing
@@ -118,12 +120,12 @@ export function EntityCard({
 
         <div className="grid grid-cols-4 gap-2 border-t border-[var(--color-border)]/50 pt-3">
           <Fact
-            label="Last tick"
+            label={tr("Last tick")}
             value={lastTickAt > 0 ? `${formatAge(lastTickAt)} ago` : "\u2014"}
           />
-          <Fact label="Ticks" value={String(ticks)} />
+          <Fact label={tr("Ticks")} value={String(ticks)} />
           <Fact
-            label="Next tick"
+            label={tr("Next tick")}
             // An overdue tick is named as overdue rather than printed as a
             // negative countdown — the same call the pulse and the fleet band
             // both make.
@@ -137,7 +139,7 @@ export function EntityCard({
             sub={live ? `every ${countdown(live.frequency_sec)}` : undefined}
           />
           <Fact
-            label="Runs"
+            label={tr("Runs")}
             value={String(entity.session_count)}
             chip={
               entity.experiment_count ? (
@@ -146,7 +148,7 @@ export function EntityCard({
                   title={`${entity.experiment_count} dry run${entity.experiment_count === 1 ? "" : "s"} / single ticks`}
                 >
                   <FlaskConical className="h-2.5 w-2.5" />
-                  {entity.experiment_count} dry
+                  {entity.experiment_count} {tr("dry")}
                 </span>
               ) : undefined
             }
@@ -155,7 +157,7 @@ export function EntityCard({
       </div>
 
       <div className="flex items-center justify-end border-t border-[var(--color-border)]/30 px-4 py-2 text-[var(--color-text-muted)] opacity-0 transition-opacity group-hover:opacity-100">
-        <span className="text-[11px]">Open</span>
+        <span className="text-[11px]">{tr("Open")}</span>
         <ChevronRight className="h-3.5 w-3.5" />
       </div>
     </button>

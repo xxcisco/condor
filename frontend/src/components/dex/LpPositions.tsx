@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -20,6 +21,7 @@ import { formatPnl, formatUsd, pnlColor } from "@/lib/formatters";
  * every visit to the pool browser is a permanent cost for an occasional feature.
  */
 export function LpPositions({ server }: { server: string }) {
+  const tr = useTranslation();
   const navigate = useNavigate();
   const { positions, label, dexId } = useLpPositions(server);
 
@@ -29,7 +31,7 @@ export function LpPositions({ server }: { server: string }) {
     <div className="overflow-hidden rounded-lg border border-[var(--color-border)]">
       <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2">
         <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-          Your LP positions
+          {tr("Your LP positions")}
         </span>
         <span className="text-xs text-[var(--color-text-muted)]">
           {positions.length}
@@ -74,7 +76,7 @@ export function LpPositions({ server }: { server: string }) {
 
               {pos.feesQuote !== null && (
                 <div className="text-[10px] text-[var(--color-text-muted)]">
-                  {feeAmount(pos.feesQuote)} fees
+                  {feeAmount(pos.feesQuote)} {tr("fees")}
                 </div>
               )}
             </button>

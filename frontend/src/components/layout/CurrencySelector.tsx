@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ChevronDown, DollarSign } from "lucide-react";
 import { useCallback, useState } from "react";
 
@@ -10,6 +11,7 @@ import {
 } from "@/hooks/useDisplayCurrency";
 
 export function CurrencySelector() {
+  const tr = useTranslation();
   const { currency, setCurrency } = useDisplayCurrency();
   const [open, setOpen] = useState(false);
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
@@ -23,7 +25,7 @@ export function CurrencySelector() {
         aria-expanded={open}
         aria-haspopup="listbox"
         className="flex items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-2 py-1.5 text-sm hover:bg-[var(--color-surface-hover)] transition-colors"
-        title="Display currency"
+        title={tr("Display currency")}
       >
         <DollarSign className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]" />
         <span className="text-xs font-medium">{currency}</span>
@@ -40,7 +42,7 @@ export function CurrencySelector() {
         className="min-w-[140px] py-1"
       >
         <div className="px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-          Display Currency
+          {tr("Display Currency")}
         </div>
         {CURRENCY_OPTIONS.map((c: DisplayCurrency) => (
           <button

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Star } from "lucide-react";
 
 import { useMarketFavorites } from "@/lib/marketFavorites";
@@ -22,6 +23,7 @@ export function StarMarketButton({
   connector,
   pair,
 }: StarMarketButtonProps) {
+  const tr = useTranslation();
   const { toggle, isFavorite } = useMarketFavorites(server);
 
   if (!pair) return null;
@@ -33,7 +35,7 @@ export function StarMarketButton({
       onClick={() => toggle({ connector, pair })}
       aria-pressed={starred}
       aria-label={`${starred ? "Unstar" : "Star"} ${pair}`}
-      title={starred ? "Remove from favourites" : "Add to favourites"}
+      title={starred ? tr("Remove from favourites") : tr("Add to favourites")}
       className={`flex items-center py-2.5 pl-1 pr-3 transition-colors hover:bg-[var(--color-surface-hover)] ${
         starred
           ? "text-[var(--color-yellow)]"

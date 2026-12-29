@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 /**
  * What a chart's box says when there is no chart in it.
  *
@@ -22,6 +23,7 @@ export function ChartState({
   height?: number;
   className?: string;
 }) {
+  const tr = useTranslation();
   return (
     <div
       data-chart-state={kind}
@@ -44,7 +46,7 @@ export function ChartState({
           onClick={onRetry}
           className="rounded border border-[var(--color-border)] px-2 py-0.5 text-[11px] text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
         >
-          Retry
+          {tr("Retry")}
         </button>
       )}
     </div>

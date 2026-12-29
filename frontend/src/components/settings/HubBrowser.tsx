@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
 import {
   BadgeCheck,
@@ -152,6 +153,7 @@ export function HubBrowser({
    *  mountable on its own, the way its tests already mount it. */
   onOpenAgent?: (slug: string, text?: string) => void;
 }) {
+  const tr = useTranslation();
   const [slug, setSlug] = useState("");
   const [looked, setLooked] = useState("");
   const [bySlug, setBySlug] = useState(false);
@@ -198,11 +200,10 @@ export function HubBrowser({
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="text-xs font-bold text-[var(--color-text)]">
-                  Look up by slug
+                  {tr("Look up by slug")}
                 </h3>
                 <p className="mt-0.5 text-[11px] text-[var(--color-text-muted)]">
-                  Private agents aren't listed in the catalogue. Got the slug of
-                  one somebody shared? Ask Botcamp for it directly.
+                  {tr("Private agents aren't listed in the catalogue. Got the slug of one somebody shared? Ask Botcamp for it directly.")}
                 </p>
               </div>
               <button
@@ -210,7 +211,7 @@ export function HubBrowser({
                   setBySlug(false);
                   lookup.reset();
                 }}
-                aria-label="Close slug lookup"
+                aria-label={tr("Close slug lookup")}
                 className="shrink-0 rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
               >
                 <X className="h-3.5 w-3.5" />
@@ -229,10 +230,10 @@ export function HubBrowser({
               className="flex items-center gap-2"
             >
               <input
-                aria-label="Botcamp agent slug"
+                aria-label={tr("Botcamp agent slug")}
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder="Agent slug, e.g. river_scalper"
+                placeholder={tr("Agent slug, e.g. river_scalper")}
                 className="w-64 rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
               />
               <button
@@ -241,13 +242,13 @@ export function HubBrowser({
                 className="flex items-center gap-1.5 rounded-md border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)] disabled:opacity-50"
               >
                 <Search className="h-3.5 w-3.5" />
-                Look up
+                {tr("Look up")}
               </button>
             </form>
 
             {lookup.isPending && (
               <p className="flex items-center gap-2 text-sm text-[var(--color-text-muted)]">
-                <Loader2 className="h-4 w-4 animate-spin" /> Asking Botcamp…
+                <Loader2 className="h-4 w-4 animate-spin" /> {tr("Asking Botcamp…")}
               </p>
             )}
 
@@ -266,7 +267,7 @@ export function HubBrowser({
                   onClick={() => lookup.mutate(looked)}
                   className="underline hover:text-[var(--color-text)]"
                 >
-                  Try again
+                  {tr("Try again")}
                 </button>
               </p>
             )}
@@ -302,7 +303,7 @@ export function HubBrowser({
             className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
           >
             <Search className="h-3.5 w-3.5" />
-            Look up a private agent by slug
+            {tr("Look up a private agent by slug")}
           </button>
         )}
       </div>
@@ -352,7 +353,7 @@ export function HubBrowser({
                   {chosen.trust.includes(". ") && (
                     <details className="mt-1">
                       <summary className="cursor-pointer text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
-                        Read the rest
+                        {tr("Read the rest")}
                       </summary>
                       <p className="mt-1">
                         {chosen.trust.split(". ").slice(1).join(". ")}
@@ -375,6 +376,7 @@ export function HubBrowser({
  * which agents exist.
  */
 function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
+  const tr = useTranslation();
   const [draft, setDraft] = useState("");
   const [query, setQuery] = useState("");
 
@@ -411,10 +413,10 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
           <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--color-text-muted)]" />
             <input
-              aria-label="Search Botcamp agents"
+              aria-label={tr("Search Botcamp agents")}
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Search published agents"
+              placeholder={tr("Search published agents")}
               className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] py-2 pl-8 pr-3 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
             />
           </div>
@@ -422,7 +424,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
             type="submit"
             className="shrink-0 rounded-md border border-[var(--color-border)] px-3 py-2 text-xs font-semibold text-[var(--color-text-muted)] hover:border-[var(--color-primary)]/50 hover:text-[var(--color-text)]"
           >
-            Search
+            {tr("Search")}
           </button>
         </form>
         {botcampUrl && (
@@ -433,7 +435,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
             data-hub-botcamp-link
             className="flex shrink-0 items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline"
           >
-            Browse all on Botcamp <ExternalLink className="h-3 w-3" />
+            {tr("Browse all on Botcamp")} <ExternalLink className="h-3 w-3" />
           </a>
         )}
       </div>
@@ -444,7 +446,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
       {query && (
         <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
           <span>
-            Matching <span className="text-[var(--color-text)]">"{query}"</span>
+            {tr("Matching")} <span className="text-[var(--color-text)]">"{query}"</span>
           </span>
           <button
             onClick={() => {
@@ -453,7 +455,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
             }}
             className="flex items-center gap-1 rounded border border-[var(--color-border)] px-1.5 py-0.5 hover:text-[var(--color-text)]"
           >
-            <X className="h-3 w-3" /> Clear
+            <X className="h-3 w-3" /> {tr("Clear")}
           </button>
         </div>
       )}
@@ -482,7 +484,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
             onClick={() => catalogue.refetch()}
             className="underline hover:text-[var(--color-text)]"
           >
-            Try again
+            {tr("Try again")}
           </button>
         </p>
       )}
@@ -494,7 +496,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
         >
           {query
             ? `No published agent matches "${query}".`
-            : "Nothing is published on Botcamp yet."}
+            : tr("Nothing is published on Botcamp yet.")}
         </p>
       )}
 
@@ -525,7 +527,7 @@ function Catalogue({ onReview }: { onReview: (chosen: Chosen) => void }) {
             disabled={catalogue.isFetchingNextPage}
             className="rounded-md border border-[var(--color-border)] px-4 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] hover:border-[var(--color-primary)]/50 hover:text-[var(--color-text)] disabled:opacity-50"
           >
-            {catalogue.isFetchingNextPage ? "Loading…" : "Show more"}
+            {catalogue.isFetchingNextPage ? tr("Loading…") : tr("Show more")}
           </button>
         </div>
       )}
@@ -560,6 +562,7 @@ function AgentCard({
   installable: boolean;
   onReview: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <li
       {...marker}
@@ -582,18 +585,18 @@ function AgentCard({
         <div className="flex shrink-0 flex-col items-end gap-1">
           {agent.validated && (
             <span
-              title="Approved by Botcamp's review"
+              title={tr("Approved by Botcamp's review")}
               className="flex items-center gap-0.5 rounded border border-[var(--color-primary)]/30 bg-[var(--color-primary-fill)]/10 px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-primary)]"
             >
-              <BadgeCheck className="h-3 w-3" /> Validated
+              <BadgeCheck className="h-3 w-3" /> {tr("Validated")}
             </span>
           )}
           {agent.members && (
             <span
-              title="Needs a Botcamp membership or unlock to pull"
+              title={tr("Needs a Botcamp membership or unlock to pull")}
               className="flex items-center gap-0.5 rounded border border-[var(--color-border)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-text-muted)]"
             >
-              <Lock className="h-3 w-3" /> Members
+              <Lock className="h-3 w-3" /> {tr("Members")}
             </span>
           )}
         </div>
@@ -613,7 +616,7 @@ function AgentCard({
               href={agent.pageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              title="Open this agent's page on Botcamp"
+              title={tr("Open this agent's page on Botcamp")}
               aria-label={`View ${agent.slug} on Botcamp`}
               className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-primary)]"
             >
@@ -625,15 +628,15 @@ function AgentCard({
               onClick={onReview}
               className="rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] transition-all hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]"
             >
-              Review
+              {tr("Review")}
             </button>
           ) : (
             <span
               data-hub-needs-connection
-              title="Ask an admin to connect this install to Botcamp — a seat's own reads have no token, and the hub refuses an agent lookup without one"
+              title={tr("Ask an admin to connect this install to Botcamp — a seat's own reads have no token, and the hub refuses an agent lookup without one")}
               className="flex items-center gap-1 rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-muted)] opacity-60"
             >
-              <Lock className="h-3.5 w-3.5" /> Needs connection
+              <Lock className="h-3.5 w-3.5" /> {tr("Needs connection")}
             </span>
           )}
         </span>
@@ -655,6 +658,7 @@ function ReviewModal({
   onClose: () => void;
   children: ReactNode;
 }) {
+  const tr = useTranslation();
   useEscapeKey(true, onClose);
   return (
     <div
@@ -679,7 +683,7 @@ function ReviewModal({
           </h2>
           <button
             onClick={onClose}
-            aria-label="Close review"
+            aria-label={tr("Close review")}
             className="rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
           >
             <X className="h-4 w-4" />

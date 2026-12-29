@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { FlaskConical } from "lucide-react";
 
 import { Fact, LastDeedLine } from "@/components/agent/EntityCard";
@@ -40,10 +41,11 @@ export function LoopsPanel({
   onOpenLoop: (agentSlug: string, strategySlug: string) => void;
   onClose: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <WorkspaceSheet
-      title="Loops"
-      subtitle="Every live tick loop, across every agent"
+      title={tr("Loops")}
+      subtitle={tr("Every live tick loop, across every agent")}
       onClose={onClose}
       fullscreen={false}
     >
@@ -80,6 +82,7 @@ export function LoopCardGrid({
    * whose server that is; the global panel says nothing more than the fact. */
   emptyLabel?: string;
 }) {
+  const tr = useTranslation();
   // Alive only while a loop is actually running: a panel showing only paused
   // loops, or none at all, costs no interval (`useSeconds`'s own contract).
   const nowMs = useSeconds(loops.some((o) => o.live.status === "running"));
@@ -88,7 +91,7 @@ export function LoopCardGrid({
   if (loops.length === 0) {
     return (
       <p className="text-[11px] text-[var(--color-text-muted)]">
-        {isLoading ? "Loading…" : emptyLabel}
+        {isLoading ? tr("Loading…") : emptyLabel}
       </p>
     );
   }
@@ -149,6 +152,7 @@ function LoopCard({
   nowMs: number;
   onOpen: () => void;
 }) {
+  const tr = useTranslation();
   const { live } = owner;
   const running = live.status === "running";
   const nowSec = nowMs / 1000;
@@ -217,9 +221,9 @@ function LoopCard({
       )}
 
       <div className="grid grid-cols-4 gap-2 border-t border-[var(--color-border)]/50 pt-2">
-        <Fact label="Ticks" value={String(live.tickCount)} />
+        <Fact label={tr("Ticks")} value={String(live.tickCount)} />
         <Fact
-          label="Next tick"
+          label={tr("Next tick")}
           value={
             due === null ? (
               "—"
@@ -235,11 +239,11 @@ function LoopCard({
           sub={`every ${countdown(live.frequencySec)}`}
         />
         <Fact
-          label="Last tick"
+          label={tr("Last tick")}
           value={live.lastTickAt > 0 ? formatRelativeTime(live.lastTickAt) : "—"}
         />
         <Fact
-          label="Runs"
+          label={tr("Runs")}
           // FEAT-123's own honest wording when the roster join misses: a
           // session number, not a fabricated run count.
           value={stats ? String(stats.sessionCount) : `Session ${live.sessionNum}`}
@@ -250,7 +254,7 @@ function LoopCard({
                 title={`${stats.experimentCount} dry run${stats.experimentCount === 1 ? "" : "s"} / single ticks`}
               >
                 <FlaskConical className="h-2.5 w-2.5" />
-                {stats.experimentCount} dry
+                {stats.experimentCount} {tr("dry")}
               </span>
             ) : undefined
           }

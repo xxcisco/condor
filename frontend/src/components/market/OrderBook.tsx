@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
@@ -29,6 +30,7 @@ function priceDecimals(levels: OrderBookLevel[]): number {
 }
 
 export function OrderBook({ server, connector, pair }: OrderBookProps) {
+  const tr = useTranslation();
   // REST initial fetch
   const { data } = useQuery<OrderBookResponse>({
     queryKey: ["order-book", server, connector, pair],
@@ -101,7 +103,7 @@ export function OrderBook({ server, connector, pair }: OrderBookProps) {
   if (!pair) {
     return (
       <div className="flex h-full items-center justify-center text-xs text-[var(--color-text-muted)]">
-        Select a pair
+        {tr("Select a pair")}
       </div>
     );
   }
@@ -111,20 +113,20 @@ export function OrderBook({ server, connector, pair }: OrderBookProps) {
       {/* Header */}
       <div className="border-b border-[var(--color-border)] px-3 py-2">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-          Order Book
+          {tr("Order Book")}
         </h3>
       </div>
 
       {/* Column headers */}
       <div className="grid grid-cols-3 gap-1 border-b border-[var(--color-border)] px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-        <span>Price</span>
-        <span className="text-right">Amount</span>
-        <span className="text-right">Total</span>
+        <span>{tr("Price")}</span>
+        <span className="text-right">{tr("Amount")}</span>
+        <span className="text-right">{tr("Total")}</span>
       </div>
 
       {!data ? (
         <div className="flex flex-1 items-center justify-center text-xs text-[var(--color-text-muted)]">
-          Loading...
+          {tr("Loading...")}
         </div>
       ) : (
         <div className="flex flex-col overflow-hidden">
@@ -149,7 +151,7 @@ export function OrderBook({ server, connector, pair }: OrderBookProps) {
               {spread.toFixed(pDecimals)}
             </span>
             <span className="text-[10px] text-[var(--color-text-muted)]">
-              {spreadPct.toFixed(3)}% spread
+              {spreadPct.toFixed(3)}{tr("% spread")}
             </span>
           </div>
 

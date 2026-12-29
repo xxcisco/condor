@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Bug, LogOut, Moon, Settings as SettingsIcon, Sun } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +18,7 @@ import { useAuth } from "@/lib/auth";
  * join it once that rollout lands (see the Default vs Advanced document).
  */
 export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
+  const tr = useTranslation();
   const { user, logout } = useAuth();
   const { theme, setTheme, colorblind, setColorblind } = useTheme();
   const navigate = useNavigate();
@@ -37,8 +39,8 @@ export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-haspopup="dialog"
-        aria-label="Account menu"
-        title="Account"
+        aria-label={tr("Account menu")}
+        title={tr("Account")}
         className="ml-1 flex h-7 w-7 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] text-xs font-semibold text-[var(--color-text)] transition-colors hover:border-[var(--color-primary)]"
       >
         {initial}
@@ -53,7 +55,7 @@ export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
         // checkbox alongside its buttons, and a menu role would promise
         // arrow-key navigation it does not have. Tab moves through it.
         role="dialog"
-        aria-label="Account"
+        aria-label={tr("Account")}
         className="w-60 py-1"
       >
         <div className="border-b border-[var(--color-border)] px-3 pb-2 pt-1.5">
@@ -65,21 +67,21 @@ export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
 
         <div className="space-y-2 border-b border-[var(--color-border)] px-3 py-2">
           <div className="text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)]">
-            Theme
+            {tr("Theme")}
           </div>
           <SegmentedControl<Theme>
             size="sm"
             fullWidth
-            aria-label="Theme"
+            aria-label={tr("Theme")}
             value={theme}
             onChange={setTheme}
             options={[
-              { value: "light", label: "Light", icon: <Sun /> },
-              { value: "dark", label: "Dark", icon: <Moon /> },
+              { value: "light", label: tr("Light"), icon: <Sun /> },
+              { value: "dark", label: tr("Dark"), icon: <Moon /> },
             ]}
           />
           <label className="flex cursor-pointer items-center justify-between gap-2 text-sm">
-            <span>Color-blind palette</span>
+            <span>{tr("Color-blind palette")}</span>
             <input
               type="checkbox"
               role="switch"
@@ -99,7 +101,7 @@ export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
             }}
           >
             <Bug className="h-4 w-4 text-[var(--color-text-muted)]" />
-            Report an issue
+            {tr("Report an issue")}
           </button>
           <button
             className={item}
@@ -109,7 +111,7 @@ export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
             }}
           >
             <SettingsIcon className="h-4 w-4 text-[var(--color-text-muted)]" />
-            Settings
+            {tr("Settings")}
           </button>
           <button
             className={item}
@@ -119,7 +121,7 @@ export function AccountMenu({ onReportIssue }: { onReportIssue: () => void }) {
             }}
           >
             <LogOut className="h-4 w-4 text-[var(--color-text-muted)]" />
-            Log out
+            {tr("Log out")}
           </button>
         </div>
       </AnchoredMenu>

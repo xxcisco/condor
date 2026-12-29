@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { privateKeyToAccount } from "viem/accounts";
@@ -36,6 +37,7 @@ export function ImportGatewayWallet({
   onBack: () => void;
   onDone: () => void;
 }) {
+  const tr = useTranslation();
   const [key, setKey] = useState("");
   const [setDefault, setSetDefault] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -85,7 +87,7 @@ export function ImportGatewayWallet({
     <div className="space-y-4">
       <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
         <p className="mb-1.5 text-xs font-medium text-[var(--color-text)]">
-          Where to find your private key
+          {tr("Where to find your private key")}
         </p>
         <ul className="space-y-1 text-xs text-[var(--color-text-muted)]">
           {EXPORT_INSTRUCTIONS[chain].map(({ wallet, steps }) => (
@@ -100,7 +102,7 @@ export function ImportGatewayWallet({
         <div className="flex items-start gap-2 rounded-lg border border-[var(--color-primary)]/30 bg-[var(--color-primary-fill)]/5 p-3 text-sm text-[var(--color-text)]">
           <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]" />
           <span>
-            Wallet imported into Gateway.
+            {tr("Wallet imported into Gateway.")}
             {importedAddress && (
               <span className="ml-1 break-all font-mono text-xs text-[var(--color-text-muted)]">
                 {importedAddress}
@@ -111,7 +113,7 @@ export function ImportGatewayWallet({
       ) : (
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs text-[var(--color-text-muted)]">Private key</label>
+            <label className="mb-1 block text-xs text-[var(--color-text-muted)]">{tr("Private key")}</label>
             <input
               type="password"
               // Browsers ignore autocomplete="off" on password fields; "new-password" is the value
@@ -125,20 +127,20 @@ export function ImportGatewayWallet({
               onChange={(e) => setKey(e.target.value)}
               disabled={saving}
               placeholder={
-                chain === "ethereum" ? "0x… (64 hex characters)" : "Base58 private key from Phantom"
+                chain === "ethereum" ? tr("0x… (64 hex characters)") : tr("Base58 private key from Phantom")
               }
               className="w-full rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5 font-mono text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none disabled:opacity-50"
             />
             {derived && (
               <p className="mt-1 break-all font-mono text-xs text-[var(--color-text-muted)]">
-                Will import: {derived}
+                {tr("Will import:")} {derived}
               </p>
             )}
             {trimmed.length > 0 && !keyLooksValid && (
               <p className="mt-1 text-xs text-[var(--color-red)]">
                 {chain === "ethereum"
-                  ? "Expected a 64-character hex private key (with or without 0x prefix)."
-                  : "Expected a base58 private key (no 0x, no brackets)."}
+                  ? tr("Expected a 64-character hex private key (with or without 0x prefix).")
+                  : tr("Expected a base58 private key (no 0x, no brackets).")}
               </p>
             )}
           </div>
@@ -151,12 +153,11 @@ export function ImportGatewayWallet({
               disabled={saving}
               className="h-3.5 w-3.5 accent-[var(--color-primary)]"
             />
-            Set as default wallet for this chain
+            {tr("Set as default wallet for this chain")}
           </label>
 
           <p className="text-xs text-[var(--color-text-muted)]">
-            The key is sent to your Hummingbot API server and stored encrypted by the Gateway. It is
-            never persisted by this dashboard.
+            {tr("The key is sent to your Hummingbot API server and stored encrypted by the Gateway. It is never persisted by this dashboard.")}
           </p>
 
           {error && (
@@ -173,14 +174,14 @@ export function ImportGatewayWallet({
               className="flex items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)] px-4 py-1.5 text-xs font-medium text-[var(--on-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/80 disabled:opacity-50"
             >
               {saving && <Loader2 className="h-3 w-3 animate-spin" />}
-              Import into Gateway
+              {tr("Import into Gateway")}
             </button>
             <button
               onClick={onBack}
               disabled={saving}
               className="rounded-md px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-50"
             >
-              Cancel
+              {tr("Cancel")}
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   ArrowLeft,
   ChevronLeft,
@@ -34,6 +35,7 @@ export function ReportViewer({
   sourceNames,
   onSourceChange,
 }: ReportViewerProps) {
+  const tr = useTranslation();
   const [fullscreen, setFullscreen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -114,7 +116,7 @@ export function ReportViewer({
             onClick={goPrev}
             disabled={!hasPrev}
             className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-30"
-            title="Previous (Left Arrow)"
+            title={tr("Previous (Left Arrow)")}
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -122,7 +124,7 @@ export function ReportViewer({
             onClick={goNext}
             disabled={!hasNext}
             className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] disabled:opacity-30"
-            title="Next (Right Arrow)"
+            title={tr("Next (Right Arrow)")}
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -130,7 +132,7 @@ export function ReportViewer({
             <button
               onClick={() => setFullscreen((f) => !f)}
               className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-              title={fullscreen ? "Exit fullscreen (Esc)" : "Fullscreen (f)"}
+              title={fullscreen ? tr("Exit fullscreen (Esc)") : tr("Fullscreen (f)")}
             >
               {fullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
             </button>
@@ -145,7 +147,7 @@ export function ReportViewer({
               }}
               onCancel={() => setConfirmDelete(false)}
               triggerLabel="Delete report"
-              confirmLabel="Confirm delete report"
+              confirmLabel={tr("Confirm delete report")}
               cancelLabel="Cancel delete report"
               size="md"
             />
@@ -159,8 +161,8 @@ export function ReportViewer({
               data-report-close
               onClick={onClose}
               className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-              title="Back (Esc)"
-              aria-label="Close report"
+              title={tr("Back (Esc)")}
+              aria-label={tr("Close report")}
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -176,8 +178,8 @@ export function ReportViewer({
           <button
             onClick={goPrev}
             className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white/70 hover:bg-black/70 hover:text-white transition-all"
-            title="Previous report"
-            aria-label="Previous report"
+            title={tr("Previous report")}
+            aria-label={tr("Previous report")}
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -186,8 +188,8 @@ export function ReportViewer({
           <button
             onClick={goNext}
             className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white/70 hover:bg-black/70 hover:text-white transition-all"
-            title="Next report"
-            aria-label="Next report"
+            title={tr("Next report")}
+            aria-label={tr("Next report")}
           >
             <ChevronRight className="h-5 w-5" />
           </button>

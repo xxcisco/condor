@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { ChevronRight, Repeat } from "lucide-react";
 
 import {
@@ -42,6 +43,7 @@ export function LoopBanner({
   /** Hand this strategy to the host's own surface — the pane's workbench. */
   onOpenStrategy: (sslug: string) => void;
 }) {
+  const tr = useTranslation();
   // A strategy with a live engine, whatever its own status field says: the
   // instance is the running thing, and `status` is the strategy's summary of it.
   const live = strategies.filter(
@@ -94,15 +96,15 @@ export function LoopBanner({
               {strategy.name}
             </span>
             <span className="shrink-0 font-mono text-[10px] tabular-nums text-[var(--color-text-muted)]">
-              tick {instance?.tick_count ?? strategy.tick_count}
+              {tr("tick")} {instance?.tick_count ?? strategy.tick_count}
             </span>
             <span className="ml-auto shrink-0 font-mono text-[10px] tabular-nums text-[var(--color-text-muted)]">
               {paused
-                ? "paused"
+                ? tr("paused")
                 : dueIn === null
                   ? instance
-                    ? "first tick pending…"
-                    : "running"
+                    ? tr("first tick pending…")
+                    : tr("running")
                   : tickCountdownLabel(dueIn)}
             </span>
             <ChevronRight className="h-3 w-3 shrink-0 text-[var(--color-text-muted)]" />

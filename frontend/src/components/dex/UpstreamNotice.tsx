@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Gauge } from "lucide-react";
 
 import type { DexUpstreamState } from "@/hooks/useDexUpstream";
@@ -18,6 +19,7 @@ export function UpstreamNotice({
   state: DexUpstreamState;
   className?: string;
 }) {
+  const tr = useTranslation();
   if (!state.limited) return null;
 
   return (
@@ -27,18 +29,17 @@ export function UpstreamNotice({
     >
       <Gauge className="h-3.5 w-3.5 shrink-0 text-[var(--color-yellow)]" />
       <span className="font-medium text-[var(--color-yellow)]">
-        Market data is rate limited
+        {tr("Market data is rate limited")}
       </span>
       <span className="text-[var(--color-text-muted)]">
-        GeckoTerminal is throttling Condor, so pools and prices may be missing or
-        stale.
+        {tr("GeckoTerminal is throttling Condor, so pools and prices may be missing or stale.")}
         {state.retryIn > 0
           ? ` Retrying in ${state.retryIn}s.`
-          : " Retrying shortly."}
+          : tr(" Retrying shortly.")}
       </span>
       {state.budget > 0 && (
         <span className="ml-auto shrink-0 tabular-nums text-[var(--color-text-muted)]">
-          {state.requestsLastMinute}/{state.budget} req/min
+          {state.requestsLastMinute}/{state.budget} {tr("req/min")}
         </span>
       )}
     </div>

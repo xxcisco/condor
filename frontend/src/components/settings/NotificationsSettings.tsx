@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, BellOff, Loader2, Lock, Monitor, ShieldAlert, Trash2 } from "lucide-react";
@@ -30,6 +31,7 @@ const SUBSCRIPTIONS_KEY = ["push", "subscriptions"] as const;
  * exactly the deployment the README recommends and the user never learns why.
  */
 export function NotificationsSettings() {
+  const tr = useTranslation();
   const support = pushSupport();
   const queryClient = useQueryClient();
   const [error, setError] = useState<string | null>(null);
@@ -88,14 +90,12 @@ export function NotificationsSettings() {
           <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)]" />
           <div className="space-y-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
             <p>
-              Desktop notifications need a secure connection. You are on{" "}
+              {tr("Desktop notifications need a secure connection. You are on")}{" "}
               <code className="text-[var(--color-text)]">{currentOrigin()}</code>.
             </p>
             <p>
-              Serve the dashboard over HTTPS —{" "}
-              <code className="text-[var(--color-text)]">tailscale serve</code> gives
-              you one on your tailnet — and this switch appears. Nothing else about
-              Condor changes; the bell above keeps working exactly as it does now.
+              {tr("Serve the dashboard over HTTPS —")}{" "}
+              <code className="text-[var(--color-text)]">tailscale serve</code> {tr("gives you one on your tailnet — and this switch appears. Nothing else about Condor changes; the bell above keeps working exactly as it does now.")}
             </p>
           </div>
         </div>
@@ -109,9 +109,7 @@ export function NotificationsSettings() {
         <div className="flex items-start gap-2.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-text-muted)]" />
           <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
-            This browser has no Web Push support, so there is nothing to turn on
-            here. Chrome, Edge, Firefox and Safari 16.1+ all have it; on iOS the
-            app has to be added to the Home Screen first.
+            {tr("This browser has no Web Push support, so there is nothing to turn on here. Chrome, Edge, Firefox and Safari 16.1+ all have it; on iOS the app has to be added to the Home Screen first.")}
           </p>
         </div>
       </Frame>
@@ -142,12 +140,12 @@ export function NotificationsSettings() {
         )}
         <span className="flex-1">
           <span className="block text-sm text-[var(--color-text)]">
-            {on ? "On for this device" : "Turn on for this device"}
+            {on ? tr("On for this device") : tr("Turn on for this device")}
           </span>
           <span className="block text-xs text-[var(--color-text-muted)]">
             {on
-              ? "Anything that lands in the bell also lands in Notification Center."
-              : "Ring this machine even when Condor is closed."}
+              ? tr("Anything that lands in the bell also lands in Notification Center.")
+              : tr("Ring this machine even when Condor is closed.")}
           </span>
         </span>
       </button>
@@ -158,7 +156,7 @@ export function NotificationsSettings() {
 
       <section>
         <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-          Devices
+          {tr("Devices")}
         </h4>
         {isLoading ? (
           <div className="flex items-center justify-center py-6 text-[var(--color-text-muted)]">
@@ -166,7 +164,7 @@ export function NotificationsSettings() {
           </div>
         ) : items.length === 0 ? (
           <p className="text-xs text-[var(--color-text-muted)]">
-            No device is subscribed yet.
+            {tr("No device is subscribed yet.")}
           </p>
         ) : (
           <ul className="space-y-1">
@@ -181,12 +179,12 @@ export function NotificationsSettings() {
                     {row.label || "Unnamed device"}
                     {row.endpoint === thisDevice && (
                       <span className="ml-1.5 text-[var(--color-text-muted)]">
-                        (this one)
+                        {tr("(this one)")}
                       </span>
                     )}
                   </span>
                   <span className="block text-[10px] text-[var(--color-text-muted)]">
-                    Added {formatRelativeTime(row.created)}
+                    {tr("Added")} {formatRelativeTime(row.created)}
                   </span>
                 </span>
                 <button
@@ -196,7 +194,7 @@ export function NotificationsSettings() {
                       ? toggle.mutate(false)
                       : forget.mutate(row.endpoint)
                   }
-                  title="Stop notifying this device"
+                  title={tr("Stop notifying this device")}
                   className="shrink-0 rounded p-1 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-red)]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -208,27 +206,23 @@ export function NotificationsSettings() {
       </section>
 
       <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
-        Notification text is encrypted to this browser's own key before it
-        leaves the machine, so the push service that relays it cannot read it.
-        If you also use Telegram you will get both — turn this off on a device
-        where the second buzz is not worth it.
+        {tr("Notification text is encrypted to this browser's own key before it leaves the machine, so the push service that relays it cannot read it. If you also use Telegram you will get both — turn this off on a device where the second buzz is not worth it.")}
       </p>
     </Frame>
   );
 }
 
 function Frame({ children }: { children: React.ReactNode }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-4">
       <section>
         <h3 className="mb-1 text-sm font-semibold text-[var(--color-text)]">
           <Bell className="mr-1.5 inline h-4 w-4" />
-          Desktop notifications
+          {tr("Desktop notifications")}
         </h3>
         <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
-          A routine that finishes at 3am, a delegation that completes while the
-          laptop is asleep — these ring on this machine with no Condor window
-          open. Clicking one opens Condor on the thing that happened.
+          {tr("A routine that finishes at 3am, a delegation that completes while the laptop is asleep — these ring on this machine with no Condor window open. Clicking one opens Condor on the thing that happened.")}
         </p>
       </section>
       {children}

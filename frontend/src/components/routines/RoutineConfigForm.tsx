@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -23,6 +24,7 @@ function SelectField({
   value: unknown;
   onChange: (v: unknown) => void;
 }) {
+  const tr = useTranslation();
   const { server } = useServer();
   const { data, isLoading } = useQuery({
     queryKey: ["routine-field-options", field.options_from, server],
@@ -53,9 +55,9 @@ function SelectField({
         onChange={(e) => onChange(e.target.value)}
         className="w-full appearance-none rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 pr-8 text-sm text-[var(--color-text)] focus:border-[var(--color-primary)] focus:outline-none"
       >
-        {isLoading && <option value="">Loading...</option>}
+        {isLoading && <option value="">{tr("Loading...")}</option>}
         {!isLoading && options.length === 0 && (
-          <option value="">No options available</option>
+          <option value="">{tr("No options available")}</option>
         )}
         {options.map((opt) => (
           <option key={opt} value={opt}>
@@ -110,6 +112,7 @@ function NumberField({
  * values is a segmented control rather than a box to type the right word into.
  */
 export function RoutineConfigForm({ fields, values, onChange }: Props) {
+  const tr = useTranslation();
   return (
     <div className="flex flex-col gap-4 text-left">
       {Object.entries(fields).map(([key, field]) => {
@@ -120,18 +123,18 @@ export function RoutineConfigForm({ fields, values, onChange }: Props) {
         return (
           <div key={key}>
             <label className="mb-1 block text-xs font-medium text-[var(--color-text)]">
-              {humanizeFieldName(key)}
+              {tr(humanizeFieldName(key))}
             </label>
             {field.choices && field.choices.length > 0 ? (
               <SegmentedControl
                 size="sm"
-                aria-label={humanizeFieldName(key)}
+                aria-label={tr(humanizeFieldName(key))}
                 value={String(current)}
                 onChange={(v) => {
                   const picked = field.choices!.find((c) => String(c) === v);
                   onChange(key, picked ?? v);
                 }}
-                options={field.choices.map((c) => ({ value: String(c), label: String(c) }))}
+                options={field.choices.map((c) => ({ value: String(c), label: tr(String(c)) }))}
               />
             ) : field.widget === "select" && field.options_from ? (
               <SelectField
@@ -151,7 +154,7 @@ export function RoutineConfigForm({ fields, values, onChange }: Props) {
                     : "bg-[var(--color-surface-hover)] text-[var(--color-text-muted)]"
                 }`}
               >
-                {values[key] ? "ON" : "OFF"}
+                {values[key] ? tr("ON") : tr("OFF")}
               </button>
             ) : field.type === "int" || field.type === "float" ? (
               <NumberField
@@ -172,7 +175,7 @@ export function RoutineConfigForm({ fields, values, onChange }: Props) {
                 {/* "a = … | b = …" is how several routines document their
                     modes; one line each reads far better than one run-on. */}
                 {help.split(" | ").map((line, i) => (
-                  <p key={i}>{line}</p>
+                  <p key={i}>{tr(line)}</p>
                 ))}
               </div>
             )}

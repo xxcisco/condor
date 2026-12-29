@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Check, Copy, ExternalLink } from "lucide-react";
 import { useState } from "react";
 
@@ -54,6 +55,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: str
 
 /** The shortened pool address with copy and open-on-DEX actions. */
 export function PoolAddress({ pool }: { pool: PoolSummary }) {
+  const tr = useTranslation();
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -69,7 +71,7 @@ export function PoolAddress({ pool }: { pool: PoolSummary }) {
       </span>
       <button
         onClick={copy}
-        title="Copy pool address"
+        title={tr("Copy pool address")}
         className="rounded p-0.5 hover:text-[var(--color-text)]"
       >
         {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
@@ -78,7 +80,7 @@ export function PoolAddress({ pool }: { pool: PoolSummary }) {
         href={poolUrl(pool)}
         target="_blank"
         rel="noreferrer"
-        title="Open on the DEX"
+        title={tr("Open on the DEX")}
         className="rounded p-0.5 hover:text-[var(--color-text)]"
       >
         <ExternalLink className="h-3 w-3" />
@@ -89,16 +91,17 @@ export function PoolAddress({ pool }: { pool: PoolSummary }) {
 
 /** The pool's identity and market numbers, above the chart. */
 export function PoolStats({ pool, network }: { pool: PoolSummary; network?: string }) {
+  const tr = useTranslation();
   const change = num(pool.price_change_24h);
 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-      {network && <Stat label="Network" value={network} />}
+      {network && <Stat label={tr("Network")} value={network} />}
       <Stat label="DEX" value={pool.dex_id} />
-      <Stat label="TVL" value={usdCompact(pool.reserve_usd)} />
-      <Stat label="Vol 24h" value={usdCompact(pool.volume_24h)} />
+      <Stat label={tr("TVL")} value={usdCompact(pool.reserve_usd)} />
+      <Stat label={tr("Vol 24h")} value={usdCompact(pool.volume_24h)} />
       <Stat
-        label="24h"
+        label={tr("24h")}
         value={pct(pool.price_change_24h)}
         tone={
           change === null
@@ -109,14 +112,14 @@ export function PoolStats({ pool, network }: { pool: PoolSummary; network?: stri
         }
       />
       {pool.apr !== null && pool.apr !== undefined && (
-        <Stat label="APR" value={pct(pool.apr)} />
+        <Stat label={tr("APR")} value={pct(pool.apr)} />
       )}
       {pool.bin_step !== null && pool.bin_step !== undefined && (
-        <Stat label="Bin step" value={String(pool.bin_step)} />
+        <Stat label={tr("Bin step")} value={String(pool.bin_step)} />
       )}
       {pool.base_fee_percentage !== null &&
         pool.base_fee_percentage !== undefined && (
-          <Stat label="Fee" value={`${pool.base_fee_percentage}%`} />
+          <Stat label={tr("Fee")} value={`${pool.base_fee_percentage}%`} />
         )}
     </div>
   );

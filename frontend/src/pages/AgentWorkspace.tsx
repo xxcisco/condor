@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, ArrowLeft } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -52,6 +53,7 @@ import { agentQuery, agentsQuery, hasRunningLoop } from "@/lib/queryClient";
  * address the old `?view=` grammar ever named still lands.
  */
 export function AgentWorkspace() {
+  const tr = useTranslation();
   const { slug = "" } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const location = useLocation();
@@ -146,15 +148,15 @@ export function AgentWorkspace() {
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="max-w-sm rounded-lg border border-red-500/30 bg-[var(--color-surface)] p-8 text-center">
           <AlertCircle className="mx-auto mb-3 h-10 w-10 text-[var(--color-red)]" />
-          <h2 className="mb-1 text-lg font-semibold">Failed to Load Agent</h2>
+          <h2 className="mb-1 text-lg font-semibold">{tr("Failed to Load Agent")}</h2>
           <p className="text-sm text-[var(--color-text-muted)]">
-            {error instanceof Error ? error.message : "An unexpected error occurred."}
+            {error instanceof Error ? error.message : tr("An unexpected error occurred.")}
           </p>
           <Link
             to="/"
             className="mt-4 inline-flex items-center gap-1 text-xs text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Agents
+            <ArrowLeft className="h-3.5 w-3.5" /> {tr("Back to Agents")}
           </Link>
         </div>
       </div>
@@ -220,15 +222,14 @@ export function AgentWorkspace() {
 
       <ConfirmDialog
         open={showDeleteConfirm}
-        title="Delete Agent"
+        title={tr("Delete Agent")}
         isPending={deleteAgentMutation.isPending}
         isError={deleteAgentMutation.isError}
         errorText="Failed to delete agent. It may have running loops."
         onConfirm={() => deleteAgentMutation.mutate()}
         onClose={() => setShowDeleteConfirm(false)}
       >
-        Delete <strong className="text-[var(--color-text)]">{agent.name}</strong>, its
-        loops and your chats with it? This cannot be undone.
+        {tr("Delete")} <strong className="text-[var(--color-text)]">{agent.name}</strong>{tr(", its loops and your chats with it? This cannot be undone.")}
       </ConfirmDialog>
     </>
   );

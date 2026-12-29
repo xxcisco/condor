@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useState } from "react";
 
 import type { BotLogEntry } from "@/lib/api";
@@ -21,12 +22,13 @@ function formatLogTime(ts?: number): string {
  * own rather than a section of the page that used to own it.
  */
 export function LogsSection({ logs }: { logs: BotLogEntry[] }) {
+  const tr = useTranslation();
   const [filter, setFilter] = useState<"all" | "error" | "general">("all");
   const filtered = filter === "all" ? logs : logs.filter((l) => l.log_category === filter);
 
   if (logs.length === 0) {
     return (
-      <p className="text-xs text-[var(--color-text-muted)] py-2">No logs available</p>
+      <p className="text-xs text-[var(--color-text-muted)] py-2">{tr("No logs available")}</p>
     );
   }
 

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { BarChart3, Check, Loader2, Lock, ShieldCheck, ShieldOff } from "lucide-react";
 
 import { useSetTelemetryLevel, useTelemetry } from "@/hooks/useTelemetry";
@@ -11,6 +12,7 @@ import type { TelemetryLevel } from "@/lib/api";
  * surface a local-mode install has, since there is no Telegram prompt there.
  */
 export function TelemetrySettings() {
+  const tr = useTranslation();
   const { data, isLoading } = useTelemetry();
   const mutation = useSetTelemetryLevel();
 
@@ -35,24 +37,24 @@ export function TelemetrySettings() {
       <section>
         <h3 className="mb-1 text-sm font-semibold text-[var(--color-text)]">
           <ShieldCheck className="mr-1.5 inline h-4 w-4" />
-          {disclosure.headline}
+          {tr(disclosure.headline)}
         </h3>
         <div className="space-y-2 text-xs leading-relaxed text-[var(--color-text-muted)]">
-          <p>{disclosure.summary}</p>
+          <p>{tr(disclosure.summary)}</p>
         </div>
       </section>
 
       <section>
         <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-          Never sent
+          {tr("Never sent")}
         </h4>
         <ul className="flex flex-wrap gap-1.5">
           {disclosure.never.map((item) => (
             <li
-              key={item}
+              key={tr(item)}
               className="rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]"
             >
-              {item}
+              {tr(item)}
             </li>
           ))}
         </ul>
@@ -60,7 +62,7 @@ export function TelemetrySettings() {
 
       <section>
         <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]">
-          This install
+          {tr("This install")}
         </h4>
         <div className="space-y-1">
           {disclosure.options.map((option) => {
@@ -84,7 +86,7 @@ export function TelemetrySettings() {
                   }`}
                 />
                 <span className="flex-1 text-sm text-[var(--color-text)]">
-                  {option.label}
+                  {tr(option.label)}
                 </span>
                 {active && (
                   <Check className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />
@@ -111,7 +113,7 @@ export function TelemetrySettings() {
               }`}
             />
             <span className="flex-1 text-sm text-[var(--color-text)]">
-              Nothing at all — stop reporting this install
+              {tr("Nothing at all — stop reporting this install")}
             </span>
             {offChosen && <Check className="h-4 w-4 shrink-0 text-[var(--color-primary)]" />}
           </button>
@@ -119,17 +121,14 @@ export function TelemetrySettings() {
 
         {offChosen && !env_overridden && (
           <p className="mt-2 text-xs text-[var(--color-text-muted)]">
-            This install reports nothing, and stays that way across upgrades.
-            Anything already collected was deleted. Pick a level above to turn
-            reporting back on.
+            {tr("This install reports nothing, and stays that way across upgrades. Anything already collected was deleted. Pick a level above to turn reporting back on.")}
           </p>
         )}
         {env_overridden && (
           <p className="mt-2 flex items-start gap-1.5 text-xs text-[var(--color-text-muted)]">
             <Lock className="mt-0.5 h-3 w-3 shrink-0" />
             <span>
-              <code>CONDOR_TELEMETRY</code> is set in this install's environment
-              and overrides anything chosen here. Effective level:{" "}
+              <code>CONDOR_TELEMETRY</code> {tr("is set in this install's environment and overrides anything chosen here. Effective level:")}{" "}
               <strong>{level}</strong>.
             </span>
           </p>
@@ -138,19 +137,18 @@ export function TelemetrySettings() {
           <p className="mt-2 flex items-start gap-1.5 text-xs text-[var(--color-text-muted)]">
             <Lock className="mt-0.5 h-3 w-3 shrink-0" />
             <span>
-              Telemetry is install-wide, so only the admin can change it.
-              Effective level: <strong>{level}</strong>.
+              {tr("Telemetry is install-wide, so only the admin can change it. Effective level:")} <strong>{level}</strong>.
             </span>
           </p>
         )}
         {mutation.isError && (
           <p className="mt-2 text-xs text-[var(--color-red)]">
-            Could not save that. {(mutation.error as Error).message}
+            {tr("Could not save that.")} {(mutation.error as Error).message}
           </p>
         )}
       </section>
 
-      <p className="text-xs text-[var(--color-text-muted)]">{disclosure.doc}</p>
+      <p className="text-xs text-[var(--color-text-muted)]">{tr(disclosure.doc)}</p>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect, useMemo } from "react";
 import { Minus, Plus, Sparkles } from "lucide-react";
 
@@ -32,6 +33,7 @@ interface Props {
 }
 
 export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSpot = false, pair }: Props) {
+  const tr = useTranslation();
   const totalQuote = state.amounts_quote.reduce((s, a) => s + a, 0);
 
   const bep = useMemo(
@@ -55,7 +57,7 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
       {/* DCA Levels */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <SectionHeader>DCA Levels</SectionHeader>
+          <SectionHeader>{tr("DCA Levels")}</SectionHeader>
           <div className="flex items-center gap-1">
             {currentPrice && currentPrice > 0 && (
               <button
@@ -63,7 +65,7 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
                 className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-[10px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)]"
               >
                 <Sparkles className="h-3 w-3" />
-                Auto-fill
+                {tr("Auto-fill")}
               </button>
             )}
             <button
@@ -71,7 +73,7 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
               className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-[10px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)]"
             >
               <Plus className="h-3 w-3" />
-              Add
+              {tr("Add")}
             </button>
           </div>
         </div>
@@ -80,7 +82,7 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
           <div key={i} className="flex items-end gap-1.5">
             <div className="flex-1">
               <label className="mb-1 block text-[10px] text-[var(--color-text-muted)]">
-                Level {i + 1} Amount
+                {tr("Level")} {i + 1} {tr("Amount")}
               </label>
               <input
                 type="number"
@@ -94,7 +96,7 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
             </div>
             <div className="flex-1">
               <PriceField
-                label="Price"
+                label={tr("Price")}
                 value={state.prices[i]}
                 field={levelSlot(i)}
                 activePickField={state.activePickField}
@@ -122,10 +124,10 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
 
       {/* Exit Strategy */}
       <div className="space-y-2.5">
-        <SectionHeader>Exit Strategy</SectionHeader>
-        <NumberField label="Take Profit" value={state.take_profit} field="take_profit" dispatch={dispatch} step={0.01} isPercent suffix="%" />
-        <NumberField label="Stop Loss" value={state.stop_loss} field="stop_loss" dispatch={dispatch} step={0.01} isPercent suffix="%" />
-        <NumberField label="Time Limit (0 = disabled)" value={state.time_limit} field="time_limit" dispatch={dispatch} step={60} min={0} suffix="sec" />
+        <SectionHeader>{tr("Exit Strategy")}</SectionHeader>
+        <NumberField label={tr("Take Profit")} value={state.take_profit} field="take_profit" dispatch={dispatch} step={0.01} isPercent suffix="%" />
+        <NumberField label={tr("Stop Loss")} value={state.stop_loss} field="stop_loss" dispatch={dispatch} step={0.01} isPercent suffix="%" />
+        <NumberField label={tr("Time Limit (0 = disabled)")} value={state.time_limit} field="time_limit" dispatch={dispatch} step={60} min={0} suffix="sec" />
       </div>
 
       {/* Mode & Advanced */}
@@ -133,12 +135,12 @@ export function DCAConfigPanel({ state, dispatch, validation, currentPrice, isSp
         open={state.showAdvanced}
         onToggle={() => dispatch({ type: "SET_FIELD", field: "showAdvanced", value: !state.showAdvanced })}
       >
-        <SelectField label="Mode" value={state.mode} field="mode" dispatch={dispatch} options={MODE_OPTIONS} />
-        <NumberField label="Activation Bounds (0 = disabled)" value={state.activation_bounds} field="activation_bounds" dispatch={dispatch} step={0.01} isPercent suffix="%" />
+        <SelectField label={tr("Mode")} value={state.mode} field="mode" dispatch={dispatch} options={MODE_OPTIONS} />
+        <NumberField label={tr("Activation Bounds (0 = disabled)")} value={state.activation_bounds} field="activation_bounds" dispatch={dispatch} step={0.01} isPercent suffix="%" />
         <div className="space-y-2.5">
-          <SectionHeader>Trailing Stop</SectionHeader>
-          <NumberField label="Activation Price" value={state.trailing_stop_activation_price} field="trailing_stop_activation_price" dispatch={dispatch} step={0.01} isPercent suffix="%" />
-          <NumberField label="Trailing Delta" value={state.trailing_stop_trailing_delta} field="trailing_stop_trailing_delta" dispatch={dispatch} step={0.01} isPercent suffix="%" />
+          <SectionHeader>{tr("Trailing Stop")}</SectionHeader>
+          <NumberField label={tr("Activation Price")} value={state.trailing_stop_activation_price} field="trailing_stop_activation_price" dispatch={dispatch} step={0.01} isPercent suffix="%" />
+          <NumberField label={tr("Trailing Delta")} value={state.trailing_stop_trailing_delta} field="trailing_stop_trailing_delta" dispatch={dispatch} step={0.01} isPercent suffix="%" />
         </div>
       </AdvancedSection>
 

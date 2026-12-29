@@ -1,7 +1,9 @@
+import { useTranslation } from "@/lib/i18n";
 import { KeyRound, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export function ConnectKeysOverlay() {
+  const tr = useTranslation();
   const navigate = useNavigate();
 
   return (
@@ -19,11 +21,10 @@ export function ConnectKeysOverlay() {
 
           {/* Copy */}
           <h2 className="mb-2 text-xl font-bold text-[var(--color-text)]">
-            Connect an Exchange or Wallet
+            {tr("Connect an Exchange or Wallet")}
           </h2>
           <p className="mb-6 max-w-xs text-sm leading-relaxed text-[var(--color-text-muted)]">
-            Add exchange API keys or a DEX wallet to unlock portfolio tracking, trading, and bot
-            management.
+            {tr("Add exchange API keys or a DEX wallet to unlock portfolio tracking, trading, and bot management.")}
           </p>
 
           {/* CTA */}
@@ -37,7 +38,7 @@ export function ConnectKeysOverlay() {
 
           {/* Secondary hint */}
           <p className="mt-4 text-xs text-[var(--color-text-muted)]/60">
-            You can also run routines without connecting keys
+            {tr("You can also run routines without connecting keys")}
           </p>
         </div>
       </div>

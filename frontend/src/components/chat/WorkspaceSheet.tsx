@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Maximize2, Minimize2, PanelRightClose, X } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -113,6 +114,7 @@ export function WorkspaceSheet({
   slot?: "main" | "below";
   children: React.ReactNode;
 }) {
+  const tr = useTranslation();
   const below = slot === "below";
   const pane = useWorkspacePane();
   const canSplit = !!pane?.canSplit;
@@ -230,11 +232,11 @@ export function WorkspaceSheet({
               title={
                 zen
                   ? canSplit
-                    ? "Back beside the chat (f)"
-                    : "Exit full screen (f)"
+                    ? tr("Back beside the chat (f)")
+                    : tr("Exit full screen (f)")
                   : onFullscreen
-                    ? "Full screen, on its own page (f)"
-                    : "Full screen (f)"
+                    ? tr("Full screen, on its own page (f)")
+                    : tr("Full screen (f)")
               }
             >
               {zen ? (
@@ -258,7 +260,7 @@ export function WorkspaceSheet({
           <button
             onClick={onClose}
             className="rounded p-1 text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
-            title={split ? "Close" : "Close (Esc)"}
+            title={split ? tr("Close") : tr("Close (Esc)")}
           >
             {split ? (
               <PanelRightClose className="h-4 w-4" />

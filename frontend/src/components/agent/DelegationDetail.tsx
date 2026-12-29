@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -12,12 +13,13 @@ import type { Delegation } from "@/lib/api";
  * and gives the body the full height of the sheet's scrolling container.
  */
 export function DelegationDetail({ delegation: d }: { delegation: Delegation }) {
+  const tr = useTranslation();
   const body = (d.status === "error" ? d.error : d.result)?.trim();
 
   return (
     <div>
       <p className="mb-1 text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-        {d.status === "error" ? "Error" : "Result"}
+        {d.status === "error" ? tr("Error") : tr("Result")}
       </p>
       {d.status === "error" ? (
         // Errors are raw (stack traces / plain messages) — keep monospace.
@@ -31,7 +33,7 @@ export function DelegationDetail({ delegation: d }: { delegation: Delegation }) 
         </div>
       ) : (
         <p className="text-xs text-[var(--color-text-muted)]">
-          {d.status === "running" ? "Running…" : "(no output)"}
+          {d.status === "running" ? tr("Running…") : tr("(no output)")}
         </p>
       )}
     </div>

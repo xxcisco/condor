@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import {
   useCallback,
   useEffect,
@@ -77,6 +78,7 @@ export function usePaneGuard({
   onPanelDirtyChange: (dirty: boolean) => void;
   dialog: ReactNode;
 } {
+  const tr = useTranslation();
   const [panelDirty, setPanelDirty] = useState(false);
   // Boxed, so a pending `null` (close the pane) is told apart from no request.
   // `go` is a browser traversal that was undone: the delta to replay.
@@ -202,8 +204,7 @@ export function usePaneGuard({
       }}
       onClose={() => setPending(null)}
     >
-      This panel has an editor with unsaved text. Leaving it drops what you
-      wrote.
+      {tr("This panel has an editor with unsaved text. Leaving it drops what you wrote.")}
     </ConfirmDialog>
   );
 

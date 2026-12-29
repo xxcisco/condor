@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Brain, ChevronDown, Lock, Server } from "lucide-react";
 import { useState } from "react";
 
@@ -55,6 +56,7 @@ export function AgentWiring({
   onSelectBrain: (selection: BrainSelection) => void;
   onSelectServer: (serverName: string) => void;
 }) {
+  const tr = useTranslation();
   // Streaming or still spawning: both switches respawn the session
   // underneath, which would drop the turn in flight.
   const busy = !!slot && (slot.pending || isStreaming);
@@ -73,7 +75,7 @@ export function AgentWiring({
   return (
     <div className="flex min-w-0 items-center gap-1.5">
       <PickerField
-        label="Model"
+        label={tr("Model")}
         icon={<Brain className="h-3 w-3 shrink-0" />}
         value={short}
         full={model}
@@ -96,7 +98,7 @@ export function AgentWiring({
           nothing to pick, only somewhere to go and change it. */}
       {pinned ? (
         <PickerField
-          label="Server"
+          label={tr("Server")}
           icon={<Lock className="h-3 w-3 shrink-0" />}
           value={serverName}
           tone="pinned"
@@ -108,7 +110,7 @@ export function AgentWiring({
         />
       ) : (
         <PickerField
-          label="Server"
+          label={tr("Server")}
           icon={<Server className="h-3 w-3 shrink-0" />}
           value={serverName || "None"}
           full={serverName}

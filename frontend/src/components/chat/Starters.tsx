@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import type { LucideIcon } from "lucide-react";
 
 /** One opener: what it does, why you'd click it, and what it actually sends. */
@@ -29,17 +30,18 @@ export function Starters({
   label?: string;
   className?: string;
 }) {
+  const tr = useTranslation();
   if (starters.length === 0) return null;
 
   return (
     <div className={`w-full text-left ${className}`}>
       <p className="px-2 pb-1 text-[10px] font-medium uppercase tracking-wider text-[var(--color-text-muted)] opacity-70">
-        {label}
+        {tr(label)}
       </p>
       <div className="flex flex-col">
         {starters.map((starter) => (
           <button
-            key={starter.title}
+            key={tr(starter.title)}
             onClick={() => onAsk(starter.prompt ?? starter.title)}
             className="group flex w-full items-start gap-2.5 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[var(--color-surface-hover)]"
           >
@@ -48,10 +50,10 @@ export function Starters({
             </span>
             <span className="min-w-0">
               <span className="block text-xs font-medium text-[var(--color-text)]">
-                {starter.title}
+                {tr(starter.title)}
               </span>
               <span className="block text-[11px] leading-snug text-[var(--color-text-muted)]">
-                {starter.hint}
+                {tr(starter.hint)}
               </span>
             </span>
           </button>

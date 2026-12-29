@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
@@ -67,6 +68,7 @@ export function PlaybookView({
   /** Select a run of this strategy (`s:3`, `e:1`) and bring Runs on screen. */
   onOpenRun: (run: string) => void;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const [showRoutines, setShowRoutines] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -111,7 +113,7 @@ export function PlaybookView({
             </p>
           ) : (
             <p className="text-sm italic text-[var(--color-text-muted)]">
-              This loop has no description.
+              {tr("This loop has no description.")}
             </p>
           )}
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--color-text-muted)]">
@@ -134,10 +136,10 @@ export function PlaybookView({
                 }
                 className="rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 transition-colors hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)]"
               >
-                {sessions} session{sessions === 1 ? "" : "s"}
+                {sessions} {tr(sessions === 1 ? "session" : "sessions")}
               </button>
             ) : (
-              <Chip>0 sessions</Chip>
+              <Chip>{tr("0 sessions")}</Chip>
             )}
             {/* A strategy whose whole history is one dry run used to read as
                 one that had never run, so the count is a door and not a note. */}
@@ -156,7 +158,7 @@ export function PlaybookView({
                 className="flex items-center gap-1 rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-amber-500 transition-colors hover:bg-amber-500/20"
               >
                 <FlaskConical className="h-3 w-3" />
-                {dryRuns} dry run{dryRuns === 1 ? "" : "s"}
+                {dryRuns} {tr(dryRuns === 1 ? "dry run" : "dry runs")}
               </button>
             )}
             <Chip mono>{strategy.slug}</Chip>
@@ -178,12 +180,12 @@ export function PlaybookView({
             disabled={strategy.status === "running"}
             title={
               strategy.status === "running"
-                ? "Stop the loop before deleting it"
-                : "Delete this loop"
+                ? tr("Stop the loop before deleting it")
+                : tr("Delete this loop")
             }
             className="flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs font-semibold text-red-400 transition-all hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-30"
           >
-            <Trash2 className="h-3.5 w-3.5" /> Delete
+            <Trash2 className="h-3.5 w-3.5" /> {tr("Delete")}
           </button>
         </div>
       </div>
@@ -193,7 +195,7 @@ export function PlaybookView({
           written back — so they are one row rather than one above the other. */}
       <div className="grid items-start gap-4 @3xl:grid-cols-2">
         <DocCard
-          title="Playbook"
+          title={tr("Playbook")}
           file="loop.md"
           Icon={BookOpen}
           content={strategy.strategy_md}
@@ -202,7 +204,7 @@ export function PlaybookView({
           invalidateKey={["strategy", slug, sslug]}
         />
         <DocCard
-          title="Learnings"
+          title={tr("Learnings")}
           file="persists across sessions"
           Icon={GraduationCap}
           content={strategy.learnings}
@@ -228,7 +230,7 @@ export function PlaybookView({
 
       <ConfirmDialog
         open={showDeleteConfirm}
-        title="Delete Loop"
+        title={tr("Delete Loop")}
         isPending={deleteMutation.isPending}
         isError={deleteMutation.isError}
         errorText={
@@ -239,8 +241,7 @@ export function PlaybookView({
         onConfirm={() => deleteMutation.mutate()}
         onClose={() => setShowDeleteConfirm(false)}
       >
-        Delete <strong className="text-[var(--color-text)]">{strategy.name}</strong>?
-        This cannot be undone.
+        {tr("Delete")} <strong className="text-[var(--color-text)]">{strategy.name}</strong>{tr("? This cannot be undone.")}
       </ConfirmDialog>
     </div>
   );
@@ -293,6 +294,7 @@ function DocCard({
   onSave: (value: string) => Promise<unknown>;
   invalidateKey: unknown[];
 }) {
+  const tr = useTranslation();
   const [editing, setEditing] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -320,11 +322,11 @@ function DocCard({
         >
           {editing ? (
             <>
-              <X className="h-3 w-3" /> Done
+              <X className="h-3 w-3" /> {tr("Done")}
             </>
           ) : (
             <>
-              <Pencil className="h-3 w-3" /> Edit
+              <Pencil className="h-3 w-3" /> {tr("Edit")}
             </>
           )}
         </button>
@@ -429,6 +431,7 @@ function ConfigCard({
   sslug: string;
   strategy: StrategyDetail;
 }) {
+  const tr = useTranslation();
   const queryClient = useQueryClient();
   const config = strategy.config || {};
   const risk = (config.risk_limits || {}) as Record<string, unknown>;
@@ -466,10 +469,10 @@ function ConfigCard({
 
   const groups = useMemo(() => {
     const loop: Row[] = [
-      { label: "mode", value: text(config.execution_mode, "loop") },
-      { label: "cadence", value: seconds(config.frequency_sec, "on demand") },
+      { label: tr("mode"), value: text(config.execution_mode, "loop") },
+      { label: tr("cadence"), value: seconds(config.frequency_sec, "on demand") },
       {
-        label: "tick timeout",
+        label: tr("tick timeout"),
         value: seconds(config.tick_timeout_sec, "none"),
         off: !Number(config.tick_timeout_sec),
       },
@@ -480,17 +483,17 @@ function ConfigCard({
     ];
 
     const where: Row[] = [
-      { label: "server", value: text(config.server_name, "ambient") },
-      { label: "bot mode", value: text(config.bot_mode, "auto") },
-      { label: "bot name", value: text(config.bot_name, "—"), off: !config.bot_name },
+      { label: tr("server"), value: text(config.server_name, "ambient") },
+      { label: tr("bot mode"), value: text(config.bot_mode, "auto") },
+      { label: tr("bot name"), value: text(config.bot_name, "—"), off: !config.bot_name },
       {
-        label: "model",
+        label: tr("model"),
         value: text(config.agent_key, "agent default"),
         off: !config.agent_key,
       },
     ];
     if (config.model_base_url) {
-      where.push({ label: "base url", value: String(config.model_base_url) });
+      where.push({ label: tr("base url"), value: String(config.model_base_url) });
     }
 
     // Every "quote" figure below is denominated in whatever this strategy
@@ -501,7 +504,7 @@ function ConfigCard({
     const quote = String(config.quote_asset ?? "");
     const money: Row[] = [
       {
-        label: "budget",
+        label: tr("budget"),
         value: formatQuoteAmount(Number(config.total_amount_quote) || 0, quote),
         hint: "What one session may put to work",
       },
@@ -526,9 +529,9 @@ function ConfigCard({
       config.canvas_enabled === undefined
         ? []
         : [
-            { label: "canvas", value: config.canvas_enabled ? "on" : "off", off: !config.canvas_enabled },
+            { label: tr("canvas"), value: config.canvas_enabled ? "on" : "off", off: !config.canvas_enabled },
             { label: "nudge every", value: `${Number(config.canvas_nudge_ticks) || 0} ticks` },
-            { label: "band", value: formatCurrency(Number(config.canvas_band_usd) || 0) },
+            { label: tr("band"), value: formatCurrency(Number(config.canvas_band_usd) || 0) },
           ];
 
     return [
@@ -538,7 +541,7 @@ function ConfigCard({
       ...(canvas.length ? [{ title: "Canvas", rows: canvas }] : []),
       ...(other.length ? [{ title: "Other", rows: other }] : []),
     ];
-  }, [config, risk]);
+  }, [config, risk, tr]);
 
   const context = text(effectiveTradingContext(strategy), "");
 
@@ -547,10 +550,10 @@ function ConfigCard({
       <header className="flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] px-3 py-2">
         <Sliders className="h-3.5 w-3.5 shrink-0 text-[var(--color-text-muted)]" />
         <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text)]">
-          Configuration
+          {tr("Configuration")}
         </h3>
         <span className="text-[10px] text-[var(--color-text-muted)]">
-          what every session of this loop runs under
+          {tr("what every session of this loop runs under")}
         </span>
         <button
           type="button"
@@ -560,8 +563,8 @@ function ConfigCard({
           onClick={() => restartMutation.mutate(!resumes)}
           title={
             resumes
-              ? "Condor restarts this loop in a fresh session after it restarts. Click to turn off."
-              : "This loop stays stopped after Condor restarts. Click to have it resume."
+              ? tr("Condor restarts this loop in a fresh session after it restarts. Click to turn off.")
+              : tr("This loop stays stopped after Condor restarts. Click to have it resume.")
           }
           className={`ml-auto flex shrink-0 items-center gap-1 rounded border px-2 py-1 text-[11px] font-medium transition-colors hover:border-[var(--color-primary)]/50 hover:text-[var(--color-primary)] disabled:opacity-50 ${
             resumes
@@ -571,10 +574,10 @@ function ConfigCard({
         >
           <Power className="h-3 w-3" />
           {restartMutation.isPending
-            ? "saving…"
+            ? tr("saving…")
             : resumes
-              ? "resumes on restart"
-              : "stops on restart"}
+              ? tr("resumes on restart")
+              : tr("stops on restart")}
         </button>
         <button
           type="button"
@@ -585,11 +588,11 @@ function ConfigCard({
         >
           {editing ? (
             <>
-              <X className="h-3 w-3" /> Done
+              <X className="h-3 w-3" /> {tr("Done")}
             </>
           ) : (
             <>
-              <Pencil className="h-3 w-3" /> Edit
+              <Pencil className="h-3 w-3" /> {tr("Edit")}
             </>
           )}
         </button>
@@ -654,7 +657,7 @@ function ConfigCard({
       {context && (
         <div className="border-t border-[var(--color-border)] px-3 py-2">
           <h4 className="mb-1 text-[10px] font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-            Trading context
+            {tr("Trading context")}
           </h4>
           <p className="whitespace-pre-wrap text-xs leading-relaxed text-[var(--color-text-muted)]">
             {context}

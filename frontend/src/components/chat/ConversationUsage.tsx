@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import type { TokenUsage } from "@/lib/api";
 import { formatCurrency } from "@/lib/formatters";
 import { CONTEXT_WARN_RATIO, costDisplay, formatTokens } from "@/lib/usage";
@@ -15,6 +16,7 @@ const COST_TITLE = "≈ API cost; a Claude subscription is not billed per token"
  * conversation older than the measurement shows nothing rather than a zero.
  */
 export function ConversationUsage({ usage }: { usage?: TokenUsage }) {
+  const tr = useTranslation();
   if (!usage || usage.total_tokens <= 0) return null;
 
   const cost = costDisplay(usage);
@@ -42,11 +44,11 @@ export function ConversationUsage({ usage }: { usage?: TokenUsage }) {
             className={nearlyFull ? "text-[var(--color-yellow)]" : undefined}
             title={
               nearlyFull
-                ? "The context window is filling up — /compact summarises the chat into a fresh one"
-                : "How much of the model's context window the last answer occupied"
+                ? tr("The context window is filling up — /compact summarises the chat into a fresh one")
+                : tr("How much of the model's context window the last answer occupied")
             }
           >
-            context {formatTokens(used)}
+            {tr("context")} {formatTokens(used)}
             {size != null && ` / ${formatTokens(size)}`}
           </span>
         </>

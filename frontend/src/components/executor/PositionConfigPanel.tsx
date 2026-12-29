@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useEffect } from "react";
 import { Sparkles } from "lucide-react";
 
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export function PositionConfigPanel({ state, dispatch, validation, currentPrice, isSpot = false, pair }: Props) {
+  const tr = useTranslation();
   // Anchor the entry the first time this market has a price, so the panel opens
   // with its lines already on the chart: the two barriers hang off the entry and
   // there is nothing to drag until it exists. Clearing the entry back to 0 still
@@ -46,7 +48,7 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
       {/* Entry */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <SectionHeader>Entry</SectionHeader>
+          <SectionHeader>{tr("Entry")}</SectionHeader>
           {currentPrice && currentPrice > 0 && (
             <button
               onClick={() => {
@@ -60,18 +62,18 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
               className="flex items-center gap-1 rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1 text-[10px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)]"
             >
               <Sparkles className="h-3 w-3" />
-              Auto-fill
+              {tr("Auto-fill")}
             </button>
           )}
         </div>
         <PriceField
-          label="Entry Price (0 = market order)"
+          label={tr("Entry Price (0 = market order)")}
           value={state.entry_price}
           field="entry_price"
           activePickField={state.activePickField}
           dispatch={dispatch}
           valid={true}
-          hint="Leave at 0 for market entry"
+          hint={tr("Leave at 0 for market entry")}
         />
         <AmountField
           value={state.amount}
@@ -86,9 +88,9 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
 
       {/* Triple Barrier */}
       <div className="space-y-2.5">
-        <SectionHeader>Exit Strategy</SectionHeader>
+        <SectionHeader>{tr("Exit Strategy")}</SectionHeader>
         <NumberField
-          label="Stop Loss"
+          label={tr("Stop Loss")}
           value={state.stop_loss}
           field="stop_loss"
           dispatch={dispatch}
@@ -97,7 +99,7 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
           suffix="%"
         />
         <NumberField
-          label="Take Profit"
+          label={tr("Take Profit")}
           value={state.take_profit}
           field="take_profit"
           dispatch={dispatch}
@@ -106,7 +108,7 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
           suffix="%"
         />
         <NumberField
-          label="Time Limit (0 = disabled)"
+          label={tr("Time Limit (0 = disabled)")}
           value={state.time_limit}
           field="time_limit"
           dispatch={dispatch}
@@ -118,9 +120,9 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
 
       {/* Trailing Stop */}
       <div className="space-y-2.5">
-        <SectionHeader>Trailing Stop</SectionHeader>
+        <SectionHeader>{tr("Trailing Stop")}</SectionHeader>
         <NumberField
-          label="Activation Price"
+          label={tr("Activation Price")}
           value={state.trailing_stop_activation_price}
           field="trailing_stop_activation_price"
           dispatch={dispatch}
@@ -129,7 +131,7 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
           suffix="%"
         />
         <NumberField
-          label="Trailing Delta"
+          label={tr("Trailing Delta")}
           value={state.trailing_stop_trailing_delta}
           field="trailing_stop_trailing_delta"
           dispatch={dispatch}
@@ -137,7 +139,7 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
           isPercent
           suffix="%"
         />
-        <p className="text-[10px] text-[var(--color-text-muted)]">Set both to enable trailing stop. 0 = disabled.</p>
+        <p className="text-[10px] text-[var(--color-text-muted)]">{tr("Set both to enable trailing stop. 0 = disabled.")}</p>
       </div>
 
       {/* Advanced */}
@@ -145,11 +147,11 @@ export function PositionConfigPanel({ state, dispatch, validation, currentPrice,
         open={state.showAdvanced}
         onToggle={() => dispatch({ type: "SET_FIELD", field: "showAdvanced", value: !state.showAdvanced })}
       >
-        <NumberField label="Activation Bounds (0 = disabled)" value={state.activation_bounds} field="activation_bounds" dispatch={dispatch} step={0.01} isPercent suffix="%" />
-        <SelectField label="Open Order Type" value={state.open_order_type} field="open_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
-        <SelectField label="Take Profit Order Type" value={state.take_profit_order_type} field="take_profit_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
-        <SelectField label="Stop Loss Order Type" value={state.stop_loss_order_type} field="stop_loss_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
-        <SelectField label="Time Limit Order Type" value={state.time_limit_order_type} field="time_limit_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
+        <NumberField label={tr("Activation Bounds (0 = disabled)")} value={state.activation_bounds} field="activation_bounds" dispatch={dispatch} step={0.01} isPercent suffix="%" />
+        <SelectField label={tr("Open Order Type")} value={state.open_order_type} field="open_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
+        <SelectField label={tr("Take Profit Order Type")} value={state.take_profit_order_type} field="take_profit_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
+        <SelectField label={tr("Stop Loss Order Type")} value={state.stop_loss_order_type} field="stop_loss_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
+        <SelectField label={tr("Time Limit Order Type")} value={state.time_limit_order_type} field="time_limit_order_type" dispatch={dispatch} options={ORDER_TYPE_OPTIONS} />
       </AdvancedSection>
 
       <ValidationMessages errors={validation.errors} />

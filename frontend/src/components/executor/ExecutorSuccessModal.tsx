@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Check, CheckCircle, Copy, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -30,6 +31,7 @@ export function ExecutorSuccessModal({
   onPrimary,
   onClose,
 }: ExecutorSuccessModalProps) {
+  const tr = useTranslation();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -69,7 +71,7 @@ export function ExecutorSuccessModal({
         {/* Details */}
         <div className="mb-4 space-y-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-3">
           <div className="flex items-center justify-between text-[11px]">
-            <span className="text-[var(--color-text-muted)]">Executor ID</span>
+            <span className="text-[var(--color-text-muted)]">{tr("Executor ID")}</span>
             <div className="flex items-center gap-1.5">
               <span className="font-mono text-[var(--color-text)]">
                 {executorId.slice(0, 12)}…
@@ -79,7 +81,7 @@ export function ExecutorSuccessModal({
                   void copyText(executorId).then((ok) => setCopied(ok));
                 }}
                 className="rounded p-0.5 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-                title="Copy full ID"
+                title={tr("Copy full ID")}
               >
                 {copied ? (
                   <Check className="h-3 w-3 text-[var(--color-green)]" />
@@ -109,9 +111,10 @@ export function ExecutorSuccessModal({
  * relatively-positioned page container.
  */
 export function ErrorToast({ message }: { message: string }) {
+  const tr = useTranslation();
   return (
     <div className="absolute bottom-16 right-4 rounded-lg border border-[var(--color-red)]/30 bg-[var(--color-red)]/10 px-4 py-2 text-sm text-[var(--color-red)]">
-      {message}
+      {tr(message)}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -50,6 +51,7 @@ export function BodyReader({
   onCancelEdit: () => void;
   onBack: () => void;
 }) {
+  const tr = useTranslation();
   const name = reading.kind === "skill" ? reading.card.slug : reading.card.name;
 
   const { data, isLoading, error } = useQuery<MemoryBody | SkillBody>({
@@ -72,7 +74,7 @@ export function BodyReader({
       className="mb-3 flex items-center gap-1 text-[11px] text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-text)]"
     >
       <ArrowLeft className="h-3 w-3" />
-      Back to {reading.kind === "skill" ? "skills" : "memories"}
+      {tr("Back to")} {reading.kind === "skill" ? tr("skills") : tr("memories")}
     </button>
   );
 
@@ -83,7 +85,7 @@ export function BodyReader({
         <div>
           {back}
           <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
+            <Loader2 className="h-3.5 w-3.5 animate-spin" /> {tr("Loading…")}
           </div>
         </div>
       );
@@ -131,14 +133,13 @@ export function BodyReader({
       )}
       {reading.kind === "skill" && reading.card.inherited && (
         <p className="mt-1 text-[11px] text-amber-400">
-          From the shared library — read-only here. Create a playbook with the
-          same name to specialize it.
+          {tr("From the shared library — read-only here. Create a playbook with the same name to specialize it.")}
         </p>
       )}
       {skill?.files && skill.files.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1.5">
           {skill.files.map((f) => (
-            <Chip key={f} title="Companion file the agent can pull on demand">
+            <Chip key={f} title={tr("Companion file the agent can pull on demand")}>
               {f}
             </Chip>
           ))}
@@ -148,12 +149,12 @@ export function BodyReader({
       <div className="mt-3">
         {isLoading && (
           <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading…
+            <Loader2 className="h-3.5 w-3.5 animate-spin" /> {tr("Loading…")}
           </div>
         )}
         {error && (
           <p className="text-xs text-[var(--color-red)]">
-            {error instanceof Error ? error.message : "Could not read this."}
+            {error instanceof Error ? error.message : tr("Could not read this.")}
           </p>
         )}
         {data && (

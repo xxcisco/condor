@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -10,6 +11,7 @@ import { formatToolName } from "@/lib/formatters";
 
 /** Reasoning, collapsed by default — it is context, not the answer. */
 function ThoughtRow({ text }: { text: string }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   return (
@@ -23,7 +25,7 @@ function ThoughtRow({ text }: { text: string }) {
         ) : (
           <ChevronRight className="h-3 w-3" />
         )}
-        Reasoning
+        {tr("Reasoning")}
       </button>
       {expanded && (
         <div className="ml-4 mt-1 whitespace-pre-wrap text-xs italic text-[var(--color-text-muted)]">
@@ -40,6 +42,7 @@ function ToolRow({
 }: {
   event: Extract<DelegationEvent, { type: "tool" }>;
 }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const hasDetail = event.input !== null || event.output !== null;
 
@@ -67,7 +70,7 @@ function ToolRow({
           {event.input !== null && (
             <div>
               <p className="mb-0.5 text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-                Input
+                {tr("Input")}
               </p>
               <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded border border-[var(--color-border)] bg-[var(--color-surface)] p-2 font-mono text-[11px] text-[var(--color-text-muted)]">
                 {JSON.stringify(event.input, null, 2)}
@@ -77,7 +80,7 @@ function ToolRow({
           {event.output !== null && (
             <div>
               <p className="mb-0.5 text-[10px] uppercase tracking-wider text-[var(--color-text-muted)]">
-                Output
+                {tr("Output")}
               </p>
               <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded border border-[var(--color-border)] bg-[var(--color-surface)] p-2 font-mono text-[11px] text-[var(--color-text-muted)]">
                 {event.output}
@@ -103,6 +106,7 @@ function ToolRow({
  * sheet is open), and the poll stops the moment the task leaves `running`.
  */
 export function DelegationTranscript({ taskId }: { taskId: string }) {
+  const tr = useTranslation();
   const { data, isLoading, error } = useQuery({
     queryKey: ["delegation-events", taskId],
     queryFn: () => api.getDelegationEvents(taskId),
@@ -113,14 +117,14 @@ export function DelegationTranscript({ taskId }: { taskId: string }) {
     return (
       <div className="flex items-center gap-2 text-xs text-[var(--color-text-muted)]">
         <Loader2 className="h-3 w-3 animate-spin" />
-        Loading transcript…
+        {tr("Loading transcript…")}
       </div>
     );
   }
 
   if (error) {
     return (
-      <p className="text-xs text-red-400">Could not load the transcript.</p>
+      <p className="text-xs text-red-400">{tr("Could not load the transcript.")}</p>
     );
   }
 
@@ -141,8 +145,8 @@ export function DelegationTranscript({ taskId }: { taskId: string }) {
     return (
       <p className="text-xs text-[var(--color-text-muted)]">
         {data?.status === "running"
-          ? "Waiting for the agent's first move…"
-          : "(no events captured)"}
+          ? tr("Waiting for the agent's first move…")
+          : tr("(no events captured)")}
       </p>
     );
   }

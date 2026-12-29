@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { AlertTriangle, FlaskConical, MessageSquare, Send, Zap } from "lucide-react";
 import { useState } from "react";
 
@@ -71,6 +72,7 @@ export function RunRail({
   /** Widen the window. Absent when the caller does not page. */
   onShowMore?: () => void;
 }) {
+  const tr = useTranslation();
   // A view preference, not an address: `?run=` is what a link has to carry, and
   // a chip that only changes which rows are on screen does not earn a
   // parameter — the same line `MODE_STYLES` and the tick spine draw.
@@ -114,14 +116,14 @@ export function RunRail({
     <div className="flex h-full w-[260px] shrink-0 flex-col border-r border-[var(--color-border)] bg-[var(--color-surface)]">
       <div className="border-b border-[var(--color-border)] px-3 py-2.5">
         <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-muted)]">
-          Runs
+          {tr("Runs")}
         </span>
       </div>
 
       {strategies.length > 1 && (
         <div className="flex flex-wrap gap-1 border-b border-[var(--color-border)]/60 px-2 py-2">
           <Chip
-            label="all"
+            label={tr("all")}
             active={strategyFilter === null}
             onClick={() => onStrategyFilter(null)}
           />
@@ -155,7 +157,7 @@ export function RunRail({
       <div className="flex-1 overflow-y-auto scrollbar-thin">
         {visible.length === 0 ? (
           <p className="px-3 py-8 text-center text-xs text-[var(--color-text-muted)]">
-            {isLoading ? "Loading runs…" : "No runs yet."}
+            {isLoading ? tr("Loading runs…") : tr("No runs yet.")}
           </p>
         ) : (
           visible.map((run) => (
@@ -176,7 +178,7 @@ export function RunRail({
             onClick={onShowMore}
             className="w-full px-3 py-2.5 text-center text-[11px] text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)]"
           >
-            Show older
+            {tr("Show older")}
           </button>
         )}
       </div>
@@ -188,7 +190,7 @@ export function RunRail({
           shrinking tail beside a permanent one. */}
       {anyChats && (
         <p className="border-t border-[var(--color-border)]/60 px-3 py-2 text-[10px] leading-snug text-[var(--color-text-muted)]/70">
-          Chats are yours alone, and are kept for less time than a loop's runs.
+          {tr("Chats are yours alone, and are kept for less time than a loop's runs.")}
         </p>
       )}
     </div>
@@ -268,6 +270,7 @@ function RunRow({
   nowSec: number;
   onClick: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <button
       type="button"
@@ -300,7 +303,7 @@ function RunRow({
         {run.error && (
           <span className="ml-auto flex shrink-0 items-center gap-0.5 rounded bg-red-500/15 px-1 py-0.5 text-[8px] font-bold uppercase text-red-400">
             <AlertTriangle className="h-2.5 w-2.5" />
-            failed
+            {tr("failed")}
           </span>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
@@ -173,6 +174,7 @@ export function TradeChart({
   onExecutorDeselect,
   onChartReady,
 }: TradeChartProps) {
+  const tr = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const chartModuleRef = useRef<typeof import("lightweight-charts") | null>(null);
@@ -1227,12 +1229,12 @@ export function TradeChart({
       {activePickField && (
         <div className="flex items-center justify-between border-b border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-1.5">
           <p className="text-[10px] text-[var(--color-text-muted)]">
-            Click on chart to set{" "}
+            {tr("Click on chart to set")}{" "}
             {pickLabel(activePickField, lineLabels)}{" "}
-            price
+            {tr("price")}
           </p>
           <span className="animate-pulse rounded bg-[var(--color-primary-fill)]/20 px-2 py-0.5 text-xs text-[var(--color-primary)]">
-            Pick mode:{" "}
+            {tr("Pick mode:")}{" "}
             {pickLabel(activePickField, lineLabels)}
           </span>
         </div>
@@ -1252,8 +1254,7 @@ export function TradeChart({
             data-range-clamped
             className="pointer-events-none absolute left-2 top-2 z-10 rounded border border-[var(--color-border)] bg-[var(--color-surface)]/90 px-2 py-0.5 text-[10px] text-[var(--color-text-muted)]"
           >
-            Showing the last {formatSpan(keptSeconds)} of {formatSpan(lookbackSeconds)} at {interval} — pick a
-            coarser interval for the full range
+            Showing the last {formatSpan(keptSeconds)} of {formatSpan(lookbackSeconds)} at {interval} {tr("— pick a coarser interval for the full range")}
           </div>
         )}
         {/* Feed state — the chart alone cannot tell "nothing here" from "not
@@ -1265,10 +1266,10 @@ export function TradeChart({
             role="status"
             className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 text-xs text-[var(--color-text-muted)]"
           >
-            {feedState === "loading" && <span>Loading candles…</span>}
+            {feedState === "loading" && <span>{tr("Loading candles…")}</span>}
             {feedState === "empty" && (
               <span>
-                No {interval} candles for {pair} on {connector}
+                {tr("No")} {interval} candles for {pair} on {connector}
               </span>
             )}
             {feedState === "error" && (
@@ -1276,13 +1277,13 @@ export function TradeChart({
                 <span className="text-[var(--color-red)]">
                   {streamError && backfill !== "failed"
                     ? `Candle stream error: ${streamError}`
-                    : "Could not load candles"}
+                    : tr("Could not load candles")}
                 </span>
                 <button
                   onClick={retryFeed}
                   className="pointer-events-auto rounded border border-[var(--color-border)] px-2 py-0.5 text-[11px] text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]"
                 >
-                  Retry
+                  {tr("Retry")}
                 </button>
               </>
             )}
@@ -1295,12 +1296,12 @@ export function TradeChart({
             className="absolute right-16 top-2 z-10 flex items-center gap-2 rounded border border-[var(--color-yellow)]/40 bg-[var(--color-surface)]/90 px-2 py-0.5 text-[10px] text-[var(--color-yellow)]"
           >
             {feedState === "stale" ? (
-              <span>Feed stalled — prices may be out of date</span>
+              <span>{tr("Feed stalled — prices may be out of date")}</span>
             ) : (
               <>
-                <span>History could not be loaded</span>
+                <span>{tr("History could not be loaded")}</span>
                 <button onClick={retryFeed} className="underline underline-offset-2 hover:no-underline">
-                  Retry
+                  {tr("Retry")}
                 </button>
               </>
             )}
@@ -1314,7 +1315,7 @@ export function TradeChart({
         />
         {/* Measure-tool and drag discoverability hint */}
         <div className="pointer-events-none absolute bottom-1 left-2 z-10 text-[9px] text-[var(--color-text-muted)] opacity-60">
-          ⇧+click: measure range · drag a price line to move it
+          {tr("⇧+click: measure range · drag a price line to move it")}
         </div>
         {/* Executor tooltip overlay — rendered via portal to escape overflow-hidden */}
         {createPortal(

@@ -93,6 +93,9 @@ export const CHAT_DRAFT_KEY_PREFIX = "condor.chat.draft:";
 /** The chosen theme, or absent for "follow the system" (hooks/useTheme). */
 export const THEME_KEY = "condor_theme";
 
+/** The device display language, retained across sign-outs. */
+export const LANGUAGE_KEY = "condor_language";
+
 /** "1" when the colour-blind palette is on, absent otherwise (hooks/useTheme). */
 export const COLORBLIND_KEY = "condor_colorblind";
 

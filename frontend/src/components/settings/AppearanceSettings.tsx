@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { Eye, Moon, Sun } from "lucide-react";
 
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -10,24 +11,25 @@ import { useTheme, type Theme } from "@/hooks/useTheme";
  * theme toggle.
  */
 export function AppearanceSettings() {
+  const tr = useTranslation();
   const { theme, setTheme, colorblind, setColorblind } = useTheme();
 
   return (
     <div className="space-y-8">
       <section className="flex items-start justify-between gap-6">
         <div>
-          <h3 className="text-sm font-semibold text-[var(--color-text)]">Theme</h3>
+          <h3 className="text-sm font-semibold text-[var(--color-text)]">{tr("Theme")}</h3>
           <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-            Also switchable from the sun / moon button in the top bar.
+            {tr("Also switchable from the sun / moon button in the top bar.")}
           </p>
         </div>
         <SegmentedControl<Theme>
-          aria-label="Theme"
+          aria-label={tr("Theme")}
           value={theme}
           onChange={setTheme}
           options={[
-            { value: "light", label: "Light", icon: <Sun /> },
-            { value: "dark", label: "Dark", icon: <Moon /> },
+            { value: "light", label: tr("Light"), icon: <Sun /> },
+            { value: "dark", label: tr("Dark"), icon: <Moon /> },
           ]}
         />
       </section>
@@ -37,18 +39,17 @@ export function AppearanceSettings() {
           <div>
             <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[var(--color-text)]">
               <Eye className="h-4 w-4 text-[var(--color-text-muted)]" />
-              Colour-blind mode
+              {tr("Colour-blind mode")}
             </h3>
             <p className="mt-1 max-w-md text-xs leading-relaxed text-[var(--color-text-muted)]">
-              Shows gains in blue and losses in orange instead of green and red, and uses blue for highlights.
-              Safe for deuteranopia and protanopia. Works with both light and dark themes.
+              {tr("Shows gains in blue and losses in orange instead of green and red, and uses blue for highlights. Safe for deuteranopia and protanopia. Works with both light and dark themes.")}
             </p>
           </div>
           <button
             type="button"
             role="switch"
             aria-checked={colorblind}
-            aria-label="Colour-blind mode"
+            aria-label={tr("Colour-blind mode")}
             onClick={() => setColorblind(!colorblind)}
             className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]/50 ${
               colorblind ? "bg-[var(--color-primary-fill)]" : "bg-[var(--color-border)]"
@@ -64,11 +65,11 @@ export function AppearanceSettings() {
 
         {/* Live preview of what the switch changes, in the current theme. */}
         <div className="mt-5 flex flex-wrap items-center gap-6 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3">
-          <span className="text-2xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">Preview</span>
+          <span className="text-2xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">{tr("Preview")}</span>
           <span className="text-sm font-medium tabular-nums text-[var(--color-green)]">▲ +$12.40</span>
           <span className="text-sm font-medium tabular-nums text-[var(--color-red)]">▼ −$3.10</span>
           <span className="inline-flex h-7 items-center rounded-md bg-[var(--color-primary-fill)] px-3 text-xs font-medium text-[var(--on-primary)]">
-            Primary action
+            {tr("Primary action")}
           </span>
         </div>
       </section>

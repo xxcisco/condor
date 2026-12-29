@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useRef, useState, useEffect, useCallback } from "react";
 import { Loader2, Mic, Paperclip, Send, Square, X } from "lucide-react";
@@ -78,6 +79,7 @@ export function ChatInput({
   leading,
   draftKey,
 }: ChatInputProps) {
+  const tr = useTranslation();
   const [value, setValue] = useState(() => readDraft(draftKey));
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -474,11 +476,11 @@ export function ChatInput({
                 {formatDuration(recordingDuration)}
               </span>
               <span className="flex-1 text-xs text-[var(--color-text-muted)]">
-                Recording...{" "}
+                {tr("Recording...")}{" "}
                 <kbd className="ml-1 rounded bg-[var(--color-bg)] px-1 py-0.5 text-[10px] font-mono border border-[var(--color-border)]">
                   ⌘⇧M
                 </kbd>{" "}
-                to stop
+                {tr("to stop")}
               </span>
             </div>
           ) : isTranscribing ? (
@@ -486,7 +488,7 @@ export function ChatInput({
             <div className="flex flex-1 items-center gap-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 @max-sm:order-first @max-sm:basis-full">
               <Loader2 className="h-4 w-4 animate-spin text-[var(--color-primary)]" />
               <span className="text-sm text-[var(--color-text-muted)]">
-                Transcribing audio...
+                {tr("Transcribing audio...")}
               </span>
             </div>
           ) : (
@@ -551,8 +553,8 @@ export function ChatInput({
                   onClick={() => fileInputRef.current?.click()}
                   disabled={disabled}
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] disabled:opacity-40"
-                  title="Attach an image"
-                  aria-label="Attach an image"
+                  title={tr("Attach an image")}
+                  aria-label={tr("Attach an image")}
                 >
                   <Paperclip className="h-4 w-4" />
                 </button>
@@ -564,7 +566,7 @@ export function ChatInput({
               <button
                 onClick={stopRecording}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-500 text-white transition-opacity hover:opacity-90"
-                title="Stop recording (⌘⇧M)"
+                title={tr("Stop recording (⌘⇧M)")}
               >
                 <Square className="h-3.5 w-3.5" />
               </button>
@@ -577,7 +579,7 @@ export function ChatInput({
                 onClick={startRecording}
                 disabled={disabled}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-text)] disabled:opacity-40"
-                title="Record voice message (⌘⇧M)"
+                title={tr("Record voice message (⌘⇧M)")}
               >
                 <Mic className="h-4 w-4" />
               </button>
@@ -590,8 +592,8 @@ export function ChatInput({
               <button
                 onClick={onAbort}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-500 text-white transition-opacity hover:opacity-90"
-                title="Stop generation (Esc)"
-                aria-label="Stop generation"
+                title={tr("Stop generation (Esc)")}
+                aria-label={tr("Stop generation")}
               >
                 <Square className="h-3.5 w-3.5" />
               </button>
@@ -612,10 +614,10 @@ export function ChatInput({
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-fill)] text-[var(--on-primary)] transition-opacity hover:opacity-90 disabled:opacity-40"
               title={
                 isStreaming
-                  ? "Send — interrupts the current answer"
-                  : "Send message"
+                  ? tr("Send — interrupts the current answer")
+                  : tr("Send message")
               }
-              aria-label="Send message"
+              aria-label={tr("Send message")}
             >
               <Send className="h-4 w-4" />
             </button>

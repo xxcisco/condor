@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -118,6 +119,7 @@ const ACTION_LABELS: Record<ExecutorType, string> = {
 // ── Page ──
 
 export function CreateExecutor() {
+  const tr = useTranslation();
   const { server } = useServer();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -708,8 +710,8 @@ export function CreateExecutor() {
               browseHint.pending
                 ? undefined
                 : browserOpen
-                  ? "Close market list (Esc)"
-                  : "Change market (/)"
+                  ? tr("Close market list (Esc)")
+                  : tr("Change market (/)")
             }
             className={`flex items-center gap-2 px-3 py-2.5 text-left transition-colors ${
               browserOpen
@@ -744,11 +746,11 @@ export function CreateExecutor() {
               the list is open, where the key it teaches would do nothing. */}
           {browseHint.visible && !browserOpen && (
             <HintBubble>
-              Tip: press{" "}
+              {tr("Tip: press")}{" "}
               <kbd className="rounded border border-[var(--color-border)] px-1 font-mono text-[10px] leading-4">
                 /
               </kbd>{" "}
-              to browse markets.
+              {tr("to browse markets.")}
             </HintBubble>
           )}
         </div>
@@ -786,7 +788,7 @@ export function CreateExecutor() {
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] text-[var(--color-text-muted)]">Range:</span>
+            <span className="text-[10px] text-[var(--color-text-muted)]">{tr("Range:")}</span>
             <div className="flex overflow-hidden rounded-md border border-[var(--color-border)]">
               {LOOKBACK_OPTIONS.map((opt) => (
                 <button
@@ -919,7 +921,7 @@ export function CreateExecutor() {
               }`}
             >
               <Settings2 className="h-3.5 w-3.5" />
-              Execute
+              {tr("Execute")}
             </button>
             {caps.hasOrderBook && (
             <button
@@ -931,7 +933,7 @@ export function CreateExecutor() {
               }`}
             >
               <BarChart3 className="h-3.5 w-3.5" />
-              Data
+              {tr("Data")}
             </button>
             )}
           </div>
@@ -952,12 +954,12 @@ export function CreateExecutor() {
                       }`}
                     >
                       {tab.icon}
-                      {tab.label}
+                      {tr(tab.label)}
                     </button>
                   ))}
                 </div>
                 <p className="px-3 pb-2 pt-1.5 text-[11px] leading-snug text-[var(--color-text-muted)]">
-                  {TYPE_HINTS[executorType]}
+                  {tr(TYPE_HINTS[executorType])}
                 </p>
               </div>
 
@@ -1012,7 +1014,7 @@ export function CreateExecutor() {
                     ) : (
                       <Rocket className="h-4 w-4" />
                     )}
-                    {ACTION_LABELS[executorType]}
+                    {tr(ACTION_LABELS[executorType])}
                   </button>
                 </div>
 
@@ -1029,19 +1031,19 @@ export function CreateExecutor() {
       {successInfo && (
         <ExecutorSuccessModal
           executorId={successInfo.id}
-          title={DONE_LABELS[successInfo.type]}
+          title={tr(DONE_LABELS[successInfo.type])}
           subtitle={`Successfully deployed on ${successInfo.connector}`}
           details={
             <>
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-[var(--color-text-muted)]">Pair</span>
+                <span className="text-[var(--color-text-muted)]">{tr("Pair")}</span>
                 <span className="font-mono text-[var(--color-text)]">{successInfo.pair}</span>
               </div>
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-[var(--color-text-muted)]">Status</span>
+                <span className="text-[var(--color-text-muted)]">{tr("Status")}</span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-green)]/15 px-1.5 py-0.5 text-[9px] font-bold text-[var(--color-green)]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-green)] animate-pulse" />
-                  ACTIVE
+                  {tr("ACTIVE")}
                 </span>
               </div>
             </>

@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import {
   AlertTriangle,
@@ -146,6 +147,7 @@ export function ChatThread({
    *  bound Agent, so without this the picker has nothing to show as current. */
   agentBindings?: AgentBindingOption[];
 }) {
+  const tr = useTranslation();
   /**
    * A stamped slug's display name.
    *
@@ -223,7 +225,7 @@ export function ChatThread({
         <div className="flex items-start gap-2 border-b border-red-500/30 bg-red-500/10 px-4 py-2 text-xs text-red-400">
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="flex-1">{switchError}</span>
-          <button onClick={onDismissSwitchError} title="Dismiss">
+          <button onClick={onDismissSwitchError} title={tr("Dismiss")}>
             <X className="h-3 w-3" />
           </button>
         </div>
@@ -237,8 +239,7 @@ export function ChatThread({
         >
           <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
           <span>
-            Reconnecting… nothing reaches the agent until the connection is
-            back. Messages sent now wait for it.
+            {tr("Reconnecting… nothing reaches the agent until the connection is back. Messages sent now wait for it.")}
           </span>
         </div>
       )}
@@ -275,12 +276,12 @@ export function ChatThread({
                   <>
                     <Icon className="mb-3 h-10 w-10 text-[var(--color-text-muted)] opacity-30" />
                     <p className="text-sm font-medium text-[var(--color-text)]">
-                      {bound ? bound.name : "Assistant"}
+                      {bound ? bound.name : tr("Assistant")}
                     </p>
                     <p className="mt-1 text-xs text-[var(--color-text-muted)]">
                       {bound
                         ? bound.description || `Ask ${bound.name} anything.`
-                        : "Ask about your portfolio, prices, trades, or bot status."}
+                        : tr("Ask about your portfolio, prices, trades, or bot status.")}
                     </p>
                     <p className="mt-2 flex items-center gap-1 text-[10px] text-[var(--color-text-muted)] opacity-60">
                       <Brain className="h-2.5 w-2.5" />
@@ -292,7 +293,7 @@ export function ChatThread({
               {slot.pending && (
                 <p className="mt-3 flex items-center gap-1.5 text-[10px] text-[var(--color-text-muted)]">
                   <Loader2 className="h-3 w-3 animate-spin" />
-                  Warming up — type away, it will be sent
+                  {tr("Warming up — type away, it will be sent")}
                 </p>
               )}
               {/* Still offered here, not only on the hero: the session spawns
@@ -332,7 +333,7 @@ export function ChatThread({
             // avatar that used to sit there.
             <div className="mb-3 flex items-center gap-1.5 pl-3 text-[11px] text-[var(--color-text-muted)]">
               <Loader2 className="h-3 w-3 animate-spin" />
-              Waiting its turn
+              {tr("Waiting its turn")}
             </div>
           )}
           {/* The way back for a reader who scrolled up. Zero-height and
@@ -344,7 +345,7 @@ export function ChatThread({
                 onClick={jumpToLatest}
                 className="pointer-events-auto absolute bottom-1 flex items-center gap-1 whitespace-nowrap rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-xs text-[var(--color-text)] shadow-md transition-colors hover:bg-[var(--color-surface-hover)]"
               >
-                {status === "behind" ? "New messages" : "Jump to latest"}
+                {status === "behind" ? tr("New messages") : tr("Jump to latest")}
                 <ArrowDown className="h-3 w-3" />
               </button>
             </div>
@@ -384,7 +385,7 @@ export function ChatThread({
               // a reply sent now steers the agent and denies that call.
               placeholder={
                 permissionRequest
-                  ? "Allow or deny the call above first — a message here cancels it"
+                  ? tr("Allow or deny the call above first — a message here cancels it")
                   : `Ask ${(slot.info.agent_slug && slot.info.label) || "Condor"}...`
               }
               leading={composerLeading}

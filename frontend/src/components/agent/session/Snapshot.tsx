@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronRight, Wrench } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -27,6 +28,7 @@ function relabelRiskVerdict(line: string): string {
 }
 
 export function SnapshotDetail({ slug, sslug, sessionNum, tick }: { slug: string; sslug: string; sessionNum: number; tick: number }) {
+  const tr = useTranslation();
   // Same options the marker previews use, so a tick already previewed renders
   // straight from cache — no second request, no spinner.
   const { data, isLoading } = useQuery({
@@ -48,7 +50,7 @@ export function SnapshotDetail({ slug, sslug, sessionNum, tick }: { slug: string
   }
 
   if (!parsed) {
-    return <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">Select a snapshot to view details.</p>;
+    return <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">{tr("Select a snapshot to view details.")}</p>;
   }
 
   return <SnapshotBody parsed={parsed} />;
@@ -63,6 +65,7 @@ export function SnapshotDetail({ slug, sslug, sessionNum, tick }: { slug: string
  * `SessionReviewer` did.
  */
 export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
+  const tr = useTranslation();
   return (
     <div className="space-y-4">
       {/* Header */}
@@ -85,7 +88,7 @@ export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
           surface, and `chat-markdown` is already the house style for it. */}
       {parsed.agentResponse && (
         <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
-          <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">Agent Response</h4>
+          <h4 className="mb-3 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">{tr("Agent Response")}</h4>
           <div
             data-agent-response
             className="chat-markdown text-sm leading-relaxed text-[var(--color-text)]"
@@ -101,7 +104,7 @@ export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
       {parsed.toolCalls.length > 0 && (
         <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
           <h4 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">
-            <Wrench className="h-3 w-3" /> Tool Calls ({parsed.toolCalls.length})
+            <Wrench className="h-3 w-3" /> {tr("Tool Calls (")}{parsed.toolCalls.length})
           </h4>
           <div className="flex flex-wrap gap-2">
             {parsed.toolCalls.map((tc) => (
@@ -115,7 +118,7 @@ export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {parsed.riskState && (
           <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-            <h4 className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">Risk State</h4>
+            <h4 className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">{tr("Risk State")}</h4>
             <div className="space-y-1 font-mono text-xs leading-relaxed text-[var(--color-text-muted)]">
               {parsed.riskState.split("\n").map((line, i) => {
                 const text = relabelRiskVerdict(line.replace(/^- /, ""));
@@ -133,7 +136,7 @@ export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
 
         {parsed.executorState && (
           <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
-            <h4 className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">Executor State</h4>
+            <h4 className="mb-2 text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">{tr("Executor State")}</h4>
             <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-[var(--color-text-muted)]">
               {parsed.executorState}
             </pre>
@@ -144,7 +147,7 @@ export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
       {/* Stats Footer */}
       {parsed.stats.duration > 0 && (
         <div className="flex flex-wrap gap-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3 font-mono text-xs text-[var(--color-text-muted)]">
-          <span>Duration: <strong className="text-[var(--color-text)]">{parsed.stats.duration.toFixed(1)}s</strong></span>
+          <span>{tr("Duration:")} <strong className="text-[var(--color-text)]">{parsed.stats.duration.toFixed(1)}s</strong></span>
         </div>
       )}
     </div>
@@ -154,6 +157,7 @@ export function SnapshotBody({ parsed }: { parsed: ParsedSnapshot }) {
 // ── Tool Call Chip ──
 
 export function ToolCallChip({ tc }: { tc: ToolCall }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const hasDetails = tc.input || tc.output;
   const state = toolCallState(tc.status);
@@ -191,7 +195,7 @@ export function ToolCallChip({ tc }: { tc: ToolCall }) {
         <div className="space-y-2 border-t border-[var(--color-border)]/30 p-3">
           {tc.input && (
             <div>
-              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Input</span>
+              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">{tr("Input")}</span>
               <pre className="max-h-40 overflow-auto rounded-md bg-[var(--color-surface)] p-2 font-mono text-[11px] leading-relaxed text-[var(--color-text-muted)]">
                 {tc.input}
               </pre>
@@ -199,7 +203,7 @@ export function ToolCallChip({ tc }: { tc: ToolCall }) {
           )}
           {tc.output && (
             <div>
-              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">Output</span>
+              <span className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--color-text-muted)]">{tr("Output")}</span>
               <pre className="max-h-40 overflow-auto rounded-md bg-[var(--color-surface)] p-2 font-mono text-[11px] leading-relaxed text-[var(--color-text-muted)]">
                 {tc.output}
               </pre>
@@ -214,6 +218,7 @@ export function ToolCallChip({ tc }: { tc: ToolCall }) {
 // ── System Prompt Card ──
 
 export function SystemPromptCard({ prompt, charCount }: { prompt: string; charCount: number }) {
+  const tr = useTranslation();
   const [expanded, setExpanded] = useState(false);
   return (
     <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]">
@@ -222,8 +227,8 @@ export function SystemPromptCard({ prompt, charCount }: { prompt: string; charCo
         className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-[var(--color-surface-hover)]"
       >
         <div className="flex items-center gap-2">
-          <h4 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">System Prompt</h4>
-          <span className="text-[10px] text-[var(--color-text-muted)]">({charCount.toLocaleString()} chars)</span>
+          <h4 className="text-xs font-bold uppercase tracking-widest text-[var(--color-text-muted)]">{tr("System Prompt")}</h4>
+          <span className="text-[10px] text-[var(--color-text-muted)]">({charCount.toLocaleString()} {tr("chars)")}</span>
         </div>
         {expanded ? <ChevronDown className="h-3.5 w-3.5 text-[var(--color-text-muted)]" /> : <ChevronRight className="h-3.5 w-3.5 text-[var(--color-text-muted)]" />}
       </button>

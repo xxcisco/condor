@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowLeft,
@@ -59,6 +60,7 @@ function isCredentialField(key: string, type?: string): boolean {
 }
 
 export function ApiKeysSettings() {
+  const tr = useTranslation();
   const { server } = useServer();
   // Credential add/delete is owner-only on the backend (SEC-153), and so are the
   // Gateway wallet mutations — add, set-default and remove all call `_require_owner`
@@ -251,7 +253,7 @@ export function ApiKeysSettings() {
   if (!server) {
     return (
       <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-        Select a server first.
+        {tr("Select a server first.")}
       </p>
     );
   }
@@ -265,9 +267,9 @@ export function ApiKeysSettings() {
           onClick={() => setFlow(INITIAL_FLOW)}
           className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-3.5 w-3.5" /> {tr("Back")}
         </button>
-        <h3 className="text-sm font-semibold text-[var(--color-text)]">Select Connector Type</h3>
+        <h3 className="text-sm font-semibold text-[var(--color-text)]">{tr("Select Connector Type")}</h3>
         <div className="grid grid-cols-2 gap-3">
           {["spot", "perpetual"].map((type) => (
             <button
@@ -277,7 +279,7 @@ export function ApiKeysSettings() {
             >
               <span className="text-sm font-medium capitalize text-[var(--color-text)]">{type}</span>
               <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-                {type === "spot" ? "Spot exchange connectors" : "Perpetual/futures connectors"}
+                {type === "spot" ? tr("Spot exchange connectors") : tr("Perpetual/futures connectors")}
               </p>
             </button>
           ))}
@@ -291,11 +293,11 @@ export function ApiKeysSettings() {
           className="flex w-full items-center justify-between rounded-lg border border-[#5ce0c6]/40 bg-[#5ce0c6]/5 p-4 text-left transition-colors hover:border-[var(--color-border-hover)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#5ce0c6]/40"
         >
           <span>
-            <span className="text-sm font-medium text-[var(--color-text)]">Connect Hyperliquid</span>
+            <span className="text-sm font-medium text-[var(--color-text)]">{tr("Connect Hyperliquid")}</span>
             <p className="mt-1 text-xs text-[var(--color-text-muted)]">
               {hyperliquidConnected
-                ? "Already connected — remove the existing Hyperliquid keys to reconnect."
-                : "Connect wallet to Hyperliquid (spot + perpetual)"}
+                ? tr("Already connected — remove the existing Hyperliquid keys to reconnect.")
+                : tr("Connect wallet to Hyperliquid (spot + perpetual)")}
             </p>
           </span>
           {hyperliquidConnected ? (
@@ -330,14 +332,12 @@ export function ApiKeysSettings() {
           onClick={() => setFlow(INITIAL_FLOW)}
           className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-3.5 w-3.5" /> {tr("Back")}
         </button>
         <div>
-          <h2 className="text-lg font-semibold text-[var(--color-text)]">Add Wallet to Gateway</h2>
+          <h2 className="text-lg font-semibold text-[var(--color-text)]">{tr("Add Wallet to Gateway")}</h2>
           <p className="mt-1 text-xs text-[var(--color-text-muted)]">
-            Gateway signs DEX transactions on your server, so it needs the wallet's private key.
-            Browser wallets never share private keys with apps — export the key manually and paste
-            it below.
+            {tr("Gateway signs DEX transactions on your server, so it needs the wallet's private key. Browser wallets never share private keys with apps — export the key manually and paste it below.")}
           </p>
         </div>
 
@@ -383,14 +383,14 @@ export function ApiKeysSettings() {
           onClick={() => setFlow({ ...flow, step: "select-type", connectorType: "" })}
           className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-3.5 w-3.5" /> {tr("Back")}
         </button>
         <h3 className="text-sm font-semibold text-[var(--color-text)]">
-          Select {flow.connectorType} Exchange
+          {tr("Select")} {flow.connectorType} {tr("Exchange")}
         </h3>
         {loadingConnectors ? (
           <div className="flex items-center gap-2 py-4 text-xs text-[var(--color-text-muted)]">
-            <Loader2 className="h-4 w-4 animate-spin" /> Loading connectors...
+            <Loader2 className="h-4 w-4 animate-spin" /> {tr("Loading connectors...")}
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -425,7 +425,7 @@ export function ApiKeysSettings() {
             })}
             {connectors.length === 0 && (
               <p className="col-span-full py-4 text-center text-xs text-[var(--color-text-muted)]">
-                No {flow.connectorType} connectors available.
+                {tr("No")} {flow.connectorType} {tr("connectors available.")}
               </p>
             )}
           </div>
@@ -441,22 +441,22 @@ export function ApiKeysSettings() {
           onClick={() => setFlow({ ...flow, step: "select-exchange", connectorName: "", values: {} })}
           className="flex items-center gap-1.5 text-xs text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back
+          <ArrowLeft className="h-3.5 w-3.5" /> {tr("Back")}
         </button>
         <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text)]">
-          Configure {flow.connectorName}
+          {tr("Configure")} {flow.connectorName}
           <a
             href={`https://hummingbot.org/exchanges/${flow.connectorName.replace(/_(perpetual|spot)$/, "")}/#how-to-connect`}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 text-xs font-normal text-[var(--color-primary)] hover:underline"
           >
-            How to connect <ExternalLink className="h-3 w-3" />
+            {tr("How to connect")} <ExternalLink className="h-3 w-3" />
           </a>
         </h3>
         {loadingConfigMap ? (
           <div className="flex items-center gap-2 py-4 text-xs text-[var(--color-text-muted)]">
-            <Loader2 className="h-4 w-4 animate-spin" /> Loading fields...
+            <Loader2 className="h-4 w-4 animate-spin" /> {tr("Loading fields...")}
           </div>
         ) : (
           <div className="space-y-3">
@@ -466,15 +466,15 @@ export function ApiKeysSettings() {
                   {f.key}
                   {f.required ? (
                     <span
-                      title="Required"
-                      aria-label="required"
+                      title={tr("Required")}
+                      aria-label={tr("required")}
                       className="text-base font-bold leading-none text-[var(--color-red)]"
                     >
                       *
                     </span>
                   ) : (
                     <span className="text-[10px] font-normal uppercase tracking-wide text-[var(--color-text-muted)]">
-                      optional
+                      {tr("optional")}
                     </span>
                   )}
                 </label>
@@ -498,7 +498,7 @@ export function ApiKeysSettings() {
 
             {configFields.length === 0 && (
               <p className="text-xs text-[var(--color-text-muted)]">
-                No configuration fields found for this connector.
+                {tr("No configuration fields found for this connector.")}
               </p>
             )}
 
@@ -509,13 +509,13 @@ export function ApiKeysSettings() {
                 className="flex items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)] px-4 py-1.5 text-xs font-medium text-[var(--on-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/80 disabled:opacity-50"
               >
                 {addMut.isPending && <Loader2 className="h-3 w-3 animate-spin" />}
-                Add Credential
+                {tr("Add Credential")}
               </button>
               <button
                 onClick={() => setFlow(INITIAL_FLOW)}
                 className="rounded-md px-3 py-1.5 text-xs text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)]"
               >
-                Cancel
+                {tr("Cancel")}
               </button>
             </div>
 
@@ -534,9 +534,9 @@ export function ApiKeysSettings() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <p className="text-sm text-[var(--color-text-muted)]">
-          {credentials.length} credential{credentials.length !== 1 ? "s" : ""}
+          {credentials.length} {tr(credentials.length === 1 ? "credential" : "credentials")}
           {wallets.length > 0 && `, ${wallets.length} wallet${wallets.length !== 1 ? "s" : ""}`}{" "}
-          configured
+          {tr("configured")}
         </p>
         <div className="flex items-center gap-2">
           <button
@@ -549,11 +549,11 @@ export function ApiKeysSettings() {
                 ? OWNER_ONLY_HINT
                 : gatewayRunning
                   ? undefined
-                  : "Gateway is not running — start it from the Gateway tab."
+                  : tr("Gateway is not running — start it from the Gateway tab.")
             }
             className="flex items-center gap-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-xs font-medium text-[var(--color-text)] transition-colors hover:border-[var(--color-border-hover)] hover:bg-[var(--color-surface-hover)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[var(--color-border)] disabled:hover:bg-[var(--color-surface)]"
           >
-            <Wallet className="h-3.5 w-3.5" /> Add Wallet
+            <Wallet className="h-3.5 w-3.5" /> {tr("Add Wallet")}
           </button>
           <button
             onClick={() => setFlow({ ...INITIAL_FLOW, step: "select-type" })}
@@ -561,7 +561,7 @@ export function ApiKeysSettings() {
             title={isOwner ? undefined : OWNER_ONLY_HINT}
             className="flex items-center gap-1.5 rounded-md bg-[var(--color-primary-fill)] px-3 py-1.5 text-xs font-medium text-[var(--on-primary)] transition-colors hover:bg-[var(--color-primary-fill)]/80 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[var(--color-primary-fill)]"
           >
-            <Plus className="h-3.5 w-3.5" /> Add API Key
+            <Plus className="h-3.5 w-3.5" /> {tr("Add API Key")}
           </button>
         </div>
       </div>
@@ -578,7 +578,7 @@ export function ApiKeysSettings() {
         </div>
       ) : credentials.length === 0 ? (
         <p className="py-8 text-center text-sm text-[var(--color-text-muted)]">
-          No API keys configured. Add one to start trading.
+          {tr("No API keys configured. Add one to start trading.")}
         </p>
       ) : (
         <div className="space-y-4">
@@ -611,7 +611,7 @@ export function ApiKeysSettings() {
                       onCancel={() => setConfirmDelete(null)}
                       pending={deleteMut.isPending}
                       disabled={!isOwner}
-                      triggerLabel={isOwner ? "Delete credential" : OWNER_ONLY_HINT}
+                      triggerLabel={isOwner ? tr("Delete credential") : OWNER_ONLY_HINT}
                     />
                   </div>
                 ))}
@@ -631,15 +631,15 @@ export function ApiKeysSettings() {
       {/* ── Gateway wallets ── */}
       <div>
         <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-          Wallets
+          {tr("Wallets")}
         </h3>
         {walletsError ? (
           <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-xs text-[var(--color-text-muted)]">
-            Gateway is not reachable — start it from the Gateway tab to manage wallets.
+            {tr("Gateway is not reachable — start it from the Gateway tab to manage wallets.")}
           </p>
         ) : wallets.length === 0 ? (
           <p className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-xs text-[var(--color-text-muted)]">
-            No wallets in Gateway. Add one to trade on DEXs.
+            {tr("No wallets in Gateway. Add one to trade on DEXs.")}
           </p>
         ) : (
           <div className="space-y-2">
@@ -662,9 +662,9 @@ export function ApiKeysSettings() {
                         {w.isDefault && (
                           <span
                             className="flex items-center gap-0.5 rounded bg-[var(--color-primary-fill)]/10 px-1.5 py-0.5 text-[10px] font-medium text-[var(--color-primary)]"
-                            title="Default wallet for this chain"
+                            title={tr("Default wallet for this chain")}
                           >
-                            <Star className="h-2.5 w-2.5" /> default
+                            <Star className="h-2.5 w-2.5" /> {tr("default")}
                           </span>
                         )}
                       </div>
@@ -682,7 +682,7 @@ export function ApiKeysSettings() {
                         }
                         disabled={defaultWalletMut.isPending || !isOwner}
                         className="rounded p-1.5 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-hover)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-50"
-                        title={isOwner ? "Set as default wallet for this chain" : OWNER_ONLY_HINT}
+                        title={isOwner ? tr("Set as default wallet for this chain") : OWNER_ONLY_HINT}
                       >
                         <Star className="h-3.5 w-3.5" />
                       </button>
@@ -699,7 +699,7 @@ export function ApiKeysSettings() {
                       triggerLabel={
                         isOwner ? "Remove wallet from Gateway" : OWNER_ONLY_HINT
                       }
-                      confirmLabel="Confirm remove"
+                      confirmLabel={tr("Confirm remove")}
                       cancelLabel="Cancel remove"
                     />
                   </div>

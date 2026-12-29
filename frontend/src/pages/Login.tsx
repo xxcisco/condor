@@ -1,9 +1,11 @@
+import { useTranslation } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { useAuth } from "@/lib/auth";
 
 export function Login() {
+  const tr = useTranslation();
   const { isAuthenticated, loginWithToken, loginLocal } = useAuth();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -123,7 +125,7 @@ export function Login() {
         <h1 className="mb-2 text-2xl font-bold">Condor</h1>
         {loggingIn || (mode === null && !searchParams.get("token")) ? (
           <p className="text-sm text-[var(--color-text-muted)]">
-            Signing in...
+            {tr("Signing in...")}
           </p>
         ) : mode === "local" ? (
           // Local mode has no Telegram bot to run /web in, and the sign-in it
@@ -133,17 +135,17 @@ export function Login() {
           // the server did answer, its own detail lands below in red.
           <>
             <p className="mb-4 text-sm text-[var(--color-text-muted)]">
-              This install runs in local mode, so there is no login link — the dashboard signs you in by itself. That did not work this time.
+              {tr("This install runs in local mode, so there is no login link — the dashboard signs you in by itself. That did not work this time.")}
             </p>
             <p className="mb-6 text-sm text-[var(--color-text-muted)]">
-              Check that Condor is still running, and that <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">ADMIN_USER_ID</code> in <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">.env</code> is an approved user in <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">config.yml</code> — or run <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">make setup</code> and choose Local mode.
+              {tr("Check that Condor is still running, and that")} <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">ADMIN_USER_ID</code> in <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">.env</code> is an approved user in <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">config.yml</code> — or run <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">make setup</code> and choose Local mode.
             </p>
             <button
               type="button"
               onClick={() => void attemptLocalLogin()}
               className="rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
-              Retry
+              {tr("Retry")}
             </button>
           </>
         ) : mode === "unreachable" ? (
@@ -153,23 +155,23 @@ export function Login() {
           // in red.
           <>
             <p className="mb-4 text-sm text-[var(--color-text-muted)]">
-              The dashboard could not reach Condor, so it cannot tell how this install signs you in.
+              {tr("The dashboard could not reach Condor, so it cannot tell how this install signs you in.")}
             </p>
             <p className="mb-6 text-sm text-[var(--color-text-muted)]">
-              Check that Condor is running — <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">make status</code> shows it, <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">make run</code> starts it — then retry.
+              {tr("Check that Condor is running —")} <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">make status</code> shows it, <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">make run</code> starts it — then retry.
             </p>
             <button
               type="button"
               onClick={retryProbe}
               className="rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
             >
-              Retry
+              {tr("Retry")}
             </button>
           </>
         ) : (
           <>
             <p className="mb-6 text-sm text-[var(--color-text-muted)]">
-              Run the <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">/web</code> command in your Telegram bot to get a login link.
+              {tr("Run the")} <code className="rounded bg-[var(--color-bg)] px-1.5 py-0.5 font-mono text-xs">/web</code> {tr("command in your Telegram bot to get a login link.")}
             </p>
           </>
         )}

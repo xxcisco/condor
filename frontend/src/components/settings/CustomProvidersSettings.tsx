@@ -1,3 +1,4 @@
+import { useTranslation } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Loader2, Plus, Server } from "lucide-react";
 import { useState } from "react";
@@ -16,6 +17,7 @@ import type { CustomProvider } from "@/lib/api";
  * sent back to the browser — the server only reports whether one is set.
  */
 export function CustomProvidersSettings() {
+  const tr = useTranslation();
   const qc = useQueryClient();
   const [adding, setAdding] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
@@ -56,17 +58,15 @@ export function CustomProvidersSettings() {
       <section>
         <h3 className="mb-1 text-sm font-semibold text-[var(--color-text)]">
           <Server className="mr-1.5 inline h-4 w-4" />
-          Custom LLM Endpoints
+          {tr("Custom LLM Endpoints")}
         </h3>
         <p className="mb-3 text-xs text-[var(--color-text-muted)]">
-          Connect any OpenAI-compatible API — Venice AI, Together, Fireworks, or
-          your own vLLM / LM Studio server. Saved endpoints appear in the chat
-          model picker and in the Telegram bot.
+          {tr("Connect any OpenAI-compatible API — Venice AI, Together, Fireworks, or your own vLLM / LM Studio server. Saved endpoints appear in the chat model picker and in the Telegram bot.")}
         </p>
 
         {providers.length === 0 && !adding && (
           <p className="rounded-lg border border-dashed border-[var(--color-border)] px-3 py-6 text-center text-xs text-[var(--color-text-muted)]">
-            No endpoints yet.
+            {tr("No endpoints yet.")}
           </p>
         )}
 
@@ -86,7 +86,7 @@ export function CustomProvidersSettings() {
 
         {remove.isError && (
           <p className="mt-2 text-xs text-[var(--color-red)]">
-            Failed to remove: {(remove.error as Error).message}
+            {tr("Failed to remove:")} {(remove.error as Error).message}
           </p>
         )}
       </section>
@@ -105,7 +105,7 @@ export function CustomProvidersSettings() {
           className="flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-surface-hover)]"
         >
           <Plus className="h-4 w-4" />
-          Add endpoint
+          {tr("Add endpoint")}
         </button>
       )}
     </div>
@@ -127,6 +127,7 @@ function ProviderRow({
   onCancelDelete: () => void;
   onConfirmDelete: () => void;
 }) {
+  const tr = useTranslation();
   return (
     <div className="flex items-center gap-3 rounded-lg border border-[var(--color-border)] px-3 py-2.5">
       <div className="min-w-0 flex-1">
@@ -136,7 +137,7 @@ function ProviderRow({
         <div className="truncate text-xs text-[var(--color-text-muted)]">
           {provider.base_url}
           {" · "}
-          {provider.has_key ? "API key saved" : "no API key"}
+          {provider.has_key ? tr("API key saved") : tr("no API key")}
         </div>
       </div>
 
@@ -161,6 +162,7 @@ function AddProviderForm({
   onDone: () => void;
   onCancel: () => void;
 }) {
+  const tr = useTranslation();
   const [baseUrl, setBaseUrl] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [name, setName] = useState("");
@@ -183,17 +185,17 @@ function AddProviderForm({
       <section className="space-y-3 rounded-lg border border-[var(--color-primary)]/40 bg-[var(--color-primary-fill)]/5 px-3 py-3">
         <p className="flex items-center gap-2 text-sm text-[var(--color-text)]">
           <Check className="h-4 w-4 text-[var(--color-primary)]" />
-          Saved <span className="font-medium">{result.name}</span> — {result.count}{" "}
-          chat models available.
+          {tr("Saved")} <span className="font-medium">{result.name}</span> — {result.count}{" "}
+          {tr("chat models available.")}
         </p>
         <p className="text-xs text-[var(--color-text-muted)]">
-          Pick one from the model dropdown when you start a new chat.
+          {tr("Pick one from the model dropdown when you start a new chat.")}
         </p>
         <button
           onClick={onDone}
           className="rounded-lg bg-[var(--color-primary-fill)] px-3 py-1.5 text-sm font-medium text-[var(--on-primary)] transition-opacity hover:opacity-90"
         >
-          Done
+          {tr("Done")}
         </button>
       </section>
     );
@@ -203,7 +205,7 @@ function AddProviderForm({
     <section className="space-y-3 rounded-lg border border-[var(--color-border)] px-3 py-3">
       <div>
         <label className="text-xs font-medium text-[var(--color-text-muted)]">
-          Base URL
+          {tr("Base URL")}
         </label>
         <input
           value={baseUrl}
@@ -216,7 +218,7 @@ function AddProviderForm({
 
       <div>
         <label className="text-xs font-medium text-[var(--color-text-muted)]">
-          API key <span className="font-normal">(leave blank if not required)</span>
+          {tr("API key")} <span className="font-normal">{tr("(leave blank if not required)")}</span>
         </label>
         <input
           type="password"
@@ -230,7 +232,7 @@ function AddProviderForm({
 
       <div>
         <label className="text-xs font-medium text-[var(--color-text-muted)]">
-          Name <span className="font-normal">(optional — derived from the URL)</span>
+          {tr("Name")} <span className="font-normal">{tr("(optional — derived from the URL)")}</span>
         </label>
         <input
           value={name}
@@ -255,7 +257,7 @@ function AddProviderForm({
           {add.isPending ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Checking endpoint
+              {tr("Checking endpoint")}
             </>
           ) : (
             "Validate & save"
@@ -265,7 +267,7 @@ function AddProviderForm({
           onClick={onCancel}
           className="rounded-lg border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-text-muted)] transition-colors hover:bg-[var(--color-surface-hover)]"
         >
-          Cancel
+          {tr("Cancel")}
         </button>
       </div>
     </section>
